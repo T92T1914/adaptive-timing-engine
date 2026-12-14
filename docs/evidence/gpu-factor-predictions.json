@@ -1,0 +1,260 @@
+{
+ "schema_version": 1,
+ "costs_started_utc": "2026-12-14T04:56:30+00:00",
+ "chunk_times_revision": "f8e6a9fc5760f8ab93c43dd0974782dac3b780be",
+ "settings": {
+  "conditions": {
+   "gil": [
+    "base",
+    "record",
+    "query",
+    "read",
+    "thread",
+    "graph"
+   ],
+   "free threaded": [
+    "base",
+    "thread"
+   ]
+  },
+  "passes_per_condition": 10000,
+  "rounds": 20,
+  "order_seed": 61,
+  "arrival_load": 1.5,
+  "time_unit_ms": {
+   "1": 2.38,
+   "2": 2.365,
+   "4": 2.338,
+   "8": 2.347
+  },
+  "compared_with": "the median host time of a pass, from before its first launch to the return of its closing synchronize",
+  "miss": "a measured median more than 25 percent from the predicted one"
+ },
+ "note": "Committed before any factor sample. One card, one machine, one model.",
+ "rows": [
+  {
+   "build": "gil",
+   "chunk_blocks": 1,
+   "condition": "base",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 1,
+   "condition": "record",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 1,
+   "condition": "query",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 1,
+   "condition": "read",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "predicted_pass_ms": 2.3219,
+   "predicted_added_ms": 0.0006
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 2,
+   "condition": "base",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 2,
+   "condition": "record",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 2,
+   "condition": "query",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 2,
+   "condition": "read",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "predicted_pass_ms": 2.3046,
+   "predicted_added_ms": 0.0006
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 4,
+   "condition": "base",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 4,
+   "condition": "record",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 4,
+   "condition": "query",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 4,
+   "condition": "read",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "predicted_pass_ms": 2.2985,
+   "predicted_added_ms": 0.0006
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 8,
+   "condition": "base",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 8,
+   "condition": "record",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 8,
+   "condition": "query",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 8,
+   "condition": "read",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "predicted_pass_ms": 2.286,
+   "predicted_added_ms": 0.0006
+  },
+  {
+   "build": "gil",
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 1,
+   "condition": "base",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "predicted_pass_ms": 2.3213,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 2,
+   "condition": "base",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "predicted_pass_ms": 2.304,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 4,
+   "condition": "base",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "predicted_pass_ms": 2.2979,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 8,
+   "condition": "base",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  },
+  {
+   "build": "free threaded",
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "predicted_pass_ms": 2.2854,
+   "predicted_added_ms": 0.0
+  }
+ ]
+}
