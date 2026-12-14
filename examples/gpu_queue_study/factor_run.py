@@ -150,6 +150,8 @@ def main(argv=None):
     predictions = json.loads(PREDICTIONS.read_text(encoding="utf-8"))
     settings = predictions["settings"]
     receipt = host_receipt()
+    if receipt["free_threaded_build"] and receipt["gil_enabled"]:
+        raise SystemExit("this free threaded build has the GIL switched back on, so it is neither build")
     build = "gil" if receipt["gil_enabled"] else "free threaded"
     conditions = [name for name in CONDITIONS if name in settings["conditions"][build]]
     if args.quick:

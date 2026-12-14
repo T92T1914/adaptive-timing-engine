@@ -15,9 +15,9 @@ Every condition starts from one plain pass: launch every chunk, then synchronize
 | `thread` | a second Python thread sleeps to Poisson arrivals at load 1.5 and notifies a condition | the interpreter shared with the arrival thread |
 | `graph` | the same chunks captured once as a CUDA graph and replayed | a floor with one launch and no Python between chunks |
 
-The graph is only an instrument. A graph cannot stop between chunks, so it is no mode of the engine.
+The graph is only an instrument. A graph cannot stop between chunks, so it is no mode of the engine. One worker thread is parked in every condition, `base` included, because `read` needs a worker to read. It is never given a request.
 
-`base` and `thread` also run under a free threaded 3.14t build, to take the interpreter lock out. The `torch` index I install from lists a `cp314t` wheel for Windows with CUDA 13.0. The machine has no 3.14t interpreter yet, so those two runs wait. The two builds cannot share one process, so their rounds are not interleaved with each other.
+`base` and `thread` also run under a free threaded 3.14t build, to take the interpreter lock out. The `torch` index I install from lists a `cp314t` wheel for Windows with CUDA 13.0. The machine has no 3.14t interpreter yet, so those two runs wait. The two builds cannot share one process, so their rounds are not interleaved with each other. The GIL runs here use Python 3.11.8, so setting them beside 3.14t would change the interpreter version and the `torch` wheel along with the lock. That pair needs a 3.14 GIL build beside it before a difference can be laid on the lock. The predictions for 3.14t reuse the call costs measured on 3.11.8.
 
 ## Order and samples
 
@@ -29,13 +29,13 @@ The receipt records the card, driver, driver model, `torch` build, Python build,
 
 ## Predictions
 
-[`factor_costs.py`](../examples/gpu_queue_study/factor_costs.py) measured the host time of each single call: a launch, an event record, an event query, a generation read, one wake of the arrival thread, an idle synchronize and a graph replay. It times no pass. [`gpu_factor_predictions.py`](../tools/gpu_factor_predictions.py) walks a pass with those costs and the mean chunk times of the [depth chunk time run](evidence/gpu-depth-chunk-times.json), and lists its assumptions. The result is [`gpu-factor-predictions.json`](evidence/gpu-factor-predictions.json).
+[`factor_costs.py`](../examples/gpu_queue_study/factor_costs.py) measured the host time of each single call: a launch, an event record, an event query, a generation read, one wake of the arrival thread, an idle synchronize and a graph replay. It times no pass. The wake it timed is the append and notify alone, not the return from sleep or taking the interpreter lock back. [`gpu_factor_predictions.py`](../tools/gpu_factor_predictions.py) walks a pass with those costs and the mean chunk times of the [depth chunk time run](evidence/gpu-depth-chunk-times.json), and lists its assumptions. The result is [`gpu-factor-predictions.json`](evidence/gpu-factor-predictions.json).
 
-The main assumption is that the card starts each launched chunk at once. A launch cost 34 to 198 microseconds, an event record 12 to 14, an event query about 1.3 and a generation read about 0.9. Each is shorter than the chunk the card is busy with, so the model hides them all behind the card's own work. It predicts that no condition moves the median pass by more than 0.001 ms from `base`, which sits between 2.29 and 2.32 ms. If the launches are batched, or if the lock holds the worker longer than one wake costs, the run will miss these predictions, and that is what it is for.
+The main assumption is that the card starts each launched chunk at once. A launch cost 34 to 198 microseconds, an event record 12 to 14, an event query about 1.3 and a generation read about 0.9. Each is shorter than the chunk the card is busy with, so the model hides them all behind the card's own work. It predicts that no condition moves the median pass by more than 0.001 ms from `base`, which sits between 2.29 and 2.32 ms. The graph prediction does not use the measured replay cost of about 6 microseconds. The first chunk time already holds an ordinary launch from idle, so that prediction is likely a little high.
 
 ## How I will read it
 
-1. A condition's measured median more than 25 percent from its predicted pass is a miss.
+1. A condition's measured median more than 25 percent from its predicted pass is a miss. On a pass of 2.3 ms that takes about 0.58 ms, so an effect smaller than that will not show as a miss. The next rule is where it shows.
 2. A factor's effect is its median minus the `base` median of the same chunk size, set beside the predicted difference, with p99 and p99.9 next to it.
 3. `factor_run.py` refuses to start until the prediction file is committed and on `origin/main`.
 4. A miss gets a reason only when a measurement shows it. Otherwise it reads not explained.

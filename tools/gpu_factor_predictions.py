@@ -14,8 +14,11 @@ It assumes the following, and the run is there to test it.
 3. The chunk times of the earlier run still hold. They came from passes that made events
    and queries, on a different day and desktop load.
 4. In the thread condition every arrival costs the pass its full wake, one arrival per
-   spacing for the length of the base pass. With no GIL it costs nothing.
-5. A graph replay is the chunk times and one synchronize.
+   spacing for the length of the base pass. With no GIL it costs nothing. The wake
+   timed is the append and notify alone, not the return from sleep or taking the
+   lock back.
+5. A graph replay is the chunk times and one synchronize. The measured replay call is
+   not used, since the first chunk time already holds an ordinary launch from idle.
 
 Run from the repository root:
 
