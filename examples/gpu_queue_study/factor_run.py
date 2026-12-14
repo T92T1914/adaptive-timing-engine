@@ -87,7 +87,9 @@ def check_same_result(chunk_list, inputs, graph, output, read):
     for condition in ("record", "query", "read"):
         if not torch.equal(plain, run_pass(condition, chunk_list, inputs, model.run_chunk, new_event, read)):
             raise SystemExit(f"the {condition} pass computed a different result")
-    output.zero_()
+    # The output is an inference tensor, so clearing it also has to be inside inference mode.
+    with torch.inference_mode():
+        output.zero_()
     graph.replay()
     torch.cuda.synchronize()
     if not torch.allclose(plain, output):

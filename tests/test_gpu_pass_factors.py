@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import sys
 import tempfile
+import time
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,7 +59,7 @@ class PassOrderTests(unittest.TestCase):
     def test_the_arrival_thread_arrives_and_stops(self):
         with factors.ArrivalThread(unit_seconds=0.003) as thread:
             while len(thread.arrived) < 3:
-                pass
+                time.sleep(0.001)
         self.assertFalse(thread._thread.is_alive())
 
     def test_the_scheduling_setting_is_named_without_a_guess(self):

@@ -31,7 +31,7 @@ The receipt records the card, driver, driver model, `torch` build, Python build,
 
 [`factor_costs.py`](../examples/gpu_queue_study/factor_costs.py) measured the host time of each single call: a launch, an event record, an event query, a generation read, one wake of the arrival thread, an idle synchronize and a graph replay. It times no pass. [`gpu_factor_predictions.py`](../tools/gpu_factor_predictions.py) walks a pass with those costs and the mean chunk times of the [depth chunk time run](evidence/gpu-depth-chunk-times.json), and lists its assumptions. The result is [`gpu-factor-predictions.json`](evidence/gpu-factor-predictions.json).
 
-The main assumption is that the card starts each launched chunk at once. Under it a call that costs less than a chunk is hidden behind the card's own work, so I expect the predictions to say that most of these factors barely move the pass. If the launches are batched, or if the lock holds the worker longer than one wake costs, the run will miss those predictions, and that is what it is for.
+The main assumption is that the card starts each launched chunk at once. A launch cost 34 to 198 microseconds, an event record 12 to 14, an event query about 1.3 and a generation read about 0.9. Each is shorter than the chunk the card is busy with, so the model hides them all behind the card's own work. It predicts that no condition moves the median pass by more than 0.001 ms from `base`, which sits between 2.29 and 2.32 ms. If the launches are batched, or if the lock holds the worker longer than one wake costs, the run will miss these predictions, and that is what it is for.
 
 ## How I will read it
 
