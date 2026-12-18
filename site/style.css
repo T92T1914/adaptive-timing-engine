@@ -49,3 +49,6 @@ h1,h2,h3{font-weight:700}label,summary{font-weight:600}.appearance-control{displ
 @media(max-width:850px){.real-work-grid{grid-template-columns:minmax(0,1fr);gap:24px}#revised-lifecycle-figure{max-width:500px}.guide-links{display:block}.guide-links li{margin-block:4px}}
 @media(max-width:700px){#revised-lifecycle-figure{width:calc(100% + 36px);max-width:none;margin-inline:-18px}#revised-lifecycle-figure figcaption{padding-inline:18px}}
 @media print{.real-work-grid{display:block}#revised-lifecycle-figure{max-width:400px}:root .lifecycle-clair,:root[data-appearance] .lifecycle-clair{display:block}:root .lifecycle-obscur,:root[data-appearance] .lifecycle-obscur{display:none}}
+
+/* The appearance control sits in the header beside the project links. */
+header nav{align-items:center;column-gap:24px;row-gap:0}header nav .appearance-control{margin:0 0 0 auto;justify-content:flex-end}header nav .appearance-control label{font-size:14px}header nav .appearance-control select{min-height:44px;padding:6px 12px;font-size:14px;width:auto}@media(max-width:650px){header nav{column-gap:14px}header nav .appearance-control{margin-left:0}header nav .appearance-control label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}

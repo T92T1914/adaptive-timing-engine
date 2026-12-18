@@ -532,9 +532,9 @@ test('landing real-work recipe stays distinct, readable and linked across appear
   assert.match(await page.locator('#recipe-outcome').textContent(),/If the runner reports complete: true.*count 4 and total 260/);
   const links=await page.locator('#real-work .guide-links a').evaluateAll(items=>items.map(a=>[a.textContent,a.href]));
   assert.deepEqual(links,[
-    ['Caller-manifest guide','https://github.com/T92T1914/adaptive-timing-engine/blob/main/docs/revision-file.md'],
-    ['Revised-analysis guide','https://github.com/T92T1914/adaptive-timing-engine/blob/main/docs/revised-work.md'],
-    ['Passive receipt-checking guide','https://github.com/T92T1914/adaptive-timing-engine/blob/main/docs/receipt-check.md']
+    ['Caller manifest guide','https://github.com/T92T1914/adaptive-timing-engine/blob/main/docs/revision-file.md'],
+    ['Revised analysis guide','https://github.com/T92T1914/adaptive-timing-engine/blob/main/docs/revised-work.md'],
+    ['Passive receipt checking guide','https://github.com/T92T1914/adaptive-timing-engine/blob/main/docs/receipt-check.md']
   ]);
   const entry=page.getByRole('link',{name:'Run revised inputs',exact:true});
   await entry.focus();
@@ -544,11 +544,11 @@ test('landing real-work recipe stays distinct, readable and linked across appear
     page.keyboard.press('Enter')
   ]);
   assert.equal(new URL(page.url()).hash,'#real-work');
-  const guide=page.getByRole('link',{name:'Caller-manifest guide',exact:true});
+  const guide=page.getByRole('link',{name:'Caller manifest guide',exact:true});
   await guide.focus();await page.keyboard.press('Tab');
-  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Revised-analysis guide');
+  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Revised analysis guide');
   assert.equal(await page.locator('#revised-lifecycle-figure').getAttribute('aria-labelledby'),'lifecycle-caption');
-  assert.match(await page.locator('#lifecycle-caption').textContent(),/three-revision demonstration is separate from the two-revision recipe/);
+  assert.match(await page.locator('#lifecycle-caption').textContent(),/three revision demonstration is separate from the two revision recipe/);
   assert.match(await page.locator('#lifecycle-caption').textContent(),/event order, not elapsed time/);
   assert.equal(await page.locator('.lifecycle-steps li').count(),4);
   assert.match(await page.locator('.lifecycle-steps').textContent(),/owns its input and resource.*Reconciliation retains its outcome and releases its physical ownership/s);
