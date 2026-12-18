@@ -3,7 +3,8 @@
 The pass is `depth.py` with no stale pass, the same one `chunk_depth.py` times, back to back
 outside the worker. Each launch is timed on the host from the start of `run_chunk` to the
 return of `new_event`, so it holds the kernel launches and the event record and not the wait
-for a full queue, which sits between launches. The chunk intervals on the card are saved
+for a full queue, which sits between launches. If the driver holds a launch back because too much work is
+pending, that time counts as launch cost. The chunk intervals on the card are saved
 beside each launch time, so one pass keeps its chunk times, its launch times and its waits
 together. Run from this folder:
 
