@@ -6,7 +6,7 @@ An older calculation can finish correctly after its input has changed. Adaptive 
 
 The default package uses Python 3.11 or newer with no runtime dependencies. Its historical workload studies are synthetic. Optional real execution and installed consumers have their own contracts and evidence.
 
-I generalized the request mailbox from a larger private application, then built an independent event model, executor and experiment around it. Everything needed to run this version is here. The offline experiment's workloads and parameters are synthetic, so those results describe the simulation rather than validated human performance.
+The request mailbox is generalized from a larger private application. The event model, executor and experiment around it are independent of that application. Everything needed to run this version is here. The offline experiment's workloads and parameters are synthetic, so those results describe the simulation rather than validated human performance.
 
 [Run revised inputs](#analyze-local-revisions) · [Simulation and saved traces](#run-it) · [Measured examples](#measured-examples) · [Architecture](#architecture) · [Design decisions](docs/design-decisions.md)
 
@@ -189,7 +189,7 @@ flowchart LR
 | [`runtime.py`](adaptive_timing/runtime.py) | Plan adoption and incremental virtual dispatch | Issued IDs and resource reservations survive replanning, and the poll budget also counts duplicates and deferred tasks. |
 | [`execution.py`](adaptive_timing/execution.py) | Optional callable execution and observed completion | A cancellation request or stale result does not release a running operation's resource. |
 | [`revised_analysis.py`](adaptive_timing/revised_analysis.py) | Finite revised numeric work and current adoption | Data revisions, planning generations and physical outcomes stay separate. |
-| [`revision_file.py`](adaptive_timing/revision_file.py) | Manifests supplied by the caller and runner outcomes | Admit the bounded input before workers start; record requested offsets separately from actual deliveries. |
+| [`revision_file.py`](adaptive_timing/revision_file.py) | Manifests supplied by the caller and runner outcomes | Admit the bounded input before workers start, and record requested offsets separately from actual deliveries. |
 | [`receipt_check.py`](adaptive_timing/receipt_check.py) | Passive inspection of supported saved claims | Check internal agreement without following receipt paths, replaying work or authenticating execution. |
 | [`experiment.py`](adaptive_timing/experiment.py) | Generated data and paired comparisons | Full traces accompany measurements, and execution expiration is separate from planning rejection. |
 | [`tests/test_engine.py`](tests/test_engine.py) | Failure cases and independent invariants | Deterministic thread gates expose stale output races without relying on convenient sleep timing. |
@@ -212,11 +212,11 @@ MIT. See [LICENSE](LICENSE).
 
 ## Questions and contributions
 
-Found a problem or have a useful comparison? [Open an issue](https://github.com/T92T1914/adaptive-timing-engine/issues) with a small example I can run. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
+Found a problem or have a useful comparison? [Open an issue](https://github.com/T92T1914/adaptive-timing-engine/issues) with a small runnable example. The [contribution guide](CONTRIBUTING.md) covers setup, checks and the evidence to include with a change.
 
 ## Engineering skills in this project
 
-I use this project to study what happens when new work arrives before the old calculation finishes. It connects concurrency, scheduling and diagnostics in a small system where I can inspect the event trace.
+This project studies what happens when new work arrives before the old calculation finishes. It connects concurrency, scheduling and diagnostics in a small system with an inspectable event trace.
 
 - Concurrency: inspect the worker that replaces waiting requests and rejects obsolete results. [Inspect the work](adaptive_timing/worker.py).
 - Runtime state: follow plan adoption, resource reservations and bounded dispatch. [Inspect the work](adaptive_timing/runtime.py).
