@@ -24,8 +24,6 @@ function options(labels) {
 try {
   const response=await fetch('data.json');if(!response.ok)throw new Error('Saved evidence could not be loaded.');
   const data=await response.json();
-  $('revision').textContent='Recorded source revision: '+data.source_commit;
-  $('revision').href='https://github.com/T92T1914/'+project+'/tree/'+data.source_commit;
   let update;
   if(project==='freight-forecast') {
     $('choice-label').textContent='Inspect a test month';options(data.rows.map(row=>row.month));
