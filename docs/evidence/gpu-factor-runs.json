@@ -1,0 +1,4783 @@
+{
+ "schema_version": 1,
+ "revision": "24dfc9a17286c46aef54fff6623655bc2cd35e2d",
+ "tree_clean": true,
+ "quick": false,
+ "build": "gil",
+ "predictions_commit": "8490f2c667ad19fe15e81be341cbd4f1dd316529",
+ "predictions_committed": "2026-12-13T22:57:55-06:00",
+ "started_utc": "2026-12-16T08:11:19+00:00",
+ "finished_utc": "2026-12-16T08:22:42+00:00",
+ "card": "NVIDIA GeForce RTX 4090",
+ "driver": "621.47",
+ "driver_model": "WDDM",
+ "torch": "2.14.1+cu130",
+ "torch_cuda": "13.0",
+ "host": {
+  "python": "3.11.8 (tags/v3.11.8:db85d51, Feb  6 2024, 22:03:32) [MSC v.1937 64 bit (AMD64)]",
+  "free_threaded_build": false,
+  "gil_enabled": true,
+  "switch_interval_seconds": 0.005,
+  "high_resolution_waitable_timer": true,
+  "hardware_accelerated_gpu_scheduling": "on",
+  "hardware_accelerated_gpu_scheduling_source": "HwSchMode registry value, read only"
+ },
+ "settings": {
+  "sizes": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "conditions": [
+   "base",
+   "record",
+   "query",
+   "read",
+   "thread",
+   "graph"
+  ],
+  "rounds": 20,
+  "passes_per_block": 500,
+  "warmup_per_block": 5,
+  "order_seed": 61,
+  "arrival_load": 1.5,
+  "percentile": "nearest rank",
+  "desktop_load": "a working desktop. Utilization, memory and core clock are read before and after every block as utilization.gpu,memory.used,clocks.sm"
+ },
+ "samples_file": "gpu-factor-runs-samples.json.gz",
+ "samples_sha256": "a5d398f27640c8969a0d45399dfde685c259c175a8308729dd3475ff9e9234c1",
+ "note": "One card, one machine, one model, generated arrivals. The graph replay is a floor for measuring and no mode of the engine. Nothing here is a latency bound.",
+ "rows": [
+  {
+   "chunk_blocks": 1,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4825,
+    "p99": 3.6977,
+    "p99_9": 4.4087
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4224,
+    "p99": 3.5234,
+    "p99_9": 4.2957
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 1,
+   "condition": "record",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.561,
+    "p99": 3.7159,
+    "p99_9": 4.342
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4678,
+    "p99": 3.597,
+    "p99_9": 4.1878
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 1,
+   "condition": "query",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.5547,
+    "p99": 3.696,
+    "p99_9": 4.257
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.479,
+    "p99": 3.5482,
+    "p99_9": 4.0991
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 1,
+   "condition": "read",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4799,
+    "p99": 3.6098,
+    "p99_9": 4.0789
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4195,
+    "p99": 3.4918,
+    "p99_9": 3.8625
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4608,
+    "p99": 3.5881,
+    "p99_9": 3.9804
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4095,
+    "p99": 3.4365,
+    "p99_9": 3.8635
+   },
+   "predicted_pass_ms": 2.3219
+  },
+  {
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.3648,
+    "p99": 3.4942,
+    "p99_9": 3.9528
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.3224,
+    "p99": 3.3526,
+    "p99_9": 3.753
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4666,
+    "p99": 3.5731,
+    "p99_9": 3.945
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4187,
+    "p99": 3.4447,
+    "p99_9": 3.8438
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "record",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.5091,
+    "p99": 3.6405,
+    "p99_9": 4.1311
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4402,
+    "p99": 3.4775,
+    "p99_9": 3.9598
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "query",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.5188,
+    "p99": 3.6457,
+    "p99_9": 4.0297
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4494,
+    "p99": 3.4929,
+    "p99_9": 3.9218
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "read",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4875,
+    "p99": 3.6377,
+    "p99_9": 3.9637
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4215,
+    "p99": 3.4529,
+    "p99_9": 3.8687
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4812,
+    "p99": 3.6103,
+    "p99_9": 4.0112
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4218,
+    "p99": 3.4591,
+    "p99_9": 3.8851
+   },
+   "predicted_pass_ms": 2.3046
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.3672,
+    "p99": 3.5021,
+    "p99_9": 3.8891
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.3224,
+    "p99": 3.3874,
+    "p99_9": 3.6997
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.473,
+    "p99": 3.5905,
+    "p99_9": 4.0052
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4218,
+    "p99": 3.4376,
+    "p99_9": 3.7642
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "record",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4945,
+    "p99": 3.6075,
+    "p99_9": 4.0036
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.431,
+    "p99": 3.4621,
+    "p99_9": 3.7919
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "query",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.49,
+    "p99": 3.5925,
+    "p99_9": 3.9734
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4328,
+    "p99": 3.4631,
+    "p99_9": 3.8502
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "read",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4753,
+    "p99": 3.5716,
+    "p99_9": 3.9526
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4228,
+    "p99": 3.4427,
+    "p99_9": 3.7721
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4806,
+    "p99": 3.5765,
+    "p99_9": 4.0907
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4228,
+    "p99": 3.4291,
+    "p99_9": 3.8768
+   },
+   "predicted_pass_ms": 2.2985
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.364,
+    "p99": 3.5246,
+    "p99_9": 3.8978
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.3193,
+    "p99": 3.3679,
+    "p99_9": 3.714
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4812,
+    "p99": 3.6191,
+    "p99_9": 4.0467
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4177,
+    "p99": 3.4785,
+    "p99_9": 3.8523
+   },
+   "predicted_pass_ms": 2.2854
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "record",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4745,
+    "p99": 3.6078,
+    "p99_9": 3.9899
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4207,
+    "p99": 3.4611,
+    "p99_9": 3.8509
+   },
+   "predicted_pass_ms": 2.2854
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "query",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4722,
+    "p99": 3.5765,
+    "p99_9": 4.0178
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4197,
+    "p99": 3.4427,
+    "p99_9": 3.8687
+   },
+   "predicted_pass_ms": 2.2854
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "read",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4776,
+    "p99": 3.6072,
+    "p99_9": 3.9307
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4218,
+    "p99": 3.4591,
+    "p99_9": 3.7652
+   },
+   "predicted_pass_ms": 2.2854
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4815,
+    "p99": 3.6149,
+    "p99_9": 4.0654
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4258,
+    "p99": 3.4683,
+    "p99_9": 3.8428
+   },
+   "predicted_pass_ms": 2.286
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.3679,
+    "p99": 3.5078,
+    "p99_9": 3.9796
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.3224,
+    "p99": 3.3669,
+    "p99_9": 3.71
+   },
+   "predicted_pass_ms": 2.2854
+  }
+ ],
+ "readings": [
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.3,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "59, 6648, 2520",
+   "utilization_memory_clock_after": "97, 6648, 2505"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.247,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6648, 2505",
+   "utilization_memory_clock_after": "98, 6645, 2400"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.25,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6644, 2400",
+   "utilization_memory_clock_after": "98, 6637, 2385"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.305,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6637, 2385",
+   "utilization_memory_clock_after": "97, 6653, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.309,
+   "arrivals": 804,
+   "utilization_memory_clock_before": "97, 6653, 2415",
+   "utilization_memory_clock_after": "97, 6646, 2385"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.291,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6646, 2670",
+   "utilization_memory_clock_after": "97, 6646, 2385"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.311,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6646, 2385",
+   "utilization_memory_clock_after": "97, 6646, 2385"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.292,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "80, 6641, 2505",
+   "utilization_memory_clock_after": "97, 6637, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.253,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "37, 6637, 2655",
+   "utilization_memory_clock_after": "98, 6637, 2385"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.302,
+   "arrivals": 804,
+   "utilization_memory_clock_before": "98, 6637, 2385",
+   "utilization_memory_clock_after": "97, 6652, 2385"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6652, 2670",
+   "utilization_memory_clock_after": "98, 6653, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6653, 2415",
+   "utilization_memory_clock_after": "88, 6647, 2550"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.314,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "88, 6647, 2550",
+   "utilization_memory_clock_after": "97, 6646, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "45, 6646, 2670",
+   "utilization_memory_clock_after": "97, 6646, 2430"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6646, 2430",
+   "utilization_memory_clock_after": "97, 6637, 2430"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6637, 2430",
+   "utilization_memory_clock_after": "96, 6637, 2535"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.312,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6637, 2535",
+   "utilization_memory_clock_after": "97, 6638, 2430"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6638, 2430",
+   "utilization_memory_clock_after": "98, 6638, 2445"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 820,
+   "utilization_memory_clock_before": "98, 6638, 2445",
+   "utilization_memory_clock_after": "97, 6641, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.31,
+   "arrivals": 801,
+   "utilization_memory_clock_before": "67, 6641, 2610",
+   "utilization_memory_clock_after": "97, 6655, 2400"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.264,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6655, 2400",
+   "utilization_memory_clock_after": "98, 6655, 2400"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6654, 2400",
+   "utilization_memory_clock_after": "98, 6656, 2505"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.318,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6656, 2505",
+   "utilization_memory_clock_after": "97, 6650, 2475"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.304,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6650, 2475",
+   "utilization_memory_clock_after": "98, 6650, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6650, 2400",
+   "utilization_memory_clock_after": "98, 6650, 2415"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.312,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6649, 2415",
+   "utilization_memory_clock_after": "98, 6640, 2415"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.324,
+   "arrivals": 843,
+   "utilization_memory_clock_before": "97, 6640, 2625",
+   "utilization_memory_clock_after": "97, 6640, 2445"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6640, 2445",
+   "utilization_memory_clock_after": "97, 6640, 2475"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6640, 2475",
+   "utilization_memory_clock_after": "98, 6656, 2430"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6656, 2430",
+   "utilization_memory_clock_after": "97, 6649, 2415"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6649, 2415",
+   "utilization_memory_clock_after": "98, 6656, 2460"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 858,
+   "utilization_memory_clock_before": "98, 6656, 2460",
+   "utilization_memory_clock_after": "96, 6656, 2475"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6656, 2475",
+   "utilization_memory_clock_after": "97, 6657, 2430"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.248,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6657, 2430",
+   "utilization_memory_clock_after": "99, 6655, 2280"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.256,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6655, 2280",
+   "utilization_memory_clock_after": "98, 6649, 2310"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6649, 2310",
+   "utilization_memory_clock_after": "97, 6649, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.33,
+   "arrivals": 863,
+   "utilization_memory_clock_before": "97, 6649, 2400",
+   "utilization_memory_clock_after": "98, 6644, 2445"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.271,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6644, 2445",
+   "utilization_memory_clock_after": "99, 6640, 2280"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6640, 2280",
+   "utilization_memory_clock_after": "97, 6640, 2490"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6640, 2490",
+   "utilization_memory_clock_after": "92, 6640, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.307,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "92, 6640, 2400",
+   "utilization_memory_clock_after": "98, 6640, 2385"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.309,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6640, 2385",
+   "utilization_memory_clock_after": "98, 6655, 2415"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6655, 2415",
+   "utilization_memory_clock_after": "97, 6655, 2370"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.329,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "86, 6655, 2625",
+   "utilization_memory_clock_after": "97, 6668, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6668, 2400",
+   "utilization_memory_clock_after": "96, 6662, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.263,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6662, 2400",
+   "utilization_memory_clock_after": "99, 6661, 2325"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6661, 2325",
+   "utilization_memory_clock_after": "97, 6651, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.331,
+   "arrivals": 861,
+   "utilization_memory_clock_before": "97, 6651, 2400",
+   "utilization_memory_clock_after": "97, 6646, 2415"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.313,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6646, 2415",
+   "utilization_memory_clock_after": "97, 6655, 2340"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.26,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6655, 2340",
+   "utilization_memory_clock_after": "99, 6646, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "77, 6646, 2265",
+   "utilization_memory_clock_after": "98, 6661, 2340"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.353,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6656, 2340",
+   "utilization_memory_clock_after": "96, 6656, 2490"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6656, 2490",
+   "utilization_memory_clock_after": "97, 6661, 2400"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.281,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6675, 2400",
+   "utilization_memory_clock_after": "99, 6683, 2310"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6683, 2310",
+   "utilization_memory_clock_after": "98, 6674, 2400"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.273,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6674, 2400",
+   "utilization_memory_clock_after": "99, 6670, 2280"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "54, 6670, 2655",
+   "utilization_memory_clock_after": "97, 6679, 2370"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6679, 2370",
+   "utilization_memory_clock_after": "96, 6685, 2370"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.326,
+   "arrivals": 881,
+   "utilization_memory_clock_before": "96, 6686, 2370",
+   "utilization_memory_clock_after": "97, 6680, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.28,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "85, 6680, 2655",
+   "utilization_memory_clock_after": "99, 6673, 2310"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6673, 2310",
+   "utilization_memory_clock_after": "97, 6676, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "83, 6676, 2430",
+   "utilization_memory_clock_after": "97, 6683, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6680, 2355",
+   "utilization_memory_clock_after": "97, 6701, 2400"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6701, 2400",
+   "utilization_memory_clock_after": "97, 6693, 2445"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.342,
+   "arrivals": 890,
+   "utilization_memory_clock_before": "97, 6693, 2445",
+   "utilization_memory_clock_after": "97, 6704, 2400"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 876,
+   "utilization_memory_clock_before": "80, 6703, 2655",
+   "utilization_memory_clock_after": "97, 6691, 2385"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6690, 2385",
+   "utilization_memory_clock_after": "97, 6690, 2370"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6690, 2370",
+   "utilization_memory_clock_after": "97, 6684, 2370"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "79, 6684, 2400",
+   "utilization_memory_clock_after": "97, 6679, 2385"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6679, 2385",
+   "utilization_memory_clock_after": "97, 6679, 2400"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6679, 2400",
+   "utilization_memory_clock_after": "97, 6680, 2445"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.333,
+   "arrivals": 873,
+   "utilization_memory_clock_before": "97, 6680, 2445",
+   "utilization_memory_clock_after": "97, 6679, 2370"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6679, 2370",
+   "utilization_memory_clock_after": "97, 6676, 2415"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.325,
+   "arrivals": 849,
+   "utilization_memory_clock_before": "97, 6676, 2415",
+   "utilization_memory_clock_after": "96, 6691, 2415"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6691, 2415",
+   "utilization_memory_clock_after": "96, 6695, 2400"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6695, 2400",
+   "utilization_memory_clock_after": "97, 6687, 2445"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6687, 2445",
+   "utilization_memory_clock_after": "97, 6681, 2430"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6681, 2430",
+   "utilization_memory_clock_after": "97, 6676, 2415"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6676, 2415",
+   "utilization_memory_clock_after": "98, 6672, 2385"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6672, 2385",
+   "utilization_memory_clock_after": "97, 6672, 2430"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6672, 2430",
+   "utilization_memory_clock_after": "96, 6687, 2415"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6687, 2415",
+   "utilization_memory_clock_after": "97, 6686, 2460"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 877,
+   "utilization_memory_clock_before": "97, 6684, 2460",
+   "utilization_memory_clock_after": "97, 6695, 2475"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.287,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6695, 2475",
+   "utilization_memory_clock_after": "99, 6701, 2340"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.268,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6701, 2340",
+   "utilization_memory_clock_after": "99, 6696, 2355"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6696, 2355",
+   "utilization_memory_clock_after": "97, 6686, 2400"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "57, 6686, 2625",
+   "utilization_memory_clock_after": "97, 6686, 2370"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6686, 2370",
+   "utilization_memory_clock_after": "97, 6670, 2445"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6668, 2445",
+   "utilization_memory_clock_after": "96, 6658, 2445"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.322,
+   "arrivals": 854,
+   "utilization_memory_clock_before": "96, 6658, 2445",
+   "utilization_memory_clock_after": "97, 6658, 2400"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2400",
+   "utilization_memory_clock_after": "97, 6658, 2415"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.271,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2415",
+   "utilization_memory_clock_after": "99, 6658, 2310"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.359,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "84, 6658, 2475",
+   "utilization_memory_clock_after": "94, 6658, 2445"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.333,
+   "arrivals": 869,
+   "utilization_memory_clock_before": "94, 6658, 2445",
+   "utilization_memory_clock_after": "98, 6658, 2385"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6658, 2385",
+   "utilization_memory_clock_after": "98, 6674, 2460"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.273,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6674, 2460",
+   "utilization_memory_clock_after": "99, 6668, 2235"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.292,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6668, 2235",
+   "utilization_memory_clock_after": "99, 6674, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6674, 2400",
+   "utilization_memory_clock_after": "97, 6667, 2385"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "57, 6667, 2625",
+   "utilization_memory_clock_after": "97, 6667, 2325"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2325",
+   "utilization_memory_clock_after": "97, 6667, 2370"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2370",
+   "utilization_memory_clock_after": "97, 6659, 2355"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "48, 6659, 2610",
+   "utilization_memory_clock_after": "97, 6659, 2370"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.349,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6659, 2370",
+   "utilization_memory_clock_after": "97, 6658, 2355"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2355",
+   "utilization_memory_clock_after": "98, 6658, 2445"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.343,
+   "arrivals": 843,
+   "utilization_memory_clock_before": "98, 6658, 2445",
+   "utilization_memory_clock_after": "98, 6676, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "89, 6676, 2490",
+   "utilization_memory_clock_after": "98, 6676, 2355"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.353,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6675, 2355",
+   "utilization_memory_clock_after": "98, 6670, 2415"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 835,
+   "utilization_memory_clock_before": "98, 6670, 2415",
+   "utilization_memory_clock_after": "97, 6670, 2355"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "42, 6670, 2655",
+   "utilization_memory_clock_after": "20, 6665, 2430"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "20, 6665, 2430",
+   "utilization_memory_clock_after": "97, 6661, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.343,
+   "arrivals": 867,
+   "utilization_memory_clock_before": "97, 6661, 2655",
+   "utilization_memory_clock_after": "96, 6661, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6661, 2655",
+   "utilization_memory_clock_after": "97, 6661, 2385"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6660, 2385",
+   "utilization_memory_clock_after": "97, 6682, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.266,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6682, 2400",
+   "utilization_memory_clock_after": "99, 6682, 2340"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6682, 2340",
+   "utilization_memory_clock_after": "97, 6683, 2430"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6683, 2430",
+   "utilization_memory_clock_after": "97, 6693, 2475"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.265,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2475",
+   "utilization_memory_clock_after": "98, 6692, 2295"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 851,
+   "utilization_memory_clock_before": "98, 6691, 2295",
+   "utilization_memory_clock_after": "97, 6685, 2415"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.281,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2415",
+   "utilization_memory_clock_after": "99, 6685, 2340"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6685, 2340",
+   "utilization_memory_clock_after": "97, 6680, 2385"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6679, 2385",
+   "utilization_memory_clock_after": "97, 6677, 2430"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6677, 2430",
+   "utilization_memory_clock_after": "97, 6677, 2400"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 845,
+   "utilization_memory_clock_before": "61, 6676, 2640",
+   "utilization_memory_clock_after": "98, 6676, 2385"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6676, 2385",
+   "utilization_memory_clock_after": "98, 6679, 2385"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.282,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6679, 2385",
+   "utilization_memory_clock_after": "98, 6671, 2325"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6671, 2325",
+   "utilization_memory_clock_after": "97, 6706, 2445"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 861,
+   "utilization_memory_clock_before": "97, 6706, 2445",
+   "utilization_memory_clock_after": "97, 6692, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.281,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2415",
+   "utilization_memory_clock_after": "98, 6691, 2340"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "58, 6691, 2370",
+   "utilization_memory_clock_after": "98, 6698, 2355"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6698, 2355",
+   "utilization_memory_clock_after": "97, 6689, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.357,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6689, 2415",
+   "utilization_memory_clock_after": "97, 6684, 2430"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6684, 2430",
+   "utilization_memory_clock_after": "97, 6684, 2370"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.27,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "94, 6684, 2430",
+   "utilization_memory_clock_after": "99, 6678, 2325"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6678, 2325",
+   "utilization_memory_clock_after": "98, 6673, 2325"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "72, 6673, 2415",
+   "utilization_memory_clock_after": "98, 6673, 2325"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 859,
+   "utilization_memory_clock_before": "98, 6673, 2325",
+   "utilization_memory_clock_after": "98, 6673, 2400"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6673, 2400",
+   "utilization_memory_clock_after": "96, 6688, 2370"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.347,
+   "arrivals": 869,
+   "utilization_memory_clock_before": "97, 6688, 2640",
+   "utilization_memory_clock_after": "97, 6685, 2445"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.329,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2445",
+   "utilization_memory_clock_after": "97, 6682, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.269,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6682, 2415",
+   "utilization_memory_clock_after": "99, 6644, 2265"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "48, 6644, 2550",
+   "utilization_memory_clock_after": "98, 6639, 2355"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.366,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6639, 2355",
+   "utilization_memory_clock_after": "94, 6666, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "94, 6666, 2415",
+   "utilization_memory_clock_after": "97, 6658, 2475"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2475",
+   "utilization_memory_clock_after": "98, 6657, 2355"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.328,
+   "arrivals": 831,
+   "utilization_memory_clock_before": "64, 6657, 2655",
+   "utilization_memory_clock_after": "96, 6652, 2415"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 860,
+   "utilization_memory_clock_before": "96, 6652, 2415",
+   "utilization_memory_clock_after": "97, 6652, 2460"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6652, 2460",
+   "utilization_memory_clock_after": "84, 6670, 2460"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.339,
+   "arrivals": 847,
+   "utilization_memory_clock_before": "84, 6670, 2460",
+   "utilization_memory_clock_after": "97, 6664, 2355"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6664, 2355",
+   "utilization_memory_clock_after": "97, 6663, 2370"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6663, 2370",
+   "utilization_memory_clock_after": "98, 6663, 2400"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.327,
+   "arrivals": 846,
+   "utilization_memory_clock_before": "98, 6663, 2400",
+   "utilization_memory_clock_after": "98, 6669, 2355"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.28,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6669, 2475",
+   "utilization_memory_clock_after": "98, 6662, 2310"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.352,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6662, 2310",
+   "utilization_memory_clock_after": "98, 6662, 2490"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6662, 2490",
+   "utilization_memory_clock_after": "97, 6657, 2325"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.348,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "85, 6657, 2385",
+   "utilization_memory_clock_after": "97, 6654, 2415"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.267,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6654, 2415",
+   "utilization_memory_clock_after": "99, 6638, 2340"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6638, 2340",
+   "utilization_memory_clock_after": "97, 6653, 2370"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6653, 2370",
+   "utilization_memory_clock_after": "98, 6654, 2370"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6654, 2370",
+   "utilization_memory_clock_after": "97, 6647, 2460"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.289,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6647, 2460",
+   "utilization_memory_clock_after": "98, 6647, 2370"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.287,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6647, 2370",
+   "utilization_memory_clock_after": "99, 6647, 2400"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6647, 2400",
+   "utilization_memory_clock_after": "95, 6642, 2415"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6642, 2625",
+   "utilization_memory_clock_after": "97, 6638, 2400"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6638, 2400",
+   "utilization_memory_clock_after": "97, 6654, 2415"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6654, 2415",
+   "utilization_memory_clock_after": "97, 6648, 2400"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6648, 2415",
+   "utilization_memory_clock_after": "97, 6654, 2430"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6654, 2430",
+   "utilization_memory_clock_after": "98, 6653, 2430"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6653, 2430",
+   "utilization_memory_clock_after": "97, 6647, 2415"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6647, 2415",
+   "utilization_memory_clock_after": "97, 6653, 2385"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.268,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6653, 2385",
+   "utilization_memory_clock_after": "99, 6647, 2340"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6647, 2340",
+   "utilization_memory_clock_after": "98, 6653, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 889,
+   "utilization_memory_clock_before": "77, 6653, 2445",
+   "utilization_memory_clock_after": "96, 6653, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.349,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6653, 2400",
+   "utilization_memory_clock_after": "98, 6653, 2430"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6653, 2430",
+   "utilization_memory_clock_after": "98, 6648, 2505"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6648, 2505",
+   "utilization_memory_clock_after": "98, 6648, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6648, 2400",
+   "utilization_memory_clock_after": "97, 6644, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.324,
+   "arrivals": 870,
+   "utilization_memory_clock_before": "97, 6644, 2400",
+   "utilization_memory_clock_after": "97, 6639, 2355"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6639, 2355",
+   "utilization_memory_clock_after": "97, 6654, 2355"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6654, 2475",
+   "utilization_memory_clock_after": "98, 6654, 2325"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6654, 2325",
+   "utilization_memory_clock_after": "98, 6648, 2385"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.356,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6648, 2385",
+   "utilization_memory_clock_after": "97, 6648, 2430"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6648, 2430",
+   "utilization_memory_clock_after": "97, 6654, 2355"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.28,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6654, 2445",
+   "utilization_memory_clock_after": "98, 6648, 2355"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.362,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6648, 2355",
+   "utilization_memory_clock_after": "97, 6648, 2445"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6648, 2445",
+   "utilization_memory_clock_after": "97, 6643, 2430"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.319,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6643, 2430",
+   "utilization_memory_clock_after": "97, 6638, 2310"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.324,
+   "arrivals": 871,
+   "utilization_memory_clock_before": "97, 6638, 2310",
+   "utilization_memory_clock_after": "98, 6654, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.345,
+   "arrivals": 889,
+   "utilization_memory_clock_before": "98, 6654, 2400",
+   "utilization_memory_clock_after": "97, 6648, 2595"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.287,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6653, 2595",
+   "utilization_memory_clock_after": "99, 6655, 2325"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.348,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6655, 2325",
+   "utilization_memory_clock_after": "97, 6656, 2460"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6656, 2460",
+   "utilization_memory_clock_after": "98, 6649, 2505"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.285,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6649, 2505",
+   "utilization_memory_clock_after": "96, 6656, 2370"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.266,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6656, 2370",
+   "utilization_memory_clock_after": "98, 6649, 2310"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.334,
+   "arrivals": 831,
+   "utilization_memory_clock_before": "98, 6649, 2655",
+   "utilization_memory_clock_after": "98, 6649, 2385"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6649, 2385",
+   "utilization_memory_clock_after": "97, 6667, 2445"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 827,
+   "utilization_memory_clock_before": "97, 6667, 2445",
+   "utilization_memory_clock_after": "97, 6651, 2415"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6651, 2595",
+   "utilization_memory_clock_after": "98, 6650, 2355"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6650, 2355",
+   "utilization_memory_clock_after": "97, 6645, 2445"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.361,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6644, 2445",
+   "utilization_memory_clock_after": "97, 6644, 2460"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6644, 2460",
+   "utilization_memory_clock_after": "97, 6659, 2370"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 838,
+   "utilization_memory_clock_before": "98, 6659, 2625",
+   "utilization_memory_clock_after": "97, 6659, 2400"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6659, 2400",
+   "utilization_memory_clock_after": "97, 6662, 2415"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.283,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6662, 2415",
+   "utilization_memory_clock_after": "99, 6662, 2310"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.324,
+   "arrivals": 824,
+   "utilization_memory_clock_before": "99, 6661, 2310",
+   "utilization_memory_clock_after": "97, 6675, 2415"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.35,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6675, 2415",
+   "utilization_memory_clock_after": "97, 6657, 2415"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6657, 2415",
+   "utilization_memory_clock_after": "97, 6673, 2400"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6673, 2400",
+   "utilization_memory_clock_after": "97, 6681, 2370"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "65, 6681, 2640",
+   "utilization_memory_clock_after": "98, 6675, 2415"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6675, 2415",
+   "utilization_memory_clock_after": "98, 6687, 2430"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6687, 2430",
+   "utilization_memory_clock_after": "97, 6690, 2400"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "89, 6690, 2370",
+   "utilization_memory_clock_after": "97, 6696, 2430"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.284,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6696, 2430",
+   "utilization_memory_clock_after": "84, 6697, 2385"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "84, 6697, 2385",
+   "utilization_memory_clock_after": "98, 6690, 2340"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6688, 2340",
+   "utilization_memory_clock_after": "98, 6697, 2370"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6697, 2370",
+   "utilization_memory_clock_after": "97, 6696, 2445"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.288,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6696, 2445",
+   "utilization_memory_clock_after": "98, 6682, 2355"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.271,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6682, 2355",
+   "utilization_memory_clock_after": "99, 6678, 2295"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "69, 6678, 2415",
+   "utilization_memory_clock_after": "98, 6678, 2355"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 880,
+   "utilization_memory_clock_before": "98, 6677, 2355",
+   "utilization_memory_clock_after": "97, 6678, 2370"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6678, 2370",
+   "utilization_memory_clock_after": "98, 6663, 2430"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.346,
+   "arrivals": 882,
+   "utilization_memory_clock_before": "98, 6663, 2430",
+   "utilization_memory_clock_after": "97, 6692, 2415"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6692, 2655",
+   "utilization_memory_clock_after": "97, 6692, 2355"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2355",
+   "utilization_memory_clock_after": "97, 6680, 2430"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2430",
+   "utilization_memory_clock_after": "97, 6698, 2310"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "49, 6698, 2595",
+   "utilization_memory_clock_after": "97, 6693, 2355"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6703, 2355",
+   "utilization_memory_clock_after": "97, 6703, 2355"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6703, 2355",
+   "utilization_memory_clock_after": "98, 6687, 2400"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6687, 2415",
+   "utilization_memory_clock_after": "96, 6687, 2445"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 871,
+   "utilization_memory_clock_before": "96, 6687, 2445",
+   "utilization_memory_clock_after": "97, 6685, 2505"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.351,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2505",
+   "utilization_memory_clock_after": "97, 6693, 2445"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.276,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2445",
+   "utilization_memory_clock_after": "98, 6696, 2265"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6696, 2265",
+   "utilization_memory_clock_after": "97, 6696, 2370"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.269,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6696, 2370",
+   "utilization_memory_clock_after": "99, 6696, 2295"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6696, 2640",
+   "utilization_memory_clock_after": "97, 6691, 2415"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.289,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6691, 2415",
+   "utilization_memory_clock_after": "98, 6691, 2385"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6691, 2385",
+   "utilization_memory_clock_after": "98, 6691, 2355"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.363,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "59, 6691, 2505",
+   "utilization_memory_clock_after": "97, 6697, 2445"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6697, 2445",
+   "utilization_memory_clock_after": "97, 6707, 2370"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6707, 2370",
+   "utilization_memory_clock_after": "98, 6693, 2385"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 869,
+   "utilization_memory_clock_before": "97, 6693, 2550",
+   "utilization_memory_clock_after": "98, 6688, 2370"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6688, 2370",
+   "utilization_memory_clock_after": "98, 6687, 2430"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6687, 2430",
+   "utilization_memory_clock_after": "98, 6692, 2430"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.339,
+   "arrivals": 883,
+   "utilization_memory_clock_before": "67, 6692, 2655",
+   "utilization_memory_clock_after": "97, 6692, 2430"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2430",
+   "utilization_memory_clock_after": "98, 6687, 2445"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6687, 2445",
+   "utilization_memory_clock_after": "98, 6687, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.328,
+   "arrivals": 873,
+   "utilization_memory_clock_before": "98, 6687, 2400",
+   "utilization_memory_clock_after": "97, 6682, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6682, 2430",
+   "utilization_memory_clock_after": "98, 6677, 2340"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.266,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6677, 2340",
+   "utilization_memory_clock_after": "99, 6677, 2325"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "85, 6677, 2445",
+   "utilization_memory_clock_after": "97, 6677, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.349,
+   "arrivals": 908,
+   "utilization_memory_clock_before": "97, 6677, 2400",
+   "utilization_memory_clock_after": "97, 6692, 2445"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2445",
+   "utilization_memory_clock_after": "96, 6689, 2355"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.281,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6689, 2355",
+   "utilization_memory_clock_after": "99, 6686, 2295"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.278,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6686, 2295",
+   "utilization_memory_clock_after": "99, 6692, 2340"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6692, 2340",
+   "utilization_memory_clock_after": "97, 6685, 2340"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "65, 6685, 2655",
+   "utilization_memory_clock_after": "97, 6685, 2415"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2415",
+   "utilization_memory_clock_after": "97, 6684, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6684, 2400",
+   "utilization_memory_clock_after": "98, 6676, 2370"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6676, 2490",
+   "utilization_memory_clock_after": "98, 6676, 2325"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 897,
+   "utilization_memory_clock_before": "98, 6676, 2325",
+   "utilization_memory_clock_after": "97, 6676, 2385"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.269,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6676, 2385",
+   "utilization_memory_clock_after": "99, 6640, 2310"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6640, 2310",
+   "utilization_memory_clock_after": "97, 6639, 2370"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6639, 2370",
+   "utilization_memory_clock_after": "97, 6638, 2430"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.358,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6638, 2430",
+   "utilization_memory_clock_after": "97, 6653, 2325"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "94, 6653, 2445",
+   "utilization_memory_clock_after": "97, 6653, 2355"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6653, 2355",
+   "utilization_memory_clock_after": "98, 6648, 2430"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6648, 2430",
+   "utilization_memory_clock_after": "98, 6648, 2325"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.363,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6648, 2445",
+   "utilization_memory_clock_after": "96, 6643, 2370"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "81, 6643, 2415",
+   "utilization_memory_clock_after": "97, 6638, 2430"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6638, 2430",
+   "utilization_memory_clock_after": "97, 6638, 2445"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6638, 2445",
+   "utilization_memory_clock_after": "98, 6638, 2325"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6638, 2625",
+   "utilization_memory_clock_after": "98, 6659, 2400"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.285,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6659, 2400",
+   "utilization_memory_clock_after": "98, 6659, 2295"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.268,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6659, 2430",
+   "utilization_memory_clock_after": "98, 6659, 2265"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.344,
+   "arrivals": 824,
+   "utilization_memory_clock_before": "98, 6659, 2265",
+   "utilization_memory_clock_after": "97, 6671, 2430"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.357,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6671, 2430",
+   "utilization_memory_clock_after": "97, 6668, 2445"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6668, 2445",
+   "utilization_memory_clock_after": "98, 6682, 2340"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.281,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6692, 2340",
+   "utilization_memory_clock_after": "99, 6684, 2340"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.325,
+   "arrivals": 828,
+   "utilization_memory_clock_before": "99, 6684, 2340",
+   "utilization_memory_clock_after": "97, 6677, 2370"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "89, 6677, 2625",
+   "utilization_memory_clock_after": "98, 6673, 2415"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6673, 2415",
+   "utilization_memory_clock_after": "97, 6667, 2400"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2400",
+   "utilization_memory_clock_after": "97, 6687, 2385"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6687, 2655",
+   "utilization_memory_clock_after": "97, 6692, 2400"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.282,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "16, 6692, 2655",
+   "utilization_memory_clock_after": "99, 6685, 2310"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6685, 2310",
+   "utilization_memory_clock_after": "98, 6684, 2490"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6684, 2490",
+   "utilization_memory_clock_after": "98, 6690, 2370"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "78, 6690, 2655",
+   "utilization_memory_clock_after": "98, 6685, 2415"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 821,
+   "utilization_memory_clock_before": "98, 6685, 2415",
+   "utilization_memory_clock_after": "97, 6698, 2430"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.327,
+   "arrivals": 823,
+   "utilization_memory_clock_before": "97, 6698, 2430",
+   "utilization_memory_clock_after": "98, 6690, 2415"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.457,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6690, 2415",
+   "utilization_memory_clock_after": "87, 6680, 2550"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "56, 6680, 2535",
+   "utilization_memory_clock_after": "97, 6694, 2370"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.292,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "36, 6694, 2655",
+   "utilization_memory_clock_after": "98, 6688, 2415"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6688, 2415",
+   "utilization_memory_clock_after": "96, 6688, 2445"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.329,
+   "arrivals": 843,
+   "utilization_memory_clock_before": "96, 6688, 2445",
+   "utilization_memory_clock_after": "97, 6696, 2370"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6696, 2370",
+   "utilization_memory_clock_after": "97, 6706, 2460"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6706, 2460",
+   "utilization_memory_clock_after": "98, 6706, 2445"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.33,
+   "arrivals": 854,
+   "utilization_memory_clock_before": "98, 6706, 2445",
+   "utilization_memory_clock_after": "97, 6698, 2355"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.378,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "40, 6698, 2655",
+   "utilization_memory_clock_after": "97, 6697, 2415"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.348,
+   "arrivals": 860,
+   "utilization_memory_clock_before": "97, 6701, 2415",
+   "utilization_memory_clock_after": "97, 6693, 2370"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.273,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2370",
+   "utilization_memory_clock_after": "98, 6698, 2310"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.391,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6698, 2310",
+   "utilization_memory_clock_after": "96, 6698, 2445"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.285,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6698, 2445",
+   "utilization_memory_clock_after": "98, 6699, 2355"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6699, 2355",
+   "utilization_memory_clock_after": "97, 6698, 2415"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6698, 2415",
+   "utilization_memory_clock_after": "97, 6695, 2340"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.329,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "48, 6695, 2655",
+   "utilization_memory_clock_after": "97, 6688, 2370"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 854,
+   "utilization_memory_clock_before": "97, 6688, 2370",
+   "utilization_memory_clock_after": "97, 6685, 2355"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2355",
+   "utilization_memory_clock_after": "98, 6686, 2355"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.295,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6686, 2655",
+   "utilization_memory_clock_after": "98, 6684, 2340"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.354,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6683, 2340",
+   "utilization_memory_clock_after": "97, 6691, 2445"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6691, 2445",
+   "utilization_memory_clock_after": "97, 6682, 2400"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "52, 6682, 2610",
+   "utilization_memory_clock_after": "97, 6671, 2355"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6671, 2355",
+   "utilization_memory_clock_after": "97, 6667, 2385"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2385",
+   "utilization_memory_clock_after": "96, 6667, 2400"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "88, 6667, 2640",
+   "utilization_memory_clock_after": "97, 6667, 2355"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2355",
+   "utilization_memory_clock_after": "98, 6697, 2385"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6697, 2385",
+   "utilization_memory_clock_after": "97, 6681, 2430"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.275,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "66, 6681, 2655",
+   "utilization_memory_clock_after": "99, 6682, 2325"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6682, 2325",
+   "utilization_memory_clock_after": "98, 6680, 2430"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6679, 2430",
+   "utilization_memory_clock_after": "97, 6677, 2400"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6676, 2430",
+   "utilization_memory_clock_after": "98, 6670, 2355"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.285,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6668, 2355",
+   "utilization_memory_clock_after": "99, 6665, 2355"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.326,
+   "arrivals": 908,
+   "utilization_memory_clock_before": "99, 6665, 2355",
+   "utilization_memory_clock_after": "97, 6659, 2340"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.277,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6659, 2340",
+   "utilization_memory_clock_after": "98, 6659, 2325"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6659, 2325",
+   "utilization_memory_clock_after": "98, 6659, 2400"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6659, 2625",
+   "utilization_memory_clock_after": "96, 6659, 2415"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.33,
+   "arrivals": 925,
+   "utilization_memory_clock_before": "96, 6659, 2415",
+   "utilization_memory_clock_after": "97, 6659, 2415"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6674, 2415",
+   "utilization_memory_clock_after": "97, 6674, 2415"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.348,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "66, 6674, 2640",
+   "utilization_memory_clock_after": "98, 6674, 2445"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 910,
+   "utilization_memory_clock_before": "98, 6674, 2445",
+   "utilization_memory_clock_after": "97, 6667, 2430"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.344,
+   "arrivals": 929,
+   "utilization_memory_clock_before": "97, 6667, 2430",
+   "utilization_memory_clock_after": "97, 6667, 2445"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2445",
+   "utilization_memory_clock_after": "98, 6674, 2355"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6674, 2490",
+   "utilization_memory_clock_after": "97, 6674, 2400"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.361,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6674, 2400",
+   "utilization_memory_clock_after": "98, 6669, 2460"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6669, 2460",
+   "utilization_memory_clock_after": "97, 6669, 2430"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6669, 2430",
+   "utilization_memory_clock_after": "97, 6674, 2430"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.268,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6674, 2430",
+   "utilization_memory_clock_after": "98, 6668, 2370"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6668, 2370",
+   "utilization_memory_clock_after": "98, 6667, 2370"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6667, 2655",
+   "utilization_memory_clock_after": "97, 6663, 2370"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6663, 2370",
+   "utilization_memory_clock_after": "98, 6674, 2460"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 830,
+   "utilization_memory_clock_before": "98, 6674, 2460",
+   "utilization_memory_clock_after": "97, 6669, 2400"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.328,
+   "arrivals": 843,
+   "utilization_memory_clock_before": "71, 6669, 2655",
+   "utilization_memory_clock_after": "97, 6669, 2385"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6669, 2385",
+   "utilization_memory_clock_after": "96, 6663, 2460"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6663, 2460",
+   "utilization_memory_clock_after": "97, 6674, 2355"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.286,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6674, 2355",
+   "utilization_memory_clock_after": "98, 6674, 2310"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6674, 2310",
+   "utilization_memory_clock_after": "97, 6693, 2400"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.285,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2400",
+   "utilization_memory_clock_after": "98, 6687, 2310"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6687, 2310",
+   "utilization_memory_clock_after": "98, 6680, 2400"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.278,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6680, 2400",
+   "utilization_memory_clock_after": "99, 6670, 2280"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.327,
+   "arrivals": 844,
+   "utilization_memory_clock_before": "99, 6670, 2280",
+   "utilization_memory_clock_after": "97, 6675, 2340"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6675, 2340",
+   "utilization_memory_clock_after": "97, 6698, 2430"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.358,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6698, 2430",
+   "utilization_memory_clock_after": "97, 6698, 2385"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "65, 6698, 2655",
+   "utilization_memory_clock_after": "98, 6692, 2370"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6697, 2370",
+   "utilization_memory_clock_after": "97, 6692, 2400"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 844,
+   "utilization_memory_clock_before": "97, 6692, 2400",
+   "utilization_memory_clock_after": "97, 6685, 2325"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2655",
+   "utilization_memory_clock_after": "98, 6685, 2370"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.349,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6685, 2370",
+   "utilization_memory_clock_after": "98, 6692, 2370"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6692, 2370",
+   "utilization_memory_clock_after": "97, 6686, 2430"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6686, 2430",
+   "utilization_memory_clock_after": "98, 6686, 2385"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6686, 2385",
+   "utilization_memory_clock_after": "98, 6645, 2415"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.28,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6645, 2415",
+   "utilization_memory_clock_after": "99, 6668, 2355"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6668, 2355",
+   "utilization_memory_clock_after": "98, 6666, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6666, 2400",
+   "utilization_memory_clock_after": "97, 6666, 2445"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 812,
+   "utilization_memory_clock_before": "97, 6666, 2445",
+   "utilization_memory_clock_after": "97, 6660, 2370"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.362,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6659, 2370",
+   "utilization_memory_clock_after": "97, 6650, 2430"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 830,
+   "utilization_memory_clock_before": "97, 6650, 2430",
+   "utilization_memory_clock_after": "97, 6650, 2415"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6650, 2415",
+   "utilization_memory_clock_after": "98, 6650, 2445"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6650, 2445",
+   "utilization_memory_clock_after": "97, 6650, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.351,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6650, 2400",
+   "utilization_memory_clock_after": "96, 6650, 2475"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.282,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6650, 2475",
+   "utilization_memory_clock_after": "99, 6649, 2385"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6649, 2400",
+   "utilization_memory_clock_after": "98, 6665, 2415"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.29,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6665, 2415",
+   "utilization_memory_clock_after": "99, 6665, 2385"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.335,
+   "arrivals": 817,
+   "utilization_memory_clock_before": "99, 6665, 2385",
+   "utilization_memory_clock_after": "97, 6658, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.354,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "42, 6658, 2445",
+   "utilization_memory_clock_after": "97, 6658, 2355"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.318,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2355",
+   "utilization_memory_clock_after": "97, 6643, 2355"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6643, 2355",
+   "utilization_memory_clock_after": "98, 6638, 2430"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.359,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6638, 2370",
+   "utilization_memory_clock_after": "96, 6663, 2475"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6663, 2475",
+   "utilization_memory_clock_after": "97, 6655, 2430"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6655, 2430",
+   "utilization_memory_clock_after": "97, 6655, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6655, 2400",
+   "utilization_memory_clock_after": "97, 6658, 2370"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.286,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2370",
+   "utilization_memory_clock_after": "99, 6658, 2265"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6658, 2265",
+   "utilization_memory_clock_after": "97, 6664, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6664, 2625",
+   "utilization_memory_clock_after": "97, 6662, 2415"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6662, 2415",
+   "utilization_memory_clock_after": "97, 6664, 2430"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.271,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6664, 2430",
+   "utilization_memory_clock_after": "99, 6658, 2295"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 828,
+   "utilization_memory_clock_before": "99, 6658, 2295",
+   "utilization_memory_clock_after": "97, 6656, 2355"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6656, 2355",
+   "utilization_memory_clock_after": "96, 6655, 2415"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.36,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6655, 2415",
+   "utilization_memory_clock_after": "96, 6651, 2415"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6651, 2445",
+   "utilization_memory_clock_after": "97, 6647, 2400"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6647, 2400",
+   "utilization_memory_clock_after": "97, 6647, 2445"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6647, 2445",
+   "utilization_memory_clock_after": "97, 6647, 2310"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.346,
+   "arrivals": 866,
+   "utilization_memory_clock_before": "58, 6647, 2640",
+   "utilization_memory_clock_after": "97, 6662, 2400"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6662, 2400",
+   "utilization_memory_clock_after": "96, 6662, 2400"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.267,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6662, 2400",
+   "utilization_memory_clock_after": "99, 6655, 2325"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.287,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6655, 2325",
+   "utilization_memory_clock_after": "99, 6655, 2325"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6655, 2325",
+   "utilization_memory_clock_after": "98, 6651, 2430"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6651, 2430",
+   "utilization_memory_clock_after": "96, 6647, 2415"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6647, 2415",
+   "utilization_memory_clock_after": "98, 6647, 2355"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6647, 2355",
+   "utilization_memory_clock_after": "97, 6662, 2385"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6662, 2385",
+   "utilization_memory_clock_after": "97, 6656, 2400"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.339,
+   "arrivals": 857,
+   "utilization_memory_clock_before": "97, 6656, 2400",
+   "utilization_memory_clock_after": "97, 6656, 2430"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6656, 2430",
+   "utilization_memory_clock_after": "97, 6665, 2385"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.267,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6665, 2385",
+   "utilization_memory_clock_after": "99, 6656, 2265"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.272,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "61, 6656, 2655",
+   "utilization_memory_clock_after": "99, 6656, 2295"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6656, 2295",
+   "utilization_memory_clock_after": "97, 6650, 2385"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 870,
+   "utilization_memory_clock_before": "97, 6650, 2445",
+   "utilization_memory_clock_after": "97, 6651, 2385"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6651, 2385",
+   "utilization_memory_clock_after": "98, 6645, 2430"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6645, 2430",
+   "utilization_memory_clock_after": "98, 6641, 2430"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 875,
+   "utilization_memory_clock_before": "98, 6641, 2430",
+   "utilization_memory_clock_after": "97, 6641, 2415"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "46, 6641, 2655",
+   "utilization_memory_clock_after": "97, 6641, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6641, 2355",
+   "utilization_memory_clock_after": "98, 6656, 2385"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.329,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6656, 2385",
+   "utilization_memory_clock_after": "98, 6655, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6655, 2355",
+   "utilization_memory_clock_after": "98, 6649, 2370"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.268,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6649, 2370",
+   "utilization_memory_clock_after": "98, 6655, 2310"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "51, 6655, 2370",
+   "utilization_memory_clock_after": "98, 6650, 2385"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6650, 2385",
+   "utilization_memory_clock_after": "97, 6650, 2460"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.347,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6650, 2460",
+   "utilization_memory_clock_after": "96, 6648, 2475"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.351,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6648, 2475",
+   "utilization_memory_clock_after": "97, 6644, 2460"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.325,
+   "arrivals": 885,
+   "utilization_memory_clock_before": "97, 6644, 2460",
+   "utilization_memory_clock_after": "97, 6640, 2400"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 888,
+   "utilization_memory_clock_before": "97, 6640, 2400",
+   "utilization_memory_clock_after": "97, 6656, 2460"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6656, 2460",
+   "utilization_memory_clock_after": "97, 6650, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.286,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "59, 6650, 2640",
+   "utilization_memory_clock_after": "98, 6650, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 884,
+   "utilization_memory_clock_before": "98, 6650, 2355",
+   "utilization_memory_clock_after": "97, 6651, 2475"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.363,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6649, 2475",
+   "utilization_memory_clock_after": "96, 6656, 2445"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6656, 2490",
+   "utilization_memory_clock_after": "97, 6653, 2415"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6650, 2415",
+   "utilization_memory_clock_after": "98, 6650, 2340"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.267,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6650, 2340",
+   "utilization_memory_clock_after": "98, 6649, 2280"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.312,
+   "arrivals": 866,
+   "utilization_memory_clock_before": "98, 6649, 2280",
+   "utilization_memory_clock_after": "97, 6677, 2430"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.348,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6677, 2430",
+   "utilization_memory_clock_after": "97, 6694, 2400"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6694, 2400",
+   "utilization_memory_clock_after": "98, 6686, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "76, 6686, 2655",
+   "utilization_memory_clock_after": "97, 6684, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.265,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6684, 2355",
+   "utilization_memory_clock_after": "99, 6678, 2310"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.359,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6678, 2595",
+   "utilization_memory_clock_after": "97, 6687, 2415"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.356,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "58, 6702, 2655",
+   "utilization_memory_clock_after": "97, 6708, 2400"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6708, 2400",
+   "utilization_memory_clock_after": "97, 6708, 2355"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6708, 2355",
+   "utilization_memory_clock_after": "97, 6707, 2310"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.283,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6707, 2640",
+   "utilization_memory_clock_after": "99, 6705, 2340"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.353,
+   "arrivals": 878,
+   "utilization_memory_clock_before": "99, 6705, 2340",
+   "utilization_memory_clock_after": "97, 6694, 2355"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6694, 2355",
+   "utilization_memory_clock_after": "98, 6681, 2355"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "67, 6681, 2490",
+   "utilization_memory_clock_after": "98, 6680, 2385"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6680, 2385",
+   "utilization_memory_clock_after": "97, 6689, 2325"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6689, 2325",
+   "utilization_memory_clock_after": "96, 6680, 2490"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.36,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6680, 2490",
+   "utilization_memory_clock_after": "97, 6697, 2430"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6697, 2445",
+   "utilization_memory_clock_after": "98, 6697, 2340"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6697, 2340",
+   "utilization_memory_clock_after": "97, 6709, 2370"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6709, 2370",
+   "utilization_memory_clock_after": "98, 6700, 2370"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6708, 2535",
+   "utilization_memory_clock_after": "98, 6702, 2370"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.289,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6702, 2370",
+   "utilization_memory_clock_after": "98, 6692, 2310"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6692, 2310",
+   "utilization_memory_clock_after": "97, 6687, 2385"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.323,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6687, 2415",
+   "utilization_memory_clock_after": "98, 6689, 2385"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.322,
+   "arrivals": 844,
+   "utilization_memory_clock_before": "98, 6689, 2385",
+   "utilization_memory_clock_after": "97, 6680, 2415"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6680, 2415",
+   "utilization_memory_clock_after": "97, 6680, 2400"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 860,
+   "utilization_memory_clock_before": "97, 6680, 2400",
+   "utilization_memory_clock_after": "97, 6678, 2415"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 867,
+   "utilization_memory_clock_before": "97, 6678, 2415",
+   "utilization_memory_clock_after": "97, 6693, 2445"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.283,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2445",
+   "utilization_memory_clock_after": "99, 6690, 2295"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.348,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6690, 2295",
+   "utilization_memory_clock_after": "98, 6690, 2415"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.269,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6690, 2415",
+   "utilization_memory_clock_after": "99, 6688, 2340"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.351,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "68, 6688, 2655",
+   "utilization_memory_clock_after": "97, 6683, 2475"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "read",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6683, 2475",
+   "utilization_memory_clock_after": "97, 6683, 2445"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "query",
+   "seconds": 1.349,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6683, 2445",
+   "utilization_memory_clock_after": "97, 6679, 2475"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "record",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6679, 2475",
+   "utilization_memory_clock_after": "98, 6690, 2370"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.328,
+   "arrivals": 822,
+   "utilization_memory_clock_before": "60, 6690, 2445",
+   "utilization_memory_clock_after": "98, 6686, 2340"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.346,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6686, 2340",
+   "utilization_memory_clock_after": "97, 6698, 2370"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6697, 2370",
+   "utilization_memory_clock_after": "97, 6694, 2355"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "query",
+   "seconds": 1.35,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6694, 2535",
+   "utilization_memory_clock_after": "97, 6689, 2445"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.325,
+   "arrivals": 820,
+   "utilization_memory_clock_before": "97, 6689, 2445",
+   "utilization_memory_clock_after": "97, 6689, 2400"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 805,
+   "utilization_memory_clock_before": "97, 6689, 2400",
+   "utilization_memory_clock_after": "97, 6709, 2325"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "graph",
+   "seconds": 1.281,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "56, 6709, 2625",
+   "utilization_memory_clock_after": "98, 6694, 2340"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6693, 2340",
+   "utilization_memory_clock_after": "97, 6692, 2355"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "graph",
+   "seconds": 1.288,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2355",
+   "utilization_memory_clock_after": "99, 6682, 2310"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "read",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6682, 2310",
+   "utilization_memory_clock_after": "97, 6678, 2430"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "read",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6678, 2430",
+   "utilization_memory_clock_after": "97, 6678, 2340"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "record",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "65, 6678, 2640",
+   "utilization_memory_clock_after": "98, 6663, 2430"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "graph",
+   "seconds": 1.279,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6663, 2430",
+   "utilization_memory_clock_after": "99, 6662, 2370"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 821,
+   "utilization_memory_clock_before": "99, 6662, 2370",
+   "utilization_memory_clock_after": "97, 6662, 2370"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "record",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6662, 2445",
+   "utilization_memory_clock_after": "97, 6662, 2445"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6662, 2445",
+   "utilization_memory_clock_after": "97, 6677, 2460"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "read",
+   "seconds": 1.329,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6677, 2460",
+   "utilization_memory_clock_after": "97, 6691, 2340"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "graph",
+   "seconds": 1.284,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "61, 6691, 2430",
+   "utilization_memory_clock_after": "99, 6684, 2325"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "query",
+   "seconds": 1.318,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "99, 6684, 2325",
+   "utilization_memory_clock_after": "98, 6683, 2355"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "query",
+   "seconds": 1.361,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6683, 2415",
+   "utilization_memory_clock_after": "96, 6679, 2460"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "record",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6679, 2460",
+   "utilization_memory_clock_after": "97, 6674, 2445"
+  }
+ ]
+}

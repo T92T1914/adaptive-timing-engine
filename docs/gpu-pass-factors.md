@@ -1,6 +1,6 @@
 # Why are passes longer inside the worker? Protocol
 
-In the [queue depth runs](gpu-queue-depth.md#passes-inside-the-worker-were-longer) the median completed pass inside the worker was longer than the card time of back to back passes in all 120 conditions. I could not say why. This page fixes how I test the candidate causes, before I have run any of them. It holds no result yet.
+In the [queue depth runs](gpu-queue-depth.md#passes-inside-the-worker-were-longer) the median completed pass inside the worker was longer than the card time of back to back passes in all 120 conditions. I could not say why. This page fixed how the candidate causes would be tested before any of them ran. It holds no result. The saved runs are listed under [The runs](#the-runs).
 
 ## What changes
 
@@ -17,7 +17,7 @@ Every condition starts from one plain pass: launch every chunk, then synchronize
 
 The graph is only an instrument. A graph cannot stop between chunks, so it is no mode of the engine. One worker thread is parked in every condition, `base` included, because `read` needs a worker to read. It is never given a request.
 
-`base` and `thread` also run under a free threaded 3.14t build, to take the interpreter lock out. The `torch` index I install from lists a `cp314t` wheel for Windows with CUDA 13.0. The machine has no 3.14t interpreter yet, so those two runs wait. The two builds cannot share one process, so their rounds are not interleaved with each other. The GIL runs here use Python 3.11.8, so setting them beside 3.14t would change the interpreter version and the `torch` wheel along with the lock. That pair needs a 3.14 GIL build beside it before a difference can be laid on the lock. The predictions for 3.14t reuse the call costs measured on 3.11.8.
+`base` and `thread` also run under a free threaded 3.14t build, to take the interpreter lock out. The `torch` index I install from lists a `cp314t` wheel for Windows with CUDA 13.0. When this page was written the machine had no 3.14t interpreter. Those two runs came later. The two builds cannot share one process, so their rounds are not interleaved with each other. The main GIL run uses Python 3.11.8, so setting it beside 3.14t would change the interpreter version and the `torch` wheel along with the lock. A 3.14 GIL run is needed beside it before a difference can be laid on the lock, and [The runs](#the-runs) lists one on 3.14.11. The predictions for 3.14t reuse the call costs measured on 3.11.8.
 
 ## Order and samples
 
@@ -45,3 +45,24 @@ The quick mode of `factor_run.py` swaps in a tiny model to check that the harnes
 ## Limits
 
 One card, one machine, one model and generated arrivals, on Windows under WDDM with a working desktop. The conditions run outside the worker, so a factor that only appears inside the worker's own thread would not show here. Nothing here is preemption or a latency bound.
+
+## The runs
+
+The three runs took place from 08:11 to 08:38 UTC on December 16, 2026, at revision `24dfc9a`. The predictions they answer were committed at `8490f2c`, at 04:57 UTC on December 14. Each build ran in its own process, one after the other, on the same card.
+
+| Build | Python | Conditions | Results |
+|---|---|---|---|
+| GIL | 3.11.8 | all six | [`gpu-factor-runs.json`](evidence/gpu-factor-runs.json) |
+| Free threaded | 3.14.11 | `base` and `thread` | [`gpu-factor-runs-free-threaded.json`](evidence/gpu-factor-runs-free-threaded.json) |
+| GIL | 3.14.11 | all six | [`gpu-factor-runs-gil-314.json`](evidence/gpu-factor-runs-gil-314.json) |
+
+The two 3.14.11 builds come from the `python` and `python-freethreaded` packages on NuGet that the [Python documentation for Windows](https://docs.python.org/3.14/using/windows.html) lists. Each package matched the SHA512 hash that the NuGet catalog publishes for it.
+
+| Package | SHA512 in the NuGet catalog |
+|---|---|
+| `python` 3.14.11 | `wulgx7C++1DVsQaHcx2HDs3WkJWf0K4jYTh2MS/lmgPX0ch/pt4VFS5YV2CnMq5zLQ/RUjbpwvZUeUooBaS3OQ==` |
+| `python-freethreaded` 3.14.11 | `T4HznPoeFbxBr0wb61VSIR2mLozRadBt20kViprAqhZeQ2XR4Pc77Y6/JzCYT69214amiZBGSxVXZzwPc95msg==` |
+
+Both were unpacked from the package archives into a folder of their own, with no installer run. `torch` 2.14.1 for CUDA 13.0 came from the same PyTorch index as the 3.11.8 environment, as its `cp314` and `cp314t` wheels. The 3.14.11 GIL build runs every GIL condition, so the free threaded pair can be compared with the Python release and the `torch` release held the same. Its predictions are the GIL rows, which come from call costs measured on 3.11.8.
+
+Each results file names the prediction commit, the time its run started and the card's readings before and after every block. The samples file beside it keeps every timed pass. Reading the runs against the predictions is the next step and is not on this page.

@@ -1,0 +1,1627 @@
+{
+ "schema_version": 1,
+ "revision": "24dfc9a17286c46aef54fff6623655bc2cd35e2d",
+ "tree_clean": true,
+ "quick": false,
+ "build": "free threaded",
+ "predictions_commit": "8490f2c667ad19fe15e81be341cbd4f1dd316529",
+ "predictions_committed": "2026-12-13T22:57:55-06:00",
+ "started_utc": "2026-12-16T08:22:44+00:00",
+ "finished_utc": "2026-12-16T08:26:33+00:00",
+ "card": "NVIDIA GeForce RTX 4090",
+ "driver": "621.47",
+ "driver_model": "WDDM",
+ "torch": "2.14.1+cu130",
+ "torch_cuda": "13.0",
+ "host": {
+  "python": "3.14.11 free-threading build (tags/v3.14.11:28de0e3, Dec  8 2026, 12:49:20) [MSC v.1944 64 bit (AMD64)]",
+  "free_threaded_build": true,
+  "gil_enabled": false,
+  "switch_interval_seconds": 0.005,
+  "high_resolution_waitable_timer": true,
+  "hardware_accelerated_gpu_scheduling": "on",
+  "hardware_accelerated_gpu_scheduling_source": "HwSchMode registry value, read only"
+ },
+ "settings": {
+  "sizes": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "conditions": [
+   "base",
+   "thread"
+  ],
+  "rounds": 20,
+  "passes_per_block": 500,
+  "warmup_per_block": 5,
+  "order_seed": 61,
+  "arrival_load": 1.5,
+  "percentile": "nearest rank",
+  "desktop_load": "a working desktop. Utilization, memory and core clock are read before and after every block as utilization.gpu,memory.used,clocks.sm"
+ },
+ "samples_file": "gpu-factor-runs-free-threaded-samples.json.gz",
+ "samples_sha256": "c1fc2809ba10f5f6f1e6e3ae72749f15b98dad111ee7bd0424c7c576f8e564bd",
+ "note": "One card, one machine, one model, generated arrivals. The graph replay is a floor for measuring and no mode of the engine. Nothing here is a latency bound.",
+ "rows": [
+  {
+   "chunk_blocks": 1,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4761,
+    "p99": 3.5955,
+    "p99_9": 3.9755
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4187,
+    "p99": 3.4874,
+    "p99_9": 3.8295
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.472,
+    "p99": 3.5958,
+    "p99_9": 3.9757
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4136,
+    "p99": 3.4456,
+    "p99_9": 3.853
+   },
+   "predicted_pass_ms": 2.3213
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4784,
+    "p99": 3.5907,
+    "p99_9": 4.0099
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4218,
+    "p99": 3.4529,
+    "p99_9": 3.8543
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.472,
+    "p99": 3.5624,
+    "p99_9": 3.9425
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4146,
+    "p99": 3.4437,
+    "p99_9": 3.8134
+   },
+   "predicted_pass_ms": 2.304
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4792,
+    "p99": 3.5845,
+    "p99_9": 3.9436
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4207,
+    "p99": 3.4396,
+    "p99_9": 3.7619
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4842,
+    "p99": 3.5871,
+    "p99_9": 3.9845
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4207,
+    "p99": 3.4744,
+    "p99_9": 3.8011
+   },
+   "predicted_pass_ms": 2.2979
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "base",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.478,
+    "p99": 3.5614,
+    "p99_9": 3.8952
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4187,
+    "p99": 3.4376,
+    "p99_9": 3.7806
+   },
+   "predicted_pass_ms": 2.2854
+  },
+  {
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "host_ms": {
+    "count": 10000,
+    "p50": 2.4629,
+    "p99": 3.5665,
+    "p99_9": 3.9562
+   },
+   "card_ms": {
+    "count": 10000,
+    "p50": 2.4105,
+    "p99": 3.4406,
+    "p99_9": 3.7765
+   },
+   "predicted_pass_ms": 2.2854
+  }
+ ],
+ "readings": [
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.32,
+   "arrivals": 814,
+   "utilization_memory_clock_before": "50, 6681, 2520",
+   "utilization_memory_clock_after": "97, 6706, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.309,
+   "arrivals": 801,
+   "utilization_memory_clock_before": "97, 6706, 2415",
+   "utilization_memory_clock_after": "96, 6691, 2415"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "66, 6691, 2670",
+   "utilization_memory_clock_after": "97, 6700, 2460"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.318,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6701, 2460",
+   "utilization_memory_clock_after": "97, 6701, 2445"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6701, 2445",
+   "utilization_memory_clock_after": "97, 6701, 2400"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.329,
+   "arrivals": 824,
+   "utilization_memory_clock_before": "59, 6701, 2655",
+   "utilization_memory_clock_after": "94, 6695, 2445"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.319,
+   "arrivals": 811,
+   "utilization_memory_clock_before": "94, 6695, 2445",
+   "utilization_memory_clock_after": "97, 6695, 2370"
+  },
+  {
+   "round": 0,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6695, 2370",
+   "utilization_memory_clock_after": "97, 6697, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.333,
+   "arrivals": 862,
+   "utilization_memory_clock_before": "97, 6691, 2400",
+   "utilization_memory_clock_after": "97, 6691, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6691, 2400",
+   "utilization_memory_clock_after": "97, 6706, 2445"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.317,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6706, 2445",
+   "utilization_memory_clock_after": "98, 6690, 2325"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "34, 6690, 2610",
+   "utilization_memory_clock_after": "97, 6700, 2400"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 847,
+   "utilization_memory_clock_before": "97, 6700, 2400",
+   "utilization_memory_clock_after": "98, 6706, 2355"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 852,
+   "utilization_memory_clock_before": "98, 6706, 2355",
+   "utilization_memory_clock_after": "97, 6706, 2355"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.332,
+   "arrivals": 855,
+   "utilization_memory_clock_before": "97, 6706, 2655",
+   "utilization_memory_clock_after": "97, 6692, 2385"
+  },
+  {
+   "round": 1,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.318,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2385",
+   "utilization_memory_clock_after": "98, 6696, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.339,
+   "arrivals": 891,
+   "utilization_memory_clock_before": "98, 6696, 2355",
+   "utilization_memory_clock_after": "97, 6691, 2430"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 885,
+   "utilization_memory_clock_before": "97, 6690, 2430",
+   "utilization_memory_clock_after": "98, 6687, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6687, 2355",
+   "utilization_memory_clock_after": "96, 6701, 2385"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6701, 2385",
+   "utilization_memory_clock_after": "97, 6706, 2400"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6703, 2400",
+   "utilization_memory_clock_after": "21, 6704, 2415"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "21, 6704, 2415",
+   "utilization_memory_clock_after": "97, 6695, 2355"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.326,
+   "arrivals": 868,
+   "utilization_memory_clock_before": "97, 6695, 2355",
+   "utilization_memory_clock_after": "97, 6689, 2370"
+  },
+  {
+   "round": 2,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.33,
+   "arrivals": 863,
+   "utilization_memory_clock_before": "97, 6689, 2370",
+   "utilization_memory_clock_after": "97, 6701, 2460"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6701, 2460",
+   "utilization_memory_clock_after": "98, 6694, 2325"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 862,
+   "utilization_memory_clock_before": "98, 6694, 2325",
+   "utilization_memory_clock_after": "97, 6670, 2400"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 849,
+   "utilization_memory_clock_before": "97, 6670, 2400",
+   "utilization_memory_clock_after": "97, 6664, 2400"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 881,
+   "utilization_memory_clock_before": "97, 6664, 2430",
+   "utilization_memory_clock_after": "97, 6664, 2385"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "88, 6664, 2655",
+   "utilization_memory_clock_after": "97, 6660, 2340"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.343,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6660, 2340",
+   "utilization_memory_clock_after": "97, 6660, 2445"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6660, 2445",
+   "utilization_memory_clock_after": "97, 6675, 2370"
+  },
+  {
+   "round": 3,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 857,
+   "utilization_memory_clock_before": "86, 6675, 2460",
+   "utilization_memory_clock_after": "96, 6671, 2340"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.317,
+   "arrivals": 836,
+   "utilization_memory_clock_before": "96, 6671, 2340",
+   "utilization_memory_clock_after": "97, 6668, 2370"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.341,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6668, 2370",
+   "utilization_memory_clock_after": "97, 6675, 2355"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6675, 2355",
+   "utilization_memory_clock_after": "97, 6668, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6668, 2400",
+   "utilization_memory_clock_after": "97, 6668, 2415"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 837,
+   "utilization_memory_clock_before": "97, 6668, 2415",
+   "utilization_memory_clock_after": "97, 6646, 2370"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 852,
+   "utilization_memory_clock_before": "89, 6646, 2640",
+   "utilization_memory_clock_after": "97, 6637, 2385"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.331,
+   "arrivals": 837,
+   "utilization_memory_clock_before": "97, 6637, 2385",
+   "utilization_memory_clock_after": "98, 6637, 2400"
+  },
+  {
+   "round": 4,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6637, 2400",
+   "utilization_memory_clock_after": "97, 6637, 2640"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.319,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6637, 2640",
+   "utilization_memory_clock_after": "97, 6637, 2355"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 839,
+   "utilization_memory_clock_before": "97, 6637, 2355",
+   "utilization_memory_clock_after": "96, 6637, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 859,
+   "utilization_memory_clock_before": "96, 6641, 2415",
+   "utilization_memory_clock_after": "97, 6664, 2385"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.345,
+   "arrivals": 867,
+   "utilization_memory_clock_before": "86, 6664, 2460",
+   "utilization_memory_clock_after": "97, 6658, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.319,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6658, 2415",
+   "utilization_memory_clock_after": "97, 6661, 2385"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.349,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6661, 2385",
+   "utilization_memory_clock_after": "97, 6662, 2415"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6661, 2415",
+   "utilization_memory_clock_after": "97, 6653, 2355"
+  },
+  {
+   "round": 5,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.345,
+   "arrivals": 862,
+   "utilization_memory_clock_before": "97, 6652, 2355",
+   "utilization_memory_clock_after": "97, 6655, 2445"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6655, 2445",
+   "utilization_memory_clock_after": "97, 6654, 2430"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6653, 2430",
+   "utilization_memory_clock_after": "97, 6655, 2355"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 847,
+   "utilization_memory_clock_before": "97, 6655, 2355",
+   "utilization_memory_clock_after": "97, 6649, 2400"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.33,
+   "arrivals": 850,
+   "utilization_memory_clock_before": "97, 6649, 2400",
+   "utilization_memory_clock_after": "84, 6649, 2430"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.329,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "84, 6649, 2430",
+   "utilization_memory_clock_after": "97, 6670, 2385"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "51, 6670, 2655",
+   "utilization_memory_clock_after": "96, 6684, 2400"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.343,
+   "arrivals": 845,
+   "utilization_memory_clock_before": "96, 6684, 2400",
+   "utilization_memory_clock_after": "96, 6676, 2445"
+  },
+  {
+   "round": 6,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 860,
+   "utilization_memory_clock_before": "96, 6676, 2445",
+   "utilization_memory_clock_after": "97, 6670, 2385"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 875,
+   "utilization_memory_clock_before": "97, 6670, 2640",
+   "utilization_memory_clock_after": "98, 6665, 2355"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 878,
+   "utilization_memory_clock_before": "98, 6665, 2355",
+   "utilization_memory_clock_after": "97, 6665, 2370"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6665, 2370",
+   "utilization_memory_clock_after": "73, 6659, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.352,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "73, 6659, 2400",
+   "utilization_memory_clock_after": "96, 6670, 2400"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "31, 6670, 2670",
+   "utilization_memory_clock_after": "97, 6668, 2370"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.324,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6667, 2370",
+   "utilization_memory_clock_after": "98, 6663, 2415"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.329,
+   "arrivals": 885,
+   "utilization_memory_clock_before": "98, 6663, 2415",
+   "utilization_memory_clock_after": "98, 6663, 2325"
+  },
+  {
+   "round": 7,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.333,
+   "arrivals": 882,
+   "utilization_memory_clock_before": "85, 6663, 2445",
+   "utilization_memory_clock_after": "97, 6691, 2430"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 839,
+   "utilization_memory_clock_before": "97, 6691, 2430",
+   "utilization_memory_clock_after": "96, 6699, 2430"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.316,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6691, 2430",
+   "utilization_memory_clock_after": "98, 6705, 2355"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 827,
+   "utilization_memory_clock_before": "98, 6705, 2355",
+   "utilization_memory_clock_after": "97, 6698, 2400"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6698, 2400",
+   "utilization_memory_clock_after": "97, 6691, 2430"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.335,
+   "arrivals": 835,
+   "utilization_memory_clock_before": "97, 6691, 2430",
+   "utilization_memory_clock_after": "97, 6691, 2415"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.32,
+   "arrivals": 814,
+   "utilization_memory_clock_before": "97, 6691, 2415",
+   "utilization_memory_clock_after": "95, 6686, 2355"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "95, 6686, 2355",
+   "utilization_memory_clock_after": "97, 6697, 2445"
+  },
+  {
+   "round": 8,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6697, 2445",
+   "utilization_memory_clock_after": "97, 6690, 2445"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.327,
+   "arrivals": 860,
+   "utilization_memory_clock_before": "97, 6690, 2445",
+   "utilization_memory_clock_after": "97, 6704, 2415"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.332,
+   "arrivals": 871,
+   "utilization_memory_clock_before": "97, 6704, 2415",
+   "utilization_memory_clock_after": "97, 6704, 2415"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6704, 2415",
+   "utilization_memory_clock_after": "97, 6689, 2400"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6685, 2400",
+   "utilization_memory_clock_after": "97, 6697, 2385"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6697, 2385",
+   "utilization_memory_clock_after": "97, 6698, 2400"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 884,
+   "utilization_memory_clock_before": "97, 6698, 2400",
+   "utilization_memory_clock_after": "97, 6703, 2400"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 883,
+   "utilization_memory_clock_before": "97, 6703, 2400",
+   "utilization_memory_clock_after": "97, 6710, 2400"
+  },
+  {
+   "round": 9,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6710, 2400",
+   "utilization_memory_clock_after": "98, 6695, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "63, 6695, 2655",
+   "utilization_memory_clock_after": "97, 6695, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.318,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6695, 2400",
+   "utilization_memory_clock_after": "96, 6690, 2400"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6690, 2400",
+   "utilization_memory_clock_after": "97, 6684, 2445"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.319,
+   "arrivals": 866,
+   "utilization_memory_clock_before": "97, 6684, 2445",
+   "utilization_memory_clock_after": "97, 6684, 2385"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.335,
+   "arrivals": 899,
+   "utilization_memory_clock_before": "97, 6684, 2385",
+   "utilization_memory_clock_after": "97, 6684, 2415"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 887,
+   "utilization_memory_clock_before": "97, 6684, 2415",
+   "utilization_memory_clock_after": "97, 6684, 2355"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.338,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "75, 6684, 2625",
+   "utilization_memory_clock_after": "97, 6699, 2370"
+  },
+  {
+   "round": 10,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.328,
+   "arrivals": 876,
+   "utilization_memory_clock_before": "56, 6699, 2655",
+   "utilization_memory_clock_after": "97, 6693, 2400"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.349,
+   "arrivals": 826,
+   "utilization_memory_clock_before": "97, 6693, 2400",
+   "utilization_memory_clock_after": "96, 6685, 2445"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6685, 2445",
+   "utilization_memory_clock_after": "97, 6694, 2445"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6694, 2445",
+   "utilization_memory_clock_after": "97, 6690, 2355"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 824,
+   "utilization_memory_clock_before": "97, 6690, 2355",
+   "utilization_memory_clock_after": "97, 6699, 2400"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6699, 2400",
+   "utilization_memory_clock_after": "96, 6683, 2415"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.331,
+   "arrivals": 827,
+   "utilization_memory_clock_before": "96, 6683, 2415",
+   "utilization_memory_clock_after": "97, 6689, 2400"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "30, 6689, 2460",
+   "utilization_memory_clock_after": "97, 6699, 2310"
+  },
+  {
+   "round": 11,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 826,
+   "utilization_memory_clock_before": "97, 6699, 2310",
+   "utilization_memory_clock_after": "97, 6698, 2430"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.325,
+   "arrivals": 844,
+   "utilization_memory_clock_before": "97, 6698, 2430",
+   "utilization_memory_clock_after": "97, 6698, 2460"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 859,
+   "utilization_memory_clock_before": "97, 6698, 2460",
+   "utilization_memory_clock_after": "97, 6698, 2370"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.331,
+   "arrivals": 843,
+   "utilization_memory_clock_before": "97, 6698, 2370",
+   "utilization_memory_clock_after": "97, 6693, 2385"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2385",
+   "utilization_memory_clock_after": "96, 6693, 2400"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 857,
+   "utilization_memory_clock_before": "96, 6693, 2400",
+   "utilization_memory_clock_after": "96, 6699, 2430"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.348,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "96, 6699, 2430",
+   "utilization_memory_clock_after": "97, 6700, 2385"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.335,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6700, 2385",
+   "utilization_memory_clock_after": "97, 6688, 2430"
+  },
+  {
+   "round": 12,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6688, 2430",
+   "utilization_memory_clock_after": "97, 6682, 2355"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.331,
+   "arrivals": 909,
+   "utilization_memory_clock_before": "95, 6682, 2595",
+   "utilization_memory_clock_after": "97, 6678, 2340"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.33,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6678, 2340",
+   "utilization_memory_clock_after": "97, 6674, 2430"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.317,
+   "arrivals": 913,
+   "utilization_memory_clock_before": "97, 6673, 2430",
+   "utilization_memory_clock_after": "97, 6682, 2370"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 929,
+   "utilization_memory_clock_before": "97, 6682, 2370",
+   "utilization_memory_clock_after": "97, 6710, 2370"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6710, 2370",
+   "utilization_memory_clock_after": "97, 6721, 2415"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.322,
+   "arrivals": 909,
+   "utilization_memory_clock_before": "97, 6721, 2415",
+   "utilization_memory_clock_after": "97, 6707, 2355"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6707, 2610",
+   "utilization_memory_clock_after": "97, 6702, 2415"
+  },
+  {
+   "round": 13,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.321,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6702, 2415",
+   "utilization_memory_clock_after": "97, 6696, 2430"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.328,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6696, 2430",
+   "utilization_memory_clock_after": "97, 6688, 2400"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.324,
+   "arrivals": 841,
+   "utilization_memory_clock_before": "97, 6690, 2400",
+   "utilization_memory_clock_after": "97, 6697, 2400"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.316,
+   "arrivals": 823,
+   "utilization_memory_clock_before": "97, 6697, 2400",
+   "utilization_memory_clock_after": "97, 6693, 2430"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6692, 2430",
+   "utilization_memory_clock_after": "97, 6699, 2415"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.332,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6694, 2415",
+   "utilization_memory_clock_after": "97, 6690, 2460"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.319,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6690, 2460",
+   "utilization_memory_clock_after": "97, 6686, 2355"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 839,
+   "utilization_memory_clock_before": "97, 6693, 2520",
+   "utilization_memory_clock_after": "96, 6696, 2385"
+  },
+  {
+   "round": 14,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.322,
+   "arrivals": 843,
+   "utilization_memory_clock_before": "84, 6696, 2400",
+   "utilization_memory_clock_after": "97, 6693, 2355"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 833,
+   "utilization_memory_clock_before": "97, 6693, 2355",
+   "utilization_memory_clock_after": "97, 6697, 2415"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.34,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6697, 2415",
+   "utilization_memory_clock_after": "97, 6708, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.338,
+   "arrivals": 820,
+   "utilization_memory_clock_before": "98, 6708, 2490",
+   "utilization_memory_clock_after": "98, 6715, 2415"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.329,
+   "arrivals": 823,
+   "utilization_memory_clock_before": "98, 6715, 2415",
+   "utilization_memory_clock_after": "97, 6697, 2400"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.321,
+   "arrivals": 810,
+   "utilization_memory_clock_before": "97, 6697, 2400",
+   "utilization_memory_clock_after": "97, 6694, 2280"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.345,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "86, 6694, 2640",
+   "utilization_memory_clock_after": "97, 6686, 2355"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.344,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6686, 2355",
+   "utilization_memory_clock_after": "97, 6678, 2355"
+  },
+  {
+   "round": 15,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.327,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6697, 2355",
+   "utilization_memory_clock_after": "97, 6712, 2550"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6712, 2550",
+   "utilization_memory_clock_after": "97, 6703, 2430"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.329,
+   "arrivals": 853,
+   "utilization_memory_clock_before": "97, 6703, 2430",
+   "utilization_memory_clock_after": "97, 6696, 2400"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.332,
+   "arrivals": 859,
+   "utilization_memory_clock_before": "97, 6696, 2400",
+   "utilization_memory_clock_after": "97, 6692, 2430"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.326,
+   "arrivals": 865,
+   "utilization_memory_clock_before": "97, 6692, 2430",
+   "utilization_memory_clock_after": "97, 6693, 2325"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.336,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6693, 2325",
+   "utilization_memory_clock_after": "97, 6689, 2370"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6689, 2370",
+   "utilization_memory_clock_after": "75, 6675, 2415"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "75, 6675, 2415",
+   "utilization_memory_clock_after": "97, 6670, 2370"
+  },
+  {
+   "round": 16,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 866,
+   "utilization_memory_clock_before": "62, 6670, 2640",
+   "utilization_memory_clock_after": "98, 6680, 2385"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.339,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6680, 2385",
+   "utilization_memory_clock_after": "97, 6695, 2385"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.326,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6695, 2385",
+   "utilization_memory_clock_after": "97, 6689, 2355"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.322,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6689, 2445",
+   "utilization_memory_clock_after": "97, 6688, 2385"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.323,
+   "arrivals": 881,
+   "utilization_memory_clock_before": "97, 6688, 2385",
+   "utilization_memory_clock_after": "97, 6688, 2385"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.322,
+   "arrivals": 875,
+   "utilization_memory_clock_before": "97, 6688, 2385",
+   "utilization_memory_clock_after": "98, 6682, 2340"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.334,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "53, 6682, 2655",
+   "utilization_memory_clock_after": "97, 6681, 2370"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.34,
+   "arrivals": 888,
+   "utilization_memory_clock_before": "97, 6681, 2370",
+   "utilization_memory_clock_after": "97, 6686, 2400"
+  },
+  {
+   "round": 17,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.334,
+   "arrivals": 880,
+   "utilization_memory_clock_before": "97, 6686, 2400",
+   "utilization_memory_clock_after": "97, 6690, 2415"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6690, 2415",
+   "utilization_memory_clock_after": "97, 6689, 2355"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.341,
+   "arrivals": 860,
+   "utilization_memory_clock_before": "90, 6689, 2655",
+   "utilization_memory_clock_after": "97, 6680, 2400"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.32,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6680, 2400",
+   "utilization_memory_clock_after": "97, 6685, 2370"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.333,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6687, 2370",
+   "utilization_memory_clock_after": "97, 6697, 2340"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.335,
+   "arrivals": 867,
+   "utilization_memory_clock_before": "49, 6697, 2655",
+   "utilization_memory_clock_after": "98, 6693, 2355"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "98, 6691, 2355",
+   "utilization_memory_clock_after": "97, 6693, 2400"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.337,
+   "arrivals": 857,
+   "utilization_memory_clock_before": "97, 6693, 2400",
+   "utilization_memory_clock_after": "97, 6686, 2445"
+  },
+  {
+   "round": 18,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.324,
+   "arrivals": 856,
+   "utilization_memory_clock_before": "97, 6686, 2445",
+   "utilization_memory_clock_after": "97, 6679, 2355"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "base",
+   "seconds": 1.325,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "93, 6679, 2625",
+   "utilization_memory_clock_after": "97, 6678, 2445"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "thread",
+   "seconds": 1.329,
+   "arrivals": 813,
+   "utilization_memory_clock_before": "97, 6678, 2445",
+   "utilization_memory_clock_after": "97, 6685, 2400"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "thread",
+   "seconds": 1.332,
+   "arrivals": 823,
+   "utilization_memory_clock_before": "97, 6685, 2400",
+   "utilization_memory_clock_after": "97, 6684, 2415"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "base",
+   "seconds": 1.337,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "56, 6684, 2655",
+   "utilization_memory_clock_after": "97, 6684, 2355"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 8,
+   "condition": "base",
+   "seconds": 1.342,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6684, 2355",
+   "utilization_memory_clock_after": "97, 6684, 2430"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 4,
+   "condition": "thread",
+   "seconds": 1.336,
+   "arrivals": 825,
+   "utilization_memory_clock_before": "97, 6684, 2430",
+   "utilization_memory_clock_after": "97, 6677, 2370"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 2,
+   "condition": "thread",
+   "seconds": 1.322,
+   "arrivals": 813,
+   "utilization_memory_clock_before": "98, 6677, 2430",
+   "utilization_memory_clock_after": "97, 6683, 2370"
+  },
+  {
+   "round": 19,
+   "chunk_blocks": 1,
+   "condition": "base",
+   "seconds": 1.331,
+   "arrivals": 0,
+   "utilization_memory_clock_before": "97, 6683, 2370",
+   "utilization_memory_clock_after": "97, 6676, 2400"
+  }
+ ]
+}
