@@ -11,7 +11,9 @@ in a new shuffled order. More starts therefore come from repeating the schedules
 longer ones, and only the count of starts decides whether a condition runs again. Each round
 is saved in the --parts folder when it ends, so the study can stop after any round and go on
 later, and the card is free in between. Rounds of a different revision, driver or
-environment are refused. Run from this folder in the GPU environment:
+environment are refused, and so is a folder with a round missing in the middle. A
+calculation that fails ends the study before its round is saved. Run from this folder in the
+GPU environment:
 
     python fresh_depth_run.py --parts PARTS --output ../../docs/evidence/gpu-fresh-depth-runs.json
 
@@ -27,6 +29,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 import torch
@@ -97,16 +100,23 @@ def run_identity(predictions, quick):
     }
 
 
+def part_path(folder, number):
+    return folder / f"round-{number:02d}.json.gz"
+
+
 def part_paths(folder):
-    """The saved rounds in order, up to the first one that is missing."""
-    paths = []
-    while (path := folder / f"round-{len(paths):02d}.json.gz").exists():
-        paths.append(path)
+    """The saved rounds in order. A gap is refused, since a new round would overwrite a later one."""
+    found = set(folder.glob("round-*.json.gz"))
+    paths = [part_path(folder, number) for number in range(len(found))]
+    if found != set(paths):
+        raise SystemExit(f"a round is missing before {max(found).name}")
     return paths
 
 
 def read_part(path, identity):
     part = json.loads(gzip.decompress(path.read_bytes()))
+    if part_path(path.parent, part["round"]) != path:
+        raise SystemExit(f"{path.name} holds round {part['round']}")
     changed = [key for key in identity if part["identity"].get(key) != identity[key]]
     if changed:
         raise SystemExit(f"{path.name} ran with a different {', '.join(changed)}")
@@ -121,6 +131,26 @@ def write_packed(path, value):
     os.replace(waiting, path)
 
 
+def card_reading(attempts=3):
+    """Utilization, memory and core clock as three whole numbers. A failed reading is taken again."""
+    for _ in range(attempts):
+        try:
+            reading = smi(READING)
+            if len([int(field) for field in reading.split(",")]) == 3:
+                return reading
+        except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+            pass
+    raise SystemExit("nvidia-smi gave no usable reading")
+
+
+def check_run(result, passes, requests):
+    """The worker catches a calculation that raises, so a lost one shows only in the counts."""
+    if result["failures"] or len(passes) != result["computed"] \
+            or result["computed"] + result["replaced"] != requests:
+        raise SystemExit(f"a calculation failed or never ended: {result['failures']} failures, "
+                         f"{result['computed']} computed, {len(passes)} samples, {result['replaced']} replaced")
+
+
 def run_round(order, chunked, inputs, settings):
     conditions = []
     for number, case in enumerate(order):
@@ -128,10 +158,11 @@ def run_round(order, chunked, inputs, settings):
         runs = []
         for seed in settings["seeds"]:
             passes = []
-            before = smi(READING)
+            before = card_reading()
             result = run_case(chunked[size], inputs, arrival, load, settings["units"][str(size)] / 1000.0,
                               settings["requests"], seed, DEPTH_MODE, depth=depth, passes=passes)
-            after = smi(READING)
+            after = card_reading()
+            check_run(result, passes, settings["requests"])
             runs.append({"seed": seed, "requests": settings["requests"],
                          "utilization_memory_clock_before": before, "utilization_memory_clock_after": after,
                          "arrival_lateness_ms": {key: round(value, 4) for key, value
@@ -169,7 +200,8 @@ def write_report(output, identity, settings, parts):
             "seeds": settings["seeds"], "requests_per_run": settings["requests"],
             "target_starts": settings["target"], "order_seed": tables.ORDER_SEED,
             "stopping_rule": "a condition runs again, once for every seed, while it holds fewer starts than the "
-                             "target. No metric is looked at",
+                             "target. The starts are the computed share times the requests, and no other metric "
+                             "is looked at. Late rounds hold only the conditions with a low computed share",
             "depth_null": "every chunk of the pass is queued",
             "time_unit_ms": settings["units"],
             "time_unit": "the time unit of the predictions, the mean host time of a pass with every chunk "
@@ -232,7 +264,7 @@ def main(argv=None):
         started = now()
         part = {"schema_version": 1, "round": len(paths), "identity": identity, "started_utc": started,
                 "conditions": run_round(order, chunked, inputs, settings), "finished_utc": now()}
-        paths.append(args.parts / f"round-{len(paths):02d}.json.gz")
+        paths.append(part_path(args.parts, len(paths)))
         write_packed(paths[-1], part)
         add_starts(starts, part)
         # The round is on disk. Holding it in memory would slow the collections of the next one.

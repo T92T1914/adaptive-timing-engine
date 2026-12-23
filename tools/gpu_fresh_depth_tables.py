@@ -41,8 +41,9 @@ def case_of(row):
 def round_order(cases, starts, target, number):
     """The conditions of one round: those still short of the target, in that round's own order.
 
-    Only the count of starts decides whether a condition runs again, never a metric. A
-    shuffled order spreads any drift of the desktop load over the conditions of the round.
+    Only the count of starts decides whether a condition runs again. A shuffled order spreads
+    any drift of the desktop load over the conditions of the round, and late rounds hold only
+    the conditions with a low computed share.
     """
     short = [case for case in cases if starts.get(case, 0) < target]
     return random.Random(f"{ORDER_SEED}/{number}").sample(short, len(short))

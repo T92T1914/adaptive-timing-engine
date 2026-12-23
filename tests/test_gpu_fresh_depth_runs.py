@@ -4,6 +4,7 @@ import gzip
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -147,6 +148,40 @@ class FreshRunCardTests(unittest.TestCase):
             self.run_quick()
         self.assertFalse(self.output.exists())
 
+    def test_a_missing_or_misplaced_round_is_refused_and_nothing_is_overwritten(self):
+        self.assertEqual(self.run_quick(), 0)
+        self.output.unlink()
+        first, second = sorted(self.parts.iterdir())[:2]
+        kept = first.read_bytes()
+        second_bytes = second.read_bytes()
+        first.unlink()
+        with self.assertRaisesRegex(SystemExit, "a round is missing"):
+            self.run_quick()
+        self.assertFalse(first.exists())
+        self.assertEqual(second.read_bytes(), second_bytes)
+        first.write_bytes(kept)
+        second.write_bytes(kept)
+        with self.assertRaisesRegex(SystemExit, "round-01.json.gz holds round 0"):
+            self.run_quick()
+        self.assertFalse(self.output.exists())
+
+    def test_a_failed_calculation_ends_the_study_before_its_round_is_saved(self):
+        import arrival_run
+        import fresh_depth_run
+        real = arrival_run.run_depth
+        calls = []
+
+        def failing(*args):
+            calls.append(args)
+            if len(calls) == 5:
+                raise RuntimeError("planted")
+            return real(*args)
+
+        with mock.patch.object(arrival_run, "run_depth", failing):
+            with self.assertRaisesRegex(SystemExit, "1 failures"):
+                self.run_quick()
+        self.assertEqual(fresh_depth_run.part_paths(self.parts), [])
+
     def test_a_full_run_starts_only_when_the_prediction_guard_lets_it(self):
         import fresh_depth_run
         refusal = SystemExit("the prediction commit is not on origin/main")
@@ -157,6 +192,67 @@ class FreshRunCardTests(unittest.TestCase):
         guard.assert_called_once_with(tables.PREDICTIONS)
         run_round.assert_not_called()
         self.assertFalse(self.parts.exists())
+
+    def test_a_full_run_refuses_a_tree_with_changes(self):
+        import fresh_depth_run
+        with mock.patch.object(fresh_depth_run, "committed_predictions", return_value=("0" * 40, "then")), \
+                mock.patch.object(fresh_depth_run, "git", return_value=" M model.py"):
+            with self.assertRaisesRegex(SystemExit, "no revision names"):
+                fresh_depth_run.main(["--output", str(self.output), "--parts", str(self.parts)])
+        self.assertFalse(self.parts.exists())
+
+    def test_the_guard_needs_the_prediction_commit_unchanged_and_on_origin_main(self):
+        import factor_run
+        root = self.output.parent / "repository"
+        root.mkdir()
+
+        def git(*args):
+            subprocess.run(["git", "-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                            "-c", "commit.gpgsign=false", *args], cwd=root, check=True, capture_output=True)
+
+        path = root / "predictions.json"
+        path.write_text("{}", encoding="utf-8")
+        git("init", "--quiet")
+        git("add", "predictions.json")
+        git("commit", "--quiet", "-m", "Add predictions")
+        with mock.patch.object(factor_run, "ROOT", root):
+            with self.assertRaisesRegex(SystemExit, "not on origin/main"):
+                factor_run.committed_predictions(path)
+            git("update-ref", "refs/remotes/origin/main", "HEAD")
+            self.assertRegex(factor_run.committed_predictions(path)[0], "^[0-9a-f]{40}$")
+            path.write_text("[]", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "not committed as it stands"):
+                factor_run.committed_predictions(path)
+
+    def test_every_run_takes_the_schedule_of_its_prediction(self):
+        import fresh_depth_run
+        predictions = json.loads(tables.PREDICTIONS.read_text(encoding="utf-8"))
+        settings = fresh_depth_run.study_settings(predictions, quick=False)
+        self.assertEqual(settings["target"], 10_000)
+        calls = []
+
+        def run_case(chunk_list, inputs, arrival, load, mean_pass, requests, seed, mode, depth, passes):
+            calls.append((chunk_list, depth, arrival, load, mean_pass, requests, seed, mode))
+            return {**dict.fromkeys(tables.WORKER_KEYS, 0), "replaced": requests,
+                    "arrival_lateness_ms": {"mean": 0.0, "p95": 0.0, "max": 0.0, "share_over_1ms": 0.0}}
+
+        with mock.patch.object(fresh_depth_run, "run_case", run_case), \
+                mock.patch.object(fresh_depth_run, "smi", return_value="7, 4000, 210"):
+            fresh_depth_run.run_round(settings["cases"], {size: size for size in (1, 2, 4, 8)}, None, settings)
+        units = predictions["settings"]["time_unit_ms"]
+        self.assertEqual(calls, [
+            (row["chunk_blocks"], row["depth"], row["arrival"], row["load"], units[str(row["chunk_blocks"])] / 1000.0,
+             predictions["settings"]["requests_per_run"], seed, "depth")
+            for row in predictions["rows"] for seed in predictions["settings"]["seeds"]])
+
+    def test_a_card_reading_is_taken_again_until_it_holds_three_numbers(self):
+        import fresh_depth_run
+        answers = ["[N/A], 4000, 210", subprocess.TimeoutExpired("nvidia-smi", 30), "7, 4000, 210"]
+        with mock.patch.object(fresh_depth_run, "smi", side_effect=answers):
+            self.assertEqual(fresh_depth_run.card_reading(), "7, 4000, 210")
+        with mock.patch.object(fresh_depth_run, "smi", return_value="[N/A], 4000, 210"):
+            with self.assertRaisesRegex(SystemExit, "no usable reading"):
+                fresh_depth_run.card_reading()
 
 
 if __name__ == "__main__":
