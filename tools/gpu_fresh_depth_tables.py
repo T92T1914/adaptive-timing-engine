@@ -30,6 +30,7 @@ spec.loader.exec_module(depth_tables)
 KEYS = depth_tables.KEYS
 TARGET_STARTS = depth_tables.TAIL_COUNT
 ORDER_SEED = 61
+ROUND_CONDITIONS = 40
 WORKER_KEYS = ("submitted", "computed", "replaced", "stale", "adopted", "failures", "adopted_check_mismatch")
 
 
@@ -38,15 +39,18 @@ def case_of(row):
     return tuple(row[key] for key in KEYS)
 
 
-def round_order(cases, starts, target, number):
-    """The conditions of one round: those still short of the target, in that round's own order.
+def round_order(cases, starts, turns, target, number):
+    """The conditions of one round: at most ROUND_CONDITIONS of those still short of the target.
 
-    Only the count of starts decides whether a condition runs again. A shuffled order spreads
-    any drift of the desktop load over the conditions of the round, and late rounds hold only
-    the conditions with a low computed share.
+    Only the count of starts decides whether a condition runs again. The conditions that have
+    run the fewest times come first, so each one has its second turn only after all of them had
+    a first. Conditions with equal turns are in that round's own shuffled order, which spreads
+    any drift of the desktop load over them. Late rounds hold only the conditions with a low
+    computed share.
     """
     short = [case for case in cases if starts.get(case, 0) < target]
-    return random.Random(f"{ORDER_SEED}/{number}").sample(short, len(short))
+    shuffled = random.Random(f"{ORDER_SEED}/{number}").sample(short, len(short))
+    return sorted(shuffled, key=lambda case: turns.get(case, 0))[:ROUND_CONDITIONS]
 
 
 def conditions_from(cases, parts):

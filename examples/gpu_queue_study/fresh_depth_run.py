@@ -6,11 +6,12 @@ unchanged and already on origin/main. Every single run answers it as written: on
 of the predictions, with its seed, request count and time unit, through the depth mode of
 arrival_run.run_case.
 
-A round runs each condition that still holds fewer than 10,000 starts once for every seed,
-in a new shuffled order. More starts therefore come from repeating the schedules and not from
-longer ones, and only the count of starts decides whether a condition runs again. Each round
-is saved in the --parts folder when it ends, so the study can stop after any round and go on
-later, and the card is free in between. Rounds of a different revision, driver or
+A round takes at most 40 of the conditions that still hold fewer than 10,000 starts, those
+with the fewest turns first and shuffled among equal turns, and runs each one once for every
+seed. More starts therefore come from repeating the schedules and not from longer ones, and
+only the count of starts decides whether a condition runs again. Each round is saved in the
+--parts folder when it ends, so the study can stop after any round and go on later, and the
+card is free in between. Rounds of a different revision, driver or
 environment are refused, and so is a folder with a round missing in the middle. A
 calculation that fails ends the study before its round is saved. Run from this folder in the
 GPU environment:
@@ -179,9 +180,10 @@ def run_round(order, chunked, inputs, settings):
     return conditions
 
 
-def add_starts(starts, part):
+def add_round(starts, turns, part):
     for condition in part["conditions"]:
         case = tables.case_of(condition)
+        turns[case] = turns.get(case, 0) + 1
         starts[case] = starts.get(case, 0) + sum(len(run["samples"]) for run in condition["runs"])
 
 
@@ -199,9 +201,12 @@ def write_report(output, identity, settings, parts):
         "settings": {
             "seeds": settings["seeds"], "requests_per_run": settings["requests"],
             "target_starts": settings["target"], "order_seed": tables.ORDER_SEED,
+            "conditions_per_round": tables.ROUND_CONDITIONS,
             "stopping_rule": "a condition runs again, once for every seed, while it holds fewer starts than the "
                              "target. The starts are the computed share times the requests, and no other metric "
-                             "is looked at. Late rounds hold only the conditions with a low computed share",
+                             "is looked at. A round takes the conditions with the fewest turns first, and late "
+                             "rounds hold only those with a low computed share. One turn for every "
+                             "condition takes several rounds, and time can pass between them",
             "depth_null": "every chunk of the pass is queued",
             "time_unit_ms": settings["units"],
             "time_unit": "the time unit of the predictions, the mean host time of a pass with every chunk "
@@ -243,14 +248,15 @@ def main(argv=None):
     identity = run_identity(predictions, args.quick)
     args.parts.mkdir(parents=True, exist_ok=True)
     paths = part_paths(args.parts)
-    starts = {}
+    starts, turns = {}, {}
     for path in paths:
-        add_starts(starts, read_part(path, identity))
+        add_round(starts, turns, read_part(path, identity))
     left = args.rounds
     chunked = inputs = None
-    while order := tables.round_order(settings["cases"], starts, settings["target"], len(paths)):
+    while order := tables.round_order(settings["cases"], starts, turns, settings["target"], len(paths)):
         if left == 0:
-            print(f"rounds saved: {len(paths)}, conditions below {settings['target']} starts: {len(order)}")
+            short = sum(starts.get(case, 0) < settings["target"] for case in settings["cases"])
+            print(f"rounds saved: {len(paths)}, conditions below {settings['target']} starts: {short}")
             return 0
         if chunked is None:
             blocks, inputs = model.build()
@@ -266,7 +272,7 @@ def main(argv=None):
                 "conditions": run_round(order, chunked, inputs, settings), "finished_utc": now()}
         paths.append(part_path(args.parts, len(paths)))
         write_packed(paths[-1], part)
-        add_starts(starts, part)
+        add_round(starts, turns, part)
         # The round is on disk. Holding it in memory would slow the collections of the next one.
         del part
         left = None if left is None else left - 1

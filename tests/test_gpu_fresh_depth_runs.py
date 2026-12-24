@@ -35,16 +35,27 @@ class RoundOrderTests(unittest.TestCase):
 
     def test_a_round_holds_only_the_conditions_still_short_of_the_target(self):
         starts = {self.cases[0]: 100, self.cases[1]: 99, self.cases[2]: 250}
-        order = tables.round_order(self.cases, starts, 100, 3)
+        order = tables.round_order(self.cases, starts, {}, 100, 3)
         self.assertEqual(sorted(order, key=str), sorted([self.cases[1], *self.cases[3:]], key=str))
 
     def test_each_round_has_its_own_order_and_the_same_one_every_time(self):
-        first = tables.round_order(self.cases, {}, 100, 0)
-        self.assertEqual(first, tables.round_order(self.cases, {}, 100, 0))
-        self.assertNotEqual(first, tables.round_order(self.cases, {}, 100, 1))
+        first = tables.round_order(self.cases, {}, {}, 100, 0)
+        self.assertEqual(first, tables.round_order(self.cases, {}, {}, 100, 0))
+        self.assertNotEqual(first, tables.round_order(self.cases, {}, {}, 100, 1))
+
+    def test_a_round_is_capped_and_every_condition_has_a_turn_before_any_has_a_second(self):
+        cases = [(4, 8, depth, "poisson", 0.9) for depth in range(100)]
+        turns = {}
+        for number in range(5):
+            order = tables.round_order(cases, {}, turns, 100, number)
+            self.assertEqual((len(order), len(set(order))), (tables.ROUND_CONDITIONS,) * 2)
+            for case in order:
+                turns[case] = turns.get(case, 0) + 1
+            self.assertLessEqual(max(turns.values()) - min(turns.get(case, 0) for case in cases), 1)
+        self.assertEqual(set(turns.values()), {2})
 
     def test_no_round_is_left_once_every_condition_holds_the_target(self):
-        self.assertEqual(tables.round_order(self.cases, {case: 100 for case in self.cases}, 100, 2), [])
+        self.assertEqual(tables.round_order(self.cases, {case: 100 for case in self.cases}, {}, 100, 2), [])
 
 
 class FreshSummaryTests(unittest.TestCase):
@@ -137,6 +148,18 @@ class FreshRunCardTests(unittest.TestCase):
             self.assertGreaterEqual(row["starts"], report["settings"]["target_starts"])
             self.assertEqual(row["worker"]["computed"], row["starts"])
             self.assertEqual(row["worker"]["failures"], 0)
+
+    def test_a_resumed_study_gives_each_condition_a_turn_before_any_has_a_second(self):
+        import fresh_depth_run
+        with mock.patch.object(fresh_depth_run.tables, "ROUND_CONDITIONS", 1):
+            for _ in range(4):
+                self.assertEqual(self.run_quick("--rounds", "1"), 0)
+        held = []
+        for path in sorted(self.parts.iterdir()):
+            conditions = json.loads(gzip.decompress(path.read_bytes()))["conditions"]
+            held.extend(tables.case_of(condition) for condition in conditions)
+        self.assertEqual(len(held), 4)
+        self.assertEqual((len(set(held[:2])), len(set(held[2:]))), (2, 2))
 
     def test_a_round_of_another_revision_is_refused(self):
         self.assertEqual(self.run_quick("--rounds", "1"), 0)
