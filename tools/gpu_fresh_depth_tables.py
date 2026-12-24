@@ -2,11 +2,12 @@
 
     python tools/gpu_fresh_depth_tables.py
 
-The runs are in docs/evidence/gpu-fresh-depth-runs.json, and one sample for every
-calculation that started is in docs/evidence/gpu-fresh-depth-runs-samples.json.gz. The
-predictions are docs/evidence/gpu-enqueue-predictions.json, which hold the measured launch
-time and new seeds. The metrics, the percentiles and the 25 percent rule for a miss are those
-of tools/gpu_depth_run_tables.py. The adopted age has a tail here too, and it rests on the
+examples/gpu_queue_study/fresh_depth_run.py writes the runs to
+docs/evidence/gpu-fresh-depth-runs.json and one sample for every calculation that started to
+docs/evidence/gpu-fresh-depth-runs-samples.json.gz. The predictions are
+docs/evidence/gpu-enqueue-predictions.json, which hold the measured launch time and new
+seeds. The metrics, the percentiles and the 25 percent rule for a miss are those of
+tools/gpu_depth_run_tables.py. The adopted age has a tail here too, and it rests on the
 adopted results of a condition, which are fewer than its starts. This file needs only the
 standard library, so the comparison can be checked on a machine with no GPU.
 """

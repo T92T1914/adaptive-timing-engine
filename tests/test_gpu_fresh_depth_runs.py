@@ -1,4 +1,4 @@
-"""The fresh depth runs answer the committed predictions and hold 10,000 starts each."""
+"""The fresh depth runner answers the committed predictions and repeats conditions up to the target."""
 import ast
 import gzip
 import importlib.util

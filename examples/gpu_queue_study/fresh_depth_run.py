@@ -1,20 +1,20 @@
 """Run the worker over the fresh depth conditions until each one holds 10,000 starts.
 
 The predictions in docs/evidence/gpu-enqueue-predictions.json use the measured launch time
-and seeds that no earlier run used. The run refuses to start unless that file is committed,
-unchanged and already on origin/main. Every single run answers it as written: one schedule
-of the predictions, with its seed, request count and time unit, through the depth mode of
-arrival_run.run_case.
+and arrival schedules that no earlier study used. The study refuses to start unless that file
+is committed, unchanged and already on origin/main. Every single run answers it as written:
+one schedule of the predictions, with its seed, request count and time unit, through the
+depth mode of arrival_run.run_case. --quick skips these checks, takes a few requests of one
+older schedule and is only for tests.
 
 A round takes at most 40 of the conditions that still hold fewer than 10,000 starts, those
 with the fewest turns first and shuffled among equal turns, and runs each one once for every
 seed. More starts therefore come from repeating the schedules and not from longer ones, and
 only the count of starts decides whether a condition runs again. Each round is saved in the
 --parts folder when it ends, so the study can stop after any round and go on later, and the
-card is free in between. Rounds of a different revision, driver or
-environment are refused, and so is a folder with a round missing in the middle. A
-calculation that fails ends the study before its round is saved. Run from this folder in the
-GPU environment:
+card is free in between. Rounds of a different revision, driver or environment are refused,
+and so is a folder with a round missing in the middle. A calculation that fails ends the
+study before its round is saved. Run from this folder in the GPU environment:
 
     python fresh_depth_run.py --parts PARTS --output ../../docs/evidence/gpu-fresh-depth-runs.json
 
@@ -44,7 +44,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import gpu_fresh_depth_tables as tables  # noqa: E402
 
 READING = "utilization.gpu,memory.used,clocks.sm"
-QUICK = {"sizes": (4,), "depths": (2, None), "arrivals": ("poisson",), "loads": (0.9,), "seeds": (11,),
+QUICK = {"sizes": (4,), "depths": (2, None), "arrivals": ("poisson",), "loads": (0.9,), "seeds": (7,),
          "requests": 40, "target": 60}
 PRIORITIES = {0x40: "idle", 0x4000: "below normal", 0x20: "normal", 0x8000: "above normal", 0x80: "high",
               0x100: "realtime"}
