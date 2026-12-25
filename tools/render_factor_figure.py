@@ -204,7 +204,7 @@ def main():
         print("Both pass factor editions match the saved runs and renderer")
         return
     if args.font_dir is None:
-        parser.error("--font-dir is required for authoring; no font download is performed")
+        parser.error("--font-dir is required for authoring, and no font is downloaded")
     panels = load_data()
     files, font_evidence = font_files(args.font_dir)
     description = json.dumps(semantic_record(panels), sort_keys=True)

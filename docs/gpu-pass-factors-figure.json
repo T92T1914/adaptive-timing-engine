@@ -237,8 +237,8 @@
     "docs/evidence/gpu-factor-predictions.json": "2dfedc1ccb5d8645c889b8f3850feda4a5aba29606baec1a0f63788ec61db431",
     "tools/obscur-figure.json": "14c0a35e48c0a7b1188c4e5b455f8a811d34fcf091a49ca071589173ca2f5a3f",
     "tools/obscur_figure.py": "d39abb987501edd40cd1842247bb3d0bdfc1a0cec1a4bd230ec90fbb00caa7bd",
-    "tools/gpu_factor_run_tables.py": "af44d4bbc53d8a631e61f63723501c18f2a102fc4c073b9baae5a748ef830bc7",
-    "tools/render_factor_figure.py": "2de8a01d835f8a307ca432eb297714413b38e3ea245912c1a59e6d56fe937bdc"
+    "tools/gpu_factor_run_tables.py": "fe9fa28bd819e290f80f7cc6bb323d911f24092a2c17d8af3f743e022f7ec52a",
+    "tools/render_factor_figure.py": "09a9aad6ca6e71f520a93f062b3c87eec7a16eba59edceb3f8e7525ba1db1e16"
   },
   "outputs_sha256": {
     "docs/gpu-pass-factors-obscur-wide.png": "a6453cf8254f114bef29a2e6066240e2763429bc8ccb1daf9406adab1b6376da",

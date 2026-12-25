@@ -48,7 +48,12 @@ class ResultsPageTests(unittest.TestCase):
                                  ("graph", "by {} to {} percent for `graph`")):
             found = [100 * row["relative"] for row in self.rows if row["condition"] == condition]
             self.says(words.format(f"{min(found):.1f}", f"{max(found):.1f}"))
-        self.says(f"cannot see an effect below about {self.rows[0]['predicted_ms'] * tables_tool.MISS_SHARE:.2f} ms")
+        base = [row for row in self.rows if row["condition"] == "base"]
+        share = tables_tool.MISS_SHARE
+        added = [(1 + share) * row["predicted_ms"] - row["host_ms"]["p50"] for row in base]
+        removed = [row["host_ms"]["p50"] - (1 - share) * row["predicted_ms"] for row in base]
+        self.says(f"would have needed {min(added):.2f} to {max(added):.2f} ms to become a miss, "
+                  f"and a removed one {min(removed):.2f} to {max(removed):.2f} ms")
         self.assertLessEqual(max(abs(row["predicted_effect_ms"]) for row in self.rows
                                  if "effect_ms" in row), 0.001)
 

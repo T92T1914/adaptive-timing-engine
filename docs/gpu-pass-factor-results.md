@@ -1,6 +1,6 @@
 # Pass time by factor
 
-The [queue depth runs](gpu-queue-depth.md#passes-inside-the-worker-were-longer) found that the median completed pass inside the worker was longer than the card time of back to back passes. The [protocol](gpu-pass-factors.md) fixed how five candidate causes and a CUDA graph floor would be tested, one change at a time, and its predictions were committed before any sample. This page sets the three saved runs beside them.
+The [queue depth runs](gpu-queue-depth.md#passes-inside-the-worker-were-longer) found that the median completed pass inside the worker was longer than the card time of back to back passes. The [protocol](gpu-pass-factors.md) fixed how four candidate causes, a free threaded build and a CUDA graph floor would be tested, one change at a time, and its predictions were committed before any sample. This page sets the three saved runs beside them.
 
 No one change accounts for the longer passes. The largest effect on a median pass was 0.118 ms, and it came from the CUDA graph, which removes time. The largest addition was 0.093 ms. The tests ran outside the worker.
 
@@ -19,7 +19,7 @@ There is also a [narrow edition](gpu-pass-factors-obscur.png), and both editions
 
 The protocol calls a measured median more than 25 percent from its prediction a miss. None of the 56 rows misses. The furthest is 10.3 percent above. Every median is above its prediction, by 6.0 to 8.6 percent for `base` and by 1.7 to 3.6 percent for `graph`. Why they sit above is not explained.
 
-A pass is about 2.3 ms, so the 25 percent rule cannot see an effect below about 0.58 ms. The protocol reads smaller effects as a condition's value minus the `base` value of the same chunk size in the same run. The predictions put every one of those differences at 0.001 ms or less on the median.
+The rule compares a median with its prediction and not with `base`, and every `base` median already sat above its prediction. An added effect would have needed 0.38 to 0.44 ms to become a miss, and a removed one 0.72 to 0.77 ms. The protocol reads smaller effects as a condition's value minus the `base` value of the same chunk size in the same run. The predictions put every one of those differences at 0.001 ms or less on the median.
 
 The last column of the first table pairs each condition with `base` inside each of the 20 rounds, which counts how often its round median was the higher one. A count near 10 is what no effect would look like. It was added when the runs were read and is not part of the protocol.
 
@@ -40,7 +40,7 @@ Taking the interpreter lock out changed little here. With the Python release and
 
 In the builds with the lock, p99 sits 1.11 to 1.22 ms above the median for `base` and 1.11 to 1.16 ms above it for `graph`. The graph replay has one launch and no Python between chunks, and it keeps a tail of about the same length. Its p99 is 0.063 to 0.204 ms below that of `base` and its p99.9 is 0.028 to 0.456 ms below, which is partly the shift already in the median. So no host factor measured here explains the tail.
 
-What these runs cannot separate is the path that submits work to the card under the Windows display driver (WDDM) and the card itself. Telling them apart needs a profiler that the limits of this study keep out. All three receipts record hardware accelerated GPU scheduling as on. Nothing was changed to test the other setting.
+These runs also cannot separate the path that submits work to the card under the Windows display driver (WDDM), the card itself and other programs on the working desktop. Telling the first two apart needs a profiler. None was run, because this study uses no profiler that asks for administrator rights or the GPU counter permission. All three receipts record hardware accelerated GPU scheduling as on. Nothing was changed to test the other setting.
 
 A p99.9 rests on the slowest 10 passes of 10,000. The differences from `base` at p99.9 run from -0.456 to +0.318 ms, and one condition can be above in one build and below in the other.
 

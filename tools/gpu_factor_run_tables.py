@@ -1,7 +1,7 @@
 """Set the saved factor runs beside the committed predictions.
 
-The predicted pass, the median, p99 and p99.9 come from the saved results files. The
-effect of a factor is its value minus the base value of the same chunk size and run.
+The predicted pass comes from the committed predictions file, and the median, p99 and
+p99.9 from the saved results files. The effect of a factor is its value minus the base value of the same chunk size and run.
 The round count comes from the saved samples, which keep the passes in the order they
 ran: it is the number of rounds in which the median of the condition was above the median
 of base in the same round.
