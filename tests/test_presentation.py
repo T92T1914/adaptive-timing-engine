@@ -1,9 +1,12 @@
 import copy
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.parse import unquote
+from xml.etree import ElementTree
 
 from adaptive_timing.presentation import (appearance_css, report_hash,
                                           tokens, write_viewer)
@@ -15,6 +18,18 @@ def payload(document, name):
 
 
 class PresentationTests(unittest.TestCase):
+    def test_project_page_names_an_obscur_icon(self):
+        root = Path(__file__).resolve().parents[1]
+        page = (root / "site/index.html").read_text(encoding="utf-8")
+        links = re.findall(r'<link rel="icon" type="image/svg\+xml" href="data:image/svg\+xml,([^"]+)">', page)
+        self.assertEqual(len(links), 1)
+        self.assertNotIn("#", links[0])
+        icon = ElementTree.fromstring(unquote(links[0]))
+        palette = json.loads((root / "tools/obscur-figure.json").read_text(encoding="utf-8"))["colors"]
+        fills = [node.get(key) for node in icon.iter() for key in ("fill", "stroke") if node.get(key)]
+        self.assertTrue(fills)
+        self.assertLessEqual(set(fills), set(palette.values()))
+
     def test_retained_values_and_originals_survive_new_rendition(self):
         report, archive_hash = retained_report()
         original = copy.deepcopy(report)
