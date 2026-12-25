@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 
 from adaptive_timing.presentation import (appearance_css, report_hash,
                                           tokens, write_viewer)
+from tools.render_causal_report import render as render_causal
 from tools.render_saved_viewer import render, retained_report
 
 
@@ -29,6 +30,17 @@ class PresentationTests(unittest.TestCase):
         fills = [node.get(key) for node in icon.iter() for key in ("fill", "stroke") if node.get(key)]
         self.assertTrue(fills)
         self.assertLessEqual(set(fills), set(palette.values()))
+
+    def test_generated_pages_name_the_project_page_icon(self):
+        root = Path(__file__).resolve().parents[1]
+        page = (root / "site/index.html").read_text(encoding="utf-8")
+        link = re.search(r'<link rel="icon" [^>]+>', page).group(0)
+        with tempfile.TemporaryDirectory() as directory:
+            render(Path(directory))
+            render_causal(Path(directory))
+            for name in ("explorer.html", "causal.html"):
+                head = (Path(directory) / name).read_text(encoding="utf-8").split("</head>")[0]
+                self.assertEqual(head.count(link), 1, name)
 
     def test_retained_values_and_originals_survive_new_rendition(self):
         report, archive_hash = retained_report()

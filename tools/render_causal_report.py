@@ -149,6 +149,7 @@ def render(output: Path):
     document = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planning after information arrives | Adaptive Timing Engine</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%23000000'/%3E%3Crect%20x='6'%20y='8'%20width='20'%20height='6'%20fill='%23999999'/%3E%3Crect%20x='6'%20y='18'%20width='20'%20height='6'%20fill='%23ffffff'/%3E%3C/svg%3E">
 <script>{(PRESENTATION / 'appearance.js').read_text(encoding='utf-8')}</script>
 <style>{appearance_css()}{style}
 td{{font-variant-numeric:tabular-nums}}p{{max-width:78ch}}button{{cursor:pointer;font:inherit;background:var(--control);color:var(--text)}}
