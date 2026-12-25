@@ -124,7 +124,7 @@ The sharpest case is periodic arrivals at load 0.9, where the spacing is about 2
 
 Some conditions completed very few passes, as few as 3, so their median pass is weak evidence. The table above gives the smallest count for each pair.
 
-Why the passes were longer is not explained. The depth mode records an event after every launch, queries events and reads the worker's generation between launches, which the back to back runs also do except for the generation. The arrival thread shares the interpreter with the worker. The card readings also differed between the runs, and they cannot separate other programs from the study itself. I tested none of these.
+Why the passes were longer is not explained. The depth mode records an event after every launch, queries events and reads the worker's generation between launches, which the back to back runs also do except for the generation. The arrival thread shares the interpreter with the worker. The card readings also differed between the runs, and they cannot separate other programs from the study itself. A later [factor run](gpu-pass-factor-results.md) tested several of these one at a time outside the worker, and no single one accounts for the longer passes.
 
 ### Not explained
 

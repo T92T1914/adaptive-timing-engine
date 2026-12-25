@@ -65,4 +65,4 @@ The two 3.14.11 builds come from the `python` and `python-freethreaded` packages
 
 Both were unpacked from the package archives into a folder of their own, with no installer run. `torch` 2.14.1 for CUDA 13.0 came from the same PyTorch index as the 3.11.8 environment, as its `cp314` and `cp314t` wheels. The 3.14.11 GIL build runs every GIL condition, so the free threaded pair can be compared with the Python release and the `torch` release held the same. Its predictions are the GIL rows, which come from call costs measured on 3.11.8.
 
-Each results file names the prediction commit, the time its run started and the card's readings before and after every block. The samples file beside it keeps every timed pass. Reading the runs against the predictions is the next step and is not on this page.
+Each results file names the prediction commit, the time its run started and the card's readings before and after every block. The samples file beside it keeps every timed pass. The [results page](gpu-pass-factor-results.md) reads the runs against the predictions.

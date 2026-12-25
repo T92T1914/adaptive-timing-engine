@@ -17,3 +17,7 @@ tests/fixtures/receipt-*.json text eol=lf
 # The queue depth figure receipt identifies exact SVG bytes too.
 docs/gpu-queue-depth-obscur.svg text eol=lf
 docs/gpu-queue-depth-obscur-wide.svg text eol=lf
+
+# The pass factor figure receipt identifies exact SVG bytes too.
+docs/gpu-pass-factors-obscur.svg text eol=lf
+docs/gpu-pass-factors-obscur-wide.svg text eol=lf

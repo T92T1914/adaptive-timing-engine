@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "evidence": {
+    "axis_ms": [
+      2.2,
+      2.6
+    ],
+    "panels": [
+      {
+        "chunk_blocks": 1,
+        "points": [
+          {
+            "condition": "base",
+            "predicted": 2.3213,
+            "filled": 2.4825,
+            "open": 2.4613
+          },
+          {
+            "condition": "record",
+            "predicted": 2.3213,
+            "filled": 2.561,
+            "open": 2.544
+          },
+          {
+            "condition": "query",
+            "predicted": 2.3213,
+            "filled": 2.5547,
+            "open": 2.5543
+          },
+          {
+            "condition": "read",
+            "predicted": 2.3213,
+            "filled": 2.4799,
+            "open": 2.4708
+          },
+          {
+            "condition": "thread",
+            "predicted": 2.3219,
+            "filled": 2.4608,
+            "open": 2.4823
+          },
+          {
+            "condition": "graph",
+            "predicted": 2.3213,
+            "filled": 2.3648,
+            "open": 2.3608
+          }
+        ]
+      },
+      {
+        "chunk_blocks": 2,
+        "points": [
+          {
+            "condition": "base",
+            "predicted": 2.304,
+            "filled": 2.4666,
+            "open": 2.4787
+          },
+          {
+            "condition": "record",
+            "predicted": 2.304,
+            "filled": 2.5091,
+            "open": 2.5166
+          },
+          {
+            "condition": "query",
+            "predicted": 2.304,
+            "filled": 2.5188,
+            "open": 2.5166
+          },
+          {
+            "condition": "read",
+            "predicted": 2.304,
+            "filled": 2.4875,
+            "open": 2.4829
+          },
+          {
+            "condition": "thread",
+            "predicted": 2.3046,
+            "filled": 2.4812,
+            "open": 2.4772
+          },
+          {
+            "condition": "graph",
+            "predicted": 2.304,
+            "filled": 2.3672,
+            "open": 2.3751
+          }
+        ]
+      },
+      {
+        "chunk_blocks": 4,
+        "points": [
+          {
+            "condition": "base",
+            "predicted": 2.2979,
+            "filled": 2.473,
+            "open": 2.4714
+          },
+          {
+            "condition": "record",
+            "predicted": 2.2979,
+            "filled": 2.4945,
+            "open": 2.4968
+          },
+          {
+            "condition": "query",
+            "predicted": 2.2979,
+            "filled": 2.49,
+            "open": 2.5044
+          },
+          {
+            "condition": "read",
+            "predicted": 2.2979,
+            "filled": 2.4753,
+            "open": 2.475
+          },
+          {
+            "condition": "thread",
+            "predicted": 2.2985,
+            "filled": 2.4806,
+            "open": 2.4779
+          },
+          {
+            "condition": "graph",
+            "predicted": 2.2979,
+            "filled": 2.364,
+            "open": 2.3704
+          }
+        ]
+      },
+      {
+        "chunk_blocks": 8,
+        "points": [
+          {
+            "condition": "base",
+            "predicted": 2.2854,
+            "filled": 2.4812,
+            "open": 2.4658
+          },
+          {
+            "condition": "record",
+            "predicted": 2.2854,
+            "filled": 2.4745,
+            "open": 2.4931
+          },
+          {
+            "condition": "query",
+            "predicted": 2.2854,
+            "filled": 2.4722,
+            "open": 2.4791
+          },
+          {
+            "condition": "read",
+            "predicted": 2.2854,
+            "filled": 2.4776,
+            "open": 2.471
+          },
+          {
+            "condition": "thread",
+            "predicted": 2.286,
+            "filled": 2.4815,
+            "open": 2.4794
+          },
+          {
+            "condition": "graph",
+            "predicted": 2.2854,
+            "filled": 2.3679,
+            "open": 2.368
+          }
+        ]
+      }
+    ],
+    "text": [
+      "Pass time under one change at a time",
+      "Median time of one pass (ms), by chunk size and condition. Filled circles are Python 3.11.8. Open circles are Python 3.14.11. Vertical bars are predicted.",
+      "Both builds hold the interpreter lock. 10,000 passes for each point. The axis does not start at zero. One card, one machine, no latency bound."
+    ]
+  },
+  "rules": {
+    "repository": "T92T1914/clair-obscur-themes",
+    "revision": "4693831b51f2b3fa268d830fd9b977fb70c83e3d",
+    "file": "tokens-monochrome.json",
+    "version": "1.0.0"
+  },
+  "renderer": {
+    "matplotlib": "3.11.1",
+    "Pillow": "12.3.0",
+    "backend": "Agg"
+  },
+  "layout": {
+    "narrow": {
+      "width": 960,
+      "height": 3265,
+      "labels_within_canvas": 59,
+      "minimum_font_points": 33
+    },
+    "wide": {
+      "width": 1800,
+      "height": 1657,
+      "labels_within_canvas": 53,
+      "minimum_font_points": 30
+    }
+  },
+  "typography": {
+    "release": "Inter 4.1",
+    "files": {
+      "Regular": {
+        "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
+        "postscript": "Inter-Regular",
+        "weight": 400,
+        "italic": false
+      },
+      "SemiBold": {
+        "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3",
+        "postscript": "Inter-SemiBold",
+        "weight": 600,
+        "italic": false
+      },
+      "Bold": {
+        "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f",
+        "postscript": "Inter-Bold",
+        "weight": 700,
+        "italic": false
+      }
+    },
+    "painted_faces": [
+      "Regular",
+      "SemiBold",
+      "Bold"
+    ]
+  },
+  "inputs_sha256_lf": {
+    "docs/evidence/gpu-factor-runs.json": "b9122bac139766a2f0c2df04b6ea1d7da136fcccf43a96aa56f56941fa2fc604",
+    "docs/evidence/gpu-factor-runs-free-threaded.json": "b1973908ddc1267f0461b68a30f67a540d8c7cf11da4c70a333f2974fb353c3c",
+    "docs/evidence/gpu-factor-runs-gil-314.json": "9121b6a6bbf437192314cf2834a5e0d7c9df47e696715eaec9b76b29856fbf63",
+    "docs/evidence/gpu-factor-predictions.json": "2dfedc1ccb5d8645c889b8f3850feda4a5aba29606baec1a0f63788ec61db431",
+    "tools/obscur-figure.json": "14c0a35e48c0a7b1188c4e5b455f8a811d34fcf091a49ca071589173ca2f5a3f",
+    "tools/obscur_figure.py": "d39abb987501edd40cd1842247bb3d0bdfc1a0cec1a4bd230ec90fbb00caa7bd",
+    "tools/gpu_factor_run_tables.py": "fe9fa28bd819e290f80f7cc6bb323d911f24092a2c17d8af3f743e022f7ec52a",
+    "tools/render_factor_figure.py": "09a9aad6ca6e71f520a93f062b3c87eec7a16eba59edceb3f8e7525ba1db1e16"
+  },
+  "outputs_sha256": {
+    "docs/gpu-pass-factors-obscur-wide.png": "a6453cf8254f114bef29a2e6066240e2763429bc8ccb1daf9406adab1b6376da",
+    "docs/gpu-pass-factors-obscur-wide.svg": "53ab7323993a8cdba6b547cbc4fa7f1697ee6c33dd6f60020ec1230e2805dba6",
+    "docs/gpu-pass-factors-obscur.png": "aa98df5d9fbb58b409ec41238218edb67f997d091b5940e1b7cc507efbbff030",
+    "docs/gpu-pass-factors-obscur.svg": "f316d82cb52a482116a2ad790b977d66d7b1fbf97d143aae23f58a1c2c848139"
+  }
+}
