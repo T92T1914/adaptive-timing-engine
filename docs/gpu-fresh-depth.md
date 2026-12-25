@@ -1,10 +1,27 @@
 # Queue depth with a measured launch cost
 
-The [queue depth runs](gpu-queue-depth.md) of November 28, 2026 missed 596 of 960 predicted cells by more than 25 percent. The model behind those predictions treated a launch as taking no time, and passes inside the worker ran longer than it assumed. A new set of runs, with new arrival seeds, tests two later predictions against the real worker. This page fixes how those runs will be read. It holds no result.
+The [queue depth runs](gpu-queue-depth.md) of November 28, 2026 missed 596 of 960 predicted cells by more than 25 percent. The model behind those predictions treated a launch as taking no time, and passes inside the worker ran longer than it assumed. A new set of runs, with new arrival seeds, tests two later predictions against the real worker. This page fixes when those runs end and how they will be read. It holds no result.
 
 ## State of the runs
 
-The runs come in rounds, and each round is saved when it ends. Three rounds ran between 13:09 UTC on December 24 and 04:09 UTC on December 25, 2026, before the second prediction and the rules on this page were written. Together they cover each of the 120 conditions once. Until then only their start counts, arrival lateness, card readings, failures and longest pass had been looked at. The start count of a condition is its computed share times the requests, so that one metric had been seen as a count. None had been set beside a prediction. The remaining rounds follow, and a condition stops running once it holds 10,000 starts.
+The runs come in rounds, and each round is saved when it ends. Three rounds ran between 13:09 UTC on December 24 and 04:09 UTC on December 25, 2026, before the second prediction and the rules on this page were written. Together they cover each of the 120 conditions once. Until then only their start counts, arrival lateness, card readings, failures and longest pass had been looked at. The start count of a condition is its computed share times the requests, so that one metric had been seen as a count. None had been set beside a prediction. The rounds hold 84,551, 88,512 and 89,008 starts, 262,071 in all, and a condition has between 712 and 3,000 of them. More rounds follow until the rule below ends the runs, and a condition that holds 10,000 starts does not run again.
+
+## When the runs end
+
+The runs end at the first of two points.
+
+1. Every condition holds 10,000 starts.
+2. A cycle is complete at or after 00:00 UTC on January 4, 2027, with at least nine rounds saved. A cycle is complete when every condition still short of 10,000 starts has had one more turn.
+
+A round holds at most 40 conditions, so the first cycles take three rounds each and give every condition the same number of turns. At the counts of the first cycle, 49 conditions would still be short after 12 rounds. From then on a cycle can take fewer than three rounds, and one round can hold turns of two cycles, so some conditions can end one turn ahead of others.
+
+The rule was written on December 25, 2026, after the first three rounds and before any round had been set beside a prediction. Until then the runs were to go on until every condition held 10,000 starts. At the counts of the first cycle that would take about 24 rounds, and each one waits for a time when little else runs on the machine.
+
+For a condition with the average count, rounds after the ninth narrow the interval of a p99.9 only a little. They repeat the arrival schedules of the earlier ones, so they add starts and no new arrival pattern. For independent samples the binomial distribution gives the 95 percent interval of a percentile as two places in the sorted sample ([Ialongo, 2018](https://doi.org/10.11613/bm.2019.010101)). A condition would hold 6,552 starts on average after nine rounds, and the interval of its p99.9 would run from the 13th largest value to the 2nd largest, with 99.82 to 99.98 percent of the sample at or below them. At 10,000 starts it would run from the 18th to the 4th, with 99.83 to 99.97 percent. The starts of one run are not independent, so the true intervals are likely wider at both counts.
+
+With the early end some of these intervals have no upper end, because that needs at least 3,688 independent samples. At the counts of the first cycle 40 of the 120 conditions would hold fewer starts after nine rounds, and 3 after 12. An adopted age has fewer values than its condition has starts, so at least as many conditions lose the upper end there.
+
+When the second point ends the runs, [`tools/gpu_fresh_depth_rounds.py`](../tools/gpu_fresh_depth_rounds.py) writes the results from the saved rounds. It writes nothing before that point, and it leaves out and counts any round saved after it.
 
 ## Two predictions
 
@@ -39,8 +56,10 @@ Applied to the November conditions, with their seeds and load units, the launch 
 6. Each round is also estimated alone. The rounds hold different conditions, whose passes differ, so each one is set beside the November samples of the same conditions and not beside the other rounds.
 7. The 126 cells marked `A` on the depth page and its 470 cells not explained are gone over by the same condition and metric. The seeds are new, and the load unit is 2.82 to 2.89 ms where it was 2.34 to 2.38 ms, so a condition of the same name has arrivals further apart than before.
 8. Start delay and adopted age are given at p50, p99 and p99.9 with their counts. An adopted age rests on the adopted passes only, which are fewer than the starts.
+9. Each p99 and p99.9 gets an interval made by drawing whole runs again, because the starts of one run depend on each other. A draw takes as many runs as the condition has, some of them more than once, and the interval is the middle 95 percent of 2,000 draws. A p99.9 from fewer than 3,688 values has no upper end, nor has a p99 from fewer than 368, and the table says so.
+10. The value of each arrival seed stands beside the interval. The rounds repeat the same three arrival schedules, so the runs of a condition are fewer separate cases than their number says, and the interval is likely too narrow. In simulations by [Flynn and Peters (2004)](https://doi.org/10.1186/1472-6963-4-33) intervals made by drawing whole groups, there bias corrected and for a difference of means, held the true value less often than their nominal 95 percent, and the fewer the groups the less often.
 
-[`tools/gpu_fresh_depth_reading.py`](../tools/gpu_fresh_depth_reading.py) applies these rules and prints every table once the results file exists. The first command below writes the second prediction again and the other reads the runs. Neither needs a GPU.
+[`tools/gpu_fresh_depth_reading.py`](../tools/gpu_fresh_depth_reading.py) applies these rules and prints every table once the results file exists. Results with fewer or more rounds than the rule gives are refused. The first command below writes the second prediction again and the other reads the runs. Neither needs a GPU.
 
 ```sh
 python tools/gpu_worker_pass_predictions.py --output docs/evidence/gpu-worker-pass-predictions.json

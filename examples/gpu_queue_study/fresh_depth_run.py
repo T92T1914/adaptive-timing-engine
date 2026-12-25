@@ -19,16 +19,14 @@ study before its round is saved. Run from this folder in the GPU environment:
     python fresh_depth_run.py --parts PARTS --output ../../docs/evidence/gpu-fresh-depth-runs.json
 
 --rounds stops after that many more rounds. The results are written once no condition is
-short. One sample for every calculation that started goes beside them in a file ending in
--samples.json.gz. From the repository root, python tools/gpu_fresh_depth_tables.py prints
-each condition beside its prediction.
+short. When the runs end earlier, by the rule in docs/gpu-fresh-depth.md,
+tools/gpu_fresh_depth_rounds.py writes them. One sample for every calculation that started
+goes beside them in a file ending in -samples.json.gz. From the repository root, python
+tools/gpu_fresh_depth_tables.py prints each condition beside its prediction.
 """
 import argparse
 from datetime import datetime, timezone
-import gzip
-import hashlib
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -41,11 +39,10 @@ from factor_run import committed_predictions, git
 from factors import host_receipt
 
 sys.path.insert(0, str(ROOT / "tools"))
-import gpu_fresh_depth_tables as tables  # noqa: E402
+from gpu_fresh_depth_rounds import (fresh as tables, part_path, part_paths, read_part,  # noqa: E402
+                                    study_settings, write_packed, write_report)
 
 READING = "utilization.gpu,memory.used,clocks.sm"
-QUICK = {"sizes": (4,), "depths": (2, None), "arrivals": ("poisson",), "loads": (0.9,), "seeds": (7,),
-         "requests": 40, "target": 60}
 PRIORITIES = {0x40: "idle", 0x4000: "below normal", 0x20: "normal", 0x8000: "above normal", 0x80: "high",
               0x100: "realtime"}
 
@@ -68,21 +65,6 @@ def process_priority():
     return PRIORITIES.get(value, str(value))
 
 
-def study_settings(predictions, quick):
-    """The conditions, in the order of the predictions, with their seeds, requests and target."""
-    if quick:
-        rows = [row for row in predictions["rows"]
-                if row["chunk_blocks"] in QUICK["sizes"] and row["depth"] in QUICK["depths"]
-                and row["arrival"] in QUICK["arrivals"] and row["load"] in QUICK["loads"]]
-        seeds, requests, target = QUICK["seeds"], QUICK["requests"], QUICK["target"]
-    else:
-        rows = predictions["rows"]
-        seeds, requests = predictions["settings"]["seeds"], predictions["settings"]["requests_per_run"]
-        target = tables.TARGET_STARTS
-    return {"cases": [tables.case_of(row) for row in rows], "seeds": list(seeds), "requests": requests,
-            "target": target, "units": predictions["settings"]["time_unit_ms"]}
-
-
 def run_identity(predictions, quick):
     """Everything that all rounds of one study have to share."""
     if quick:
@@ -99,37 +81,6 @@ def run_identity(predictions, quick):
         "driver_model": smi("driver_model.current"), "torch": torch.__version__,
         "torch_cuda": torch.version.cuda, "host": host_receipt(), "process_priority": process_priority(),
     }
-
-
-def part_path(folder, number):
-    return folder / f"round-{number:02d}.json.gz"
-
-
-def part_paths(folder):
-    """The saved rounds in order. A gap is refused, since a new round would overwrite a later one."""
-    found = set(folder.glob("round-*.json.gz"))
-    paths = [part_path(folder, number) for number in range(len(found))]
-    if found != set(paths):
-        raise SystemExit(f"a round is missing before {max(found).name}")
-    return paths
-
-
-def read_part(path, identity):
-    part = json.loads(gzip.decompress(path.read_bytes()))
-    if part_path(path.parent, part["round"]) != path:
-        raise SystemExit(f"{path.name} holds round {part['round']}")
-    changed = [key for key in identity if part["identity"].get(key) != identity[key]]
-    if changed:
-        raise SystemExit(f"{path.name} ran with a different {', '.join(changed)}")
-    return part
-
-
-def write_packed(path, value):
-    """Write in one step, so a stopped process never leaves half a round behind."""
-    waiting = path.with_name(path.name + ".tmp")
-    waiting.write_bytes(gzip.compress(json.dumps(value, separators=(",", ":")).encode(), compresslevel=9,
-                                      mtime=0))
-    os.replace(waiting, path)
 
 
 def card_reading(attempts=3):
@@ -185,53 +136,6 @@ def add_round(starts, turns, part):
         case = tables.case_of(condition)
         turns[case] = turns.get(case, 0) + 1
         starts[case] = starts.get(case, 0) + sum(len(run["samples"]) for run in condition["runs"])
-
-
-def write_report(output, identity, settings, parts):
-    conditions = tables.conditions_from(settings["cases"], parts)
-    samples = output.with_name(output.stem + "-samples.json.gz")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    write_packed(samples, {"schema_version": 1, "conditions": conditions})
-    source = json.loads((ROOT / "docs" / "evidence" / "gpu-service-time.json").read_text(encoding="utf-8"))
-    report = {
-        "schema_version": 1, **identity, "toolkit": source["toolkit"],
-        "started_utc": parts[0]["started_utc"], "finished_utc": parts[-1]["finished_utc"],
-        "rounds": [{"conditions": len(part["conditions"]), "started_utc": part["started_utc"],
-                    "finished_utc": part["finished_utc"]} for part in parts],
-        "settings": {
-            "seeds": settings["seeds"], "requests_per_run": settings["requests"],
-            "target_starts": settings["target"], "order_seed": tables.ORDER_SEED,
-            "conditions_per_round": tables.ROUND_CONDITIONS,
-            "stopping_rule": "a condition runs again, once for every seed, while it holds fewer starts than the "
-                             "target. The starts are the computed share times the requests, and no other metric "
-                             "is looked at. A round takes the conditions with the fewest turns first, and late "
-                             "rounds hold only those with a low computed share. One turn for every "
-                             "condition takes several rounds, and time can pass between them",
-            "depth_null": "every chunk of the pass is queued",
-            "time_unit_ms": settings["units"],
-            "time_unit": "the time unit of the predictions, the mean host time of a pass with every chunk "
-                         "queued in the enqueue cost run",
-            "schedule_key": "gpu/{arrival}/{load}/{seed}, as in the predictions. Every round repeats the same "
-                            "schedules",
-            "arrival_wait": "sleep only, no spin",
-            "arrivals_source": "generated in real time, not from any person",
-            "sample": "[delay_us, pass_us, newer_us, waits, launched, flags], see "
-                      "tools/gpu_depth_run_tables.py",
-            "start_delay": "from just before the request call to the first line of the calculation, any wait "
-                           "behind an earlier pass included",
-            "adopted_age": "from just before the request call to the return of the closing synchronize, over "
-                           "adopted results only",
-            "percentile": "nearest rank over the pooled runs of a condition",
-            "toolkit": "copied from the service time results, not read during the run",
-            "desktop_load": "a working desktop. Utilization, memory and core clock are read before and after "
-                            "every run as utilization.gpu,memory.used,clocks.sm and kept with its samples"},
-        "samples_file": samples.name, "samples_sha256": hashlib.sha256(samples.read_bytes()).hexdigest(),
-        "note": "One card, one machine, one model, generated arrivals. A stopped pass stops itself between "
-                "launches, and the chunks it already queued run to their end. Nothing here is a latency bound, "
-                "forced cancellation or a measure of human performance.",
-        "rows": [tables.summarise(condition) for condition in conditions],
-    }
-    output.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
 
 
 def main(argv=None):
