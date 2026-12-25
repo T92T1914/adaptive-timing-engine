@@ -11,7 +11,7 @@ The runs come in rounds, and each round is saved when it ends. Three rounds ran 
 The runs end at the first of two points.
 
 1. Every condition holds 10,000 starts.
-2. A cycle is complete at or after 00:00 UTC on January 4, 2027, with at least nine rounds saved. A cycle is complete when every condition still short of 10,000 starts has had one more turn.
+2. A round that completes a cycle finishes at or after 00:00 UTC on January 4, 2027, with at least nine rounds saved. A cycle is complete when every condition still short of 10,000 starts has had one more turn.
 
 A round holds at most 40 conditions, so the first cycles take three rounds each and give every condition the same number of turns. At the counts of the first cycle, 49 conditions would still be short after 12 rounds. From then on a cycle can take fewer than three rounds, and one round can hold turns of two cycles, so some conditions can end one turn ahead of others.
 

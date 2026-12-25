@@ -74,7 +74,8 @@ def write_packed(path, value):
     os.replace(waiting, path)
 
 
-def write_report(output, identity, settings, parts, left_out=0):
+def write_report(output, identity, settings, parts, left_out=None):
+    """Write the results and their samples. Only a caller that applied the end rule knows `left_out`."""
     conditions = fresh.conditions_from(settings["cases"], parts)
     samples = output.with_name(output.stem + "-samples.json.gz")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -85,18 +86,18 @@ def write_report(output, identity, settings, parts, left_out=0):
         "started_utc": parts[0]["started_utc"], "finished_utc": parts[-1]["finished_utc"],
         "rounds": [{"conditions": len(part["conditions"]), "started_utc": part["started_utc"],
                     "finished_utc": part["finished_utc"]} for part in parts],
-        "rounds_saved_after_the_end": left_out,
+        **({} if left_out is None else {"rounds_saved_after_the_end": left_out}),
         "settings": {
             "seeds": settings["seeds"], "requests_per_run": settings["requests"],
             "target_starts": settings["target"], "order_seed": fresh.ORDER_SEED,
             "conditions_per_round": fresh.ROUND_CONDITIONS,
             "stopping_rule": "a condition runs again, once for every seed, while it holds fewer starts than the "
                              "target. The starts are the computed share times the requests, and no other metric "
-                             "is looked at. A round takes the conditions with the fewest turns first, and late "
-                             "rounds hold only those with a low computed share. One turn for every "
-                             "condition takes several rounds, and time can pass between them. The study can "
-                             "end before every condition holds the target, by the rule in "
-                             "docs/gpu-fresh-depth.md",
+                             "is looked at. A round takes the conditions with the fewest turns first, and once "
+                             "conditions reach the target, later rounds hold only the others. One turn for "
+                             "every condition takes several rounds, and time can pass between them. The study "
+                             "can end before every condition holds the target, by the rule in "
+                             "docs/gpu-fresh-depth.md, which was written after the first three rounds",
             "depth_null": "every chunk of the pass is queued",
             "time_unit_ms": settings["units"],
             "time_unit": "the time unit of the predictions, the mean host time of a pass with every chunk "
@@ -106,7 +107,7 @@ def write_report(output, identity, settings, parts, left_out=0):
             "arrival_wait": "sleep only, no spin",
             "arrivals_source": "generated in real time, not from any person",
             "sample": "[delay_us, pass_us, newer_us, waits, launched, flags], see "
-                      "tools/gpu_depth_run_fresh.py",
+                      "tools/gpu_depth_run_tables.py",
             "start_delay": "from just before the request call to the first line of the calculation, any wait "
                            "behind an earlier pass included",
             "adopted_age": "from just before the request call to the return of the closing synchronize, over "

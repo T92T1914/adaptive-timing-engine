@@ -2,9 +2,10 @@
 
     python tools/gpu_fresh_depth_tables.py
 
-examples/gpu_queue_study/fresh_depth_run.py writes the runs to
-docs/evidence/gpu-fresh-depth-runs.json and one sample for every calculation that started to
-docs/evidence/gpu-fresh-depth-runs-samples.json.gz. The predictions are
+examples/gpu_queue_study/fresh_depth_run.py, or tools/gpu_fresh_depth_rounds.py when the runs
+end early, writes the runs to docs/evidence/gpu-fresh-depth-runs.json and one sample for every
+calculation that started to docs/evidence/gpu-fresh-depth-runs-samples.json.gz. The
+predictions are
 docs/evidence/gpu-enqueue-predictions.json, which hold the measured launch time and new
 seeds. The metrics, the percentiles and the 25 percent rule for a miss are those of
 tools/gpu_depth_run_tables.py. The adopted age has a tail here too, and it rests on the
@@ -72,11 +73,11 @@ def rounds_of(report, conditions):
 def end_of_runs(cases, rounds, target=TARGET_STARTS):
     """The number of rounds after which the runs end, or None while they go on.
 
-    They end once no condition is short of the target. They also end with the first cycle that
-    is complete on END_DAY or later, with LEAST_ROUNDS saved. A cycle is complete when every
-    condition still short of the target has had one more turn. That takes three rounds while all
-    120 conditions are short. Later a round can hold turns of two cycles, and then some
-    conditions are one turn ahead of others when the runs end.
+    They end once no condition is short of the target. They also end with the first round that
+    completes a cycle and finishes at END_DAY or later, with LEAST_ROUNDS saved. A cycle is
+    complete when every condition still short of the target has had one more turn. That takes
+    three rounds while all 120 conditions are short. Later a round can hold turns of two cycles,
+    and then some conditions are one turn ahead of others when the runs end.
     """
     starts, turns = dict.fromkeys(cases, 0), dict.fromkeys(cases, 0)
     cycles = 0

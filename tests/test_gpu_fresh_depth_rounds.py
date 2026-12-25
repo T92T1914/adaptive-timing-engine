@@ -1,10 +1,12 @@
 """The results of the fresh depth study are written only from rounds that ended by the rule."""
 import ast
+import builtins
 import gzip
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -92,6 +94,32 @@ class FinishTests(unittest.TestCase):
         # What it wrote is what the reading tool accepts.
         load_tool("gpu_fresh_depth_reading").check_ended(report, conditions)
 
+    def test_every_file_the_results_name_exists(self):
+        self.save(12)
+        self.finish()
+        named = set(re.findall(r"(?:tools|docs)/[\w/.-]+\.(?:py|md|json)", self.output.read_text(encoding="utf-8")))
+        self.assertLessEqual({"tools/gpu_depth_run_tables.py", "docs/gpu-fresh-depth.md"}, named)
+        for name in named:
+            self.assertTrue((ROOT / name).is_file(), name)
+
+    def test_the_target_ends_the_runs_before_the_day(self):
+        # Seven turns of 15 starts, the last of them on December 30.
+        self.save(20, day=10)
+        self.refused("20 rounds are saved, .* have not ended yet")
+        self.save(21, day=10)
+        self.finish()
+        report = json.loads(self.output.read_text(encoding="utf-8"))
+        self.assertEqual({(row["starts"], row["rounds"]) for row in report["rows"]}, {(105, 7)})
+        self.assertEqual((len(report["rounds"]), report["rounds_saved_after_the_end"]), (21, 0))
+
+    def test_a_caller_that_did_not_apply_the_rule_claims_no_count(self):
+        self.save(1)
+        parts = [rounds_tool.read_part(path, IDENTITY) for path in rounds_tool.part_paths(self.parts)]
+        cases = [fresh.case_of(condition) for condition in parts[0]["conditions"]]
+        settings = {**rounds_tool.study_settings(PREDICTIONS, quick=False), "cases": cases}
+        rounds_tool.write_report(self.output, IDENTITY, settings, parts)
+        self.assertNotIn("rounds_saved_after_the_end", json.loads(self.output.read_text(encoding="utf-8")))
+
     def test_it_writes_nothing_while_the_runs_go_on(self):
         self.refused("no round is saved")
         self.save(11)
@@ -110,10 +138,21 @@ class FinishTests(unittest.TestCase):
     def test_it_refuses_rounds_that_do_not_belong_together(self):
         self.save(12)
         path = rounds_tool.part_path(self.parts, 7)
-        part = json.loads(gzip.decompress(path.read_bytes()))
-        part["identity"]["driver"] = "0.1"
-        rounds_tool.write_packed(path, part)
-        self.refused("round-07.json.gz ran with a different driver")
+        whole = path.read_bytes()
+        for key in IDENTITY:
+            with self.subTest(key=key):
+                part = json.loads(gzip.decompress(whole))
+                part["identity"][key] = "another"
+                rounds_tool.write_packed(path, part)
+                self.refused(f"round-07.json.gz ran with a different {key}")
+
+    def test_it_refuses_a_missing_round_and_one_in_the_wrong_place(self):
+        self.save(12)
+        path = rounds_tool.part_path(self.parts, 7)
+        path.write_bytes(rounds_tool.part_path(self.parts, 8).read_bytes())
+        self.refused("round-07.json.gz holds round 8")
+        path.unlink()
+        self.refused("a round is missing before round-11.json.gz")
 
     def test_it_refuses_rounds_of_other_predictions_and_test_rounds(self):
         for changed in ({"predictions_digest": "0" * 64}, {"quick": True}):
@@ -129,7 +168,7 @@ class RoundsImportTests(unittest.TestCase):
         names |= {node.module.split(".")[0] for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)}
         self.assertLessEqual(names, set(sys.stdlib_module_names))
 
-    def test_the_runner_takes_every_name_it_imports_from_here(self):
+    def test_the_runner_has_every_name_it_uses(self):
         # The runner imports torch, so on a machine without it nothing else would notice a missing name.
         tree = ast.parse((ROOT / "examples" / "gpu_queue_study" / "fresh_depth_run.py").read_text(encoding="utf-8"))
         names = [alias.name for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
@@ -137,6 +176,20 @@ class RoundsImportTests(unittest.TestCase):
         self.assertIn("write_report", names)
         for name in names:
             self.assertTrue(hasattr(rounds_tool, name), name)
+        # Nor would it notice a name the runner uses and no longer imports.
+        used, known = set(), set(dir(builtins)) | {"__file__"}
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name):
+                (used if isinstance(node.ctx, ast.Load) else known).add(node.id)
+            elif isinstance(node, (ast.Import, ast.ImportFrom)):
+                known |= {(alias.asname or alias.name).split(".")[0] for alias in node.names}
+            elif isinstance(node, (ast.FunctionDef, ast.ClassDef)):
+                known.add(node.name)
+            elif isinstance(node, ast.arg):
+                known.add(node.arg)
+            elif isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "tables":
+                self.assertTrue(hasattr(fresh, node.attr), node.attr)
+        self.assertEqual(used - known, set())
 
 
 if __name__ == "__main__":
