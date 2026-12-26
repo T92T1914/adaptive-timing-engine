@@ -85,7 +85,9 @@ def write_report(output, identity, settings, parts, left_out=None):
         "schema_version": 1, **identity, "toolkit": source["toolkit"],
         "started_utc": parts[0]["started_utc"], "finished_utc": parts[-1]["finished_utc"],
         "rounds": [{"conditions": len(part["conditions"]), "started_utc": part["started_utc"],
-                    "finished_utc": part["finished_utc"]} for part in parts],
+                    "finished_utc": part["finished_utc"],
+                    "noise": fresh.noise_of([run for condition in part["conditions"] for run in condition["runs"]])}
+                   for part in parts],
         **({} if left_out is None else {"rounds_saved_after_the_end": left_out}),
         "settings": {
             "seeds": settings["seeds"], "requests_per_run": settings["requests"],
@@ -105,6 +107,9 @@ def write_report(output, identity, settings, parts, left_out=None):
             "schedule_key": "gpu/{arrival}/{load}/{seed}, as in the predictions. Every round repeats the same "
                             "schedules",
             "arrival_wait": "sleep only, no spin",
+            "noise": f"late_runs counts the runs of a round that were more than {fresh.LATE_MS:g} ms late at the "
+                     "p95 of their own arrivals. The other values are over every run of the round, and the card "
+                     "readings include the study's own load",
             "arrivals_source": "generated in real time, not from any person",
             "sample": "[delay_us, pass_us, newer_us, waits, launched, flags], see "
                       "tools/gpu_depth_run_tables.py",

@@ -38,6 +38,9 @@ ROUND_CONDITIONS = 40
 # The end rule was written on December 25, 2026, before any fresh round was set beside a prediction.
 END_DAY = datetime.fromisoformat("2027-01-04T00:00:00+00:00")
 LEAST_ROUNDS = 9
+# A run counts as late when the p95 of its arrival lateness is over this. Chosen on December 24, 2026,
+# after the first round had run.
+LATE_MS = 2.0
 WORKER_KEYS = ("submitted", "computed", "replaced", "stale", "adopted", "failures", "adopted_check_mismatch")
 
 
@@ -119,6 +122,20 @@ def card_range(runs):
                 for key in ("utilization_memory_clock_before", "utilization_memory_clock_after")]
     return {"utilization_percent": [min(r[0] for r in readings), max(r[0] for r in readings)],
             "memory_mib": [min(r[1] for r in readings), max(r[1] for r in readings)]}
+
+
+def noise_of(runs):
+    """How disturbed the runs of one round were, with their counts.
+
+    The starts add up the computed share, which has a prediction. The other values have none.
+    """
+    late = [run["arrival_lateness_ms"] for run in runs]
+    return {"runs": len(runs), "starts": sum(len(run["samples"]) for run in runs),
+            "late_runs": sum(item["p95"] > LATE_MS for item in late),
+            "highest_lateness_p95_ms": max(item["p95"] for item in late),
+            "highest_lateness_ms": max(item["max"] for item in late),
+            "longest_pass_ms": max(sample[1] for run in runs for sample in run["samples"]) / 1000.0,
+            "card_between_runs": card_range(runs)}
 
 
 def summarise(condition):

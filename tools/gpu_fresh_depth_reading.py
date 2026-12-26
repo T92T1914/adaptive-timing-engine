@@ -17,6 +17,9 @@ November runs, and set beside both references. W is read as a reason only when t
 came back and there are more W cells than cells that the second prediction alone misses, over
 all metrics together.
 
+One table lists how late the arrivals of each round were and its longest pass. It doesn't mark
+any cell.
+
 The start delay and the adopted age get their p99 and p99.9 with an interval, made by drawing
 whole runs again, and with the value of each seed. Runs that did not end by the rule of that
 page are not read. This file needs only the standard library.
@@ -231,6 +234,23 @@ def length_table(whole, rounds, started, second):
                   "Same conditions on November 28 (ms)", "p5 (ms)", "p50 (ms)", "p95 (ms)"], rows)
 
 
+def noise_table(report, conditions):
+    """How disturbed each round was, one line for each, from the runs in the samples file."""
+    held = [[] for _ in report["rounds"]]
+    for condition in conditions:
+        for run in condition["runs"]:
+            held[run["round"]].append(run)
+    rows = []
+    for number, (part, runs) in enumerate(zip(report["rounds"], held, strict=True)):
+        noise = fresh.noise_of(runs)
+        rows.append([number, part["started_utc"][:16].replace("T", " "), part["conditions"], noise["runs"],
+                     noise["starts"], noise["late_runs"], f"{noise['highest_lateness_p95_ms']:.2f}",
+                     f"{noise['highest_lateness_ms']:.2f}", f"{noise['longest_pass_ms']:.3f}"])
+    return table(["Round", "Started (UTC)", "Conditions", "Runs", "Starts",
+                  f"Runs over {fresh.LATE_MS:g} ms late at p95", "Highest p95 of lateness (ms)",
+                  "Highest lateness (ms)", "Longest pass (ms)"], rows)
+
+
 def comparison_table(rows, columns):
     def show(value, digits):
         return "none" if value is None else f"{value:.{digits}f}"
@@ -312,6 +332,7 @@ def main():
                               (fresh.RUNS, fresh.PREDICTIONS, EVIDENCE / "gpu-worker-pass-predictions.json"))
     samples = runs_tool.load_samples(fresh.SAMPLES)
     check_ended(report, samples["conditions"])
+    print(noise_table(report, samples["conditions"]), end="\n\n")
     print(report_text(report, samples, launch, second, runs_tool.load_samples()))
 
 
