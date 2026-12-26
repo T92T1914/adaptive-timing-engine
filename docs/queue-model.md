@@ -1,6 +1,6 @@
 # Queue model
 
-`LatestWorker` has one computation running and one place for a waiting request. A newer request replaces the waiting one, and a finished result counts only if no newer request arrived while it ran. This is a small queue, and queueing theory can predict what it does. I derived the prediction, then measured the real worker and set the two side by side. Where they disagree, I say so and say why.
+`LatestWorker` has one computation running and one place for a waiting request. A newer request replaces the waiting one, and a finished result counts only if no newer request arrived while it ran. This is a small queue, and queueing theory can predict what it does. The prediction was derived first, then the real worker was measured and the two were set side by side. Where they disagree, this page says so and gives the reason.
 
 ```sh
 python tools/queue_model_study.py --output reports/queue-model.json
@@ -18,7 +18,7 @@ Three quantities, all per request that reaches the worker.
 
 ## The model
 
-I use Poisson arrivals at rate `load` per mean service time, and either a fixed service time or an exponential one with the same mean. Let `p` be the chance that a computation sees no arrival while it runs. For a fixed service time of one unit, `p = exp(-load)`. For exponential service, `p = 1 / (1 + load)`.
+The model takes Poisson arrivals at rate `load` per mean service time, and either a fixed service time or an exponential one with the same mean. Let `p` be the chance that a computation sees no arrival while it runs. For a fixed service time of one unit, `p = exp(-load)`. For exponential service, `p = 1 / (1 + load)`.
 
 A busy period starts when a request finds the worker idle. Each computation in it ends in one of two ways. With chance `p` nothing arrived, the result is kept and the busy period ends. Otherwise the result is stale and the newest waiting request starts at once. So a busy period holds `1 / p` computations on average and exactly one kept result. Counting arrivals with the compensator of a Poisson process and Wald's identity gives `1 + load / p` arrivals per busy period. Dividing:
 
@@ -28,7 +28,7 @@ A busy period starts when a request finds the worker idle. Each computation in i
 
 The age term comes from how long the winning request waited, and a longer stale computation leaves a longer wait, which is why the service time is weighted by the chance it was interrupted. A request is waiting only because arrivals landed inside an earlier computation, and the last of those arrivals sits a truncated exponential distance before that computation ended.
 
-The age of information literature analyzes a related queue. The rule here is stricter, since one arrival anywhere during a computation makes its result stale. That is why I derived the formulas for this rule instead of quoting a published result.
+The age of information literature analyzes a related queue. The rule here is stricter, since one arrival anywhere during a computation makes its result stale. That is why the formulas here were derived for this rule and not quoted from a published result.
 
 ## What is measured
 
@@ -83,7 +83,7 @@ Periodic arrivals, one request every `1 / load` service times:
 
 1. With a fixed service time and a load below 1, evenly spaced requests never overlap a computation. Every request is computed and every result is kept. Poisson arrivals clump, so the model predicts losses that this stream never has.
 2. With a fixed service time and a load above 1, a new request lands inside every computation, so every result is stale. The run kept exactly one result, the last one, after the arrivals stopped. The model predicts a small positive adopted share and the worker delivers none while the stream lasts. The two mean ages in those rows come from that single result and say nothing about the stream. This is the sharpest finding in the study. Under a steady stream faster than the service time, this worker starves its consumer, and the Poisson model hides it.
-3. With exponential service, even spacing removes the clumping, but random service times still make some computations short. The model misses the computed share by up to 13 points and the adopted share by up to 24, and it overstates the age. I expect the cause is that evenly spaced waiting requests are younger when they start than the model assumes, but this study does not test that.
+3. With exponential service, even spacing removes the clumping, but random service times still make some computations short. The model misses the computed share by up to 13 points and the adopted share by up to 24, and it overstates the age. The likely cause is that evenly spaced waiting requests are younger when they start than the model assumes, but this study does not test that.
 
 Bursty arrivals, five requests 0.05 service times apart, with Poisson gaps between bursts:
 
@@ -123,4 +123,4 @@ Bursty arrivals, five requests 0.05 service times apart, with Poisson gaps betwe
 
 ## Where this comes from
 
-The age of information literature models a related queue, a single server with one waiting place that a newer update replaces, for example [Age of Information: An Introduction and Survey](https://consensus.app/papers/details/w:06ef2908-0032-4213-8911-78dad7d94cc4/). I used it to choose the quantities. The closed forms above are my own derivation for this worker's rule, and I did not reproduce any published result here.
+The age of information literature models a related queue, a single server with one waiting place that a newer update replaces, for example [Age of Information: An Introduction and Survey](https://doi.org/10.1109/JSAC.2021.3065072) (Yates and others, 2021). It was used to choose the quantities. The closed forms above are this project's own derivation for this worker's rule, and no published result is reproduced here.

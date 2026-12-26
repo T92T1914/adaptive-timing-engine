@@ -1,6 +1,6 @@
 # Why are passes longer inside the worker? Protocol
 
-In the [queue depth runs](gpu-queue-depth.md#passes-inside-the-worker-were-longer) the median completed pass inside the worker was longer than the card time of back to back passes in all 120 conditions. I could not say why. This page fixed how the candidate causes would be tested before any of them ran. It holds no result. The saved runs are listed under [The runs](#the-runs).
+In the [queue depth runs](gpu-queue-depth.md#passes-inside-the-worker-were-longer) the median completed pass inside the worker was longer than the card time of back to back passes in all 120 conditions. The cause was not known. This page fixed how the candidate causes would be tested before any of them ran. It holds no result. The saved runs are listed under [The runs](#the-runs).
 
 ## What changes
 
@@ -17,7 +17,7 @@ Every condition starts from one plain pass: launch every chunk, then synchronize
 
 The graph is only an instrument. A graph cannot stop between chunks, so it is no mode of the engine. One worker thread is parked in every condition, `base` included, because `read` needs a worker to read. It is never given a request.
 
-`base` and `thread` also run under a free threaded 3.14t build, to take the interpreter lock out. The `torch` index I install from lists a `cp314t` wheel for Windows with CUDA 13.0. When this page was written the machine had no 3.14t interpreter. Those two runs came later. The two builds cannot share one process, so their rounds are not interleaved with each other. The main GIL run uses Python 3.11.8, so setting it beside 3.14t would change the interpreter version and the `torch` wheel along with the lock. A 3.14 GIL run is needed beside it before a difference can be laid on the lock, and [The runs](#the-runs) lists one on 3.14.11. The predictions for 3.14t reuse the call costs measured on 3.11.8.
+`base` and `thread` also run under a free threaded 3.14t build, to take the interpreter lock out. The `torch` index this study installs from lists a `cp314t` wheel for Windows with CUDA 13.0. When this page was written the machine had no 3.14t interpreter. Those two runs came later. The two builds cannot share one process, so their rounds are not interleaved with each other. The main GIL run uses Python 3.11.8, so setting it beside 3.14t would change the interpreter version and the `torch` wheel along with the lock. A 3.14 GIL run is needed beside it before a difference can be laid on the lock, and [The runs](#the-runs) lists one on 3.14.11. The predictions for 3.14t reuse the call costs measured on 3.11.8.
 
 ## Order and samples
 
@@ -33,7 +33,7 @@ The receipt records the card, driver, driver model, `torch` build, Python build,
 
 The main assumption is that the card starts each launched chunk at once. A launch cost 34 to 198 microseconds, an event record 12 to 14, an event query about 1.3 and a generation read about 0.9. Each is shorter than the chunk the card is busy with, so the model hides them all behind the card's own work. It predicts that no condition moves the median pass by more than 0.001 ms from `base`, which sits between 2.29 and 2.32 ms. The graph prediction does not use the measured replay cost of about 6 microseconds. The first chunk time already holds an ordinary launch from idle, so that prediction is likely a little high.
 
-## How I will read it
+## How the runs will be read
 
 1. A condition's measured median more than 25 percent from its predicted pass is a miss. On a pass of 2.3 ms that takes about 0.58 ms, so an effect smaller than that will not show as a miss. The next rule is where it shows.
 2. A factor's effect is its median minus the `base` median of the same chunk size, set beside the predicted difference, with p99 and p99.9 next to it.
