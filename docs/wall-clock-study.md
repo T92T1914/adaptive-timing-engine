@@ -17,7 +17,7 @@ The retained run is [`docs/evidence/wall-clock.json`](evidence/wall-clock.json).
 | Processor | AMD64 Family 25 Model 97, 16 logical CPUs |
 | Timer | `time.perf_counter_ns`, monotonic, reported resolution 100 ns |
 | Workload | the synthetic `steady` workload, seed 42, 60, 240 and 960 events |
-| Load | Other programs ran on the computer. I did not control for them. |
+| Load | Other programs ran on the computer and were not controlled for. |
 
 ## What is measured
 
@@ -91,17 +91,17 @@ Each cell is the median and then the 95th percentile, in microseconds. The sampl
 What these runs show:
 
 1. The tight loop penalty is not specific to Windows. On Linux with the GIL on, adoption in a tight loop took 5.8 ms at 60 events where planning took 0.6 ms. That is close to the default switch interval of 5 ms. The gap stayed near 5.2 ms at 240 events and grew to 10.5 ms at 960 events, so on Linux it is not the flat 15.5 ms of the Windows run.
-2. On macOS the tight loop took 24 ms to 37 ms at the median, with 95th percentiles up to 62 ms. The macOS runner had three CPUs and its planning figures also spread more than Linux, so I read part of that as host noise.
-3. On the free threaded build the tight loop stayed within about 0.9 ms of planning at every size, and its median was at or below the `sleep(0)` median. That agrees with the reading that the penalty comes from the owner thread holding the GIL while it spins. It does not prove it. The free threaded job also ran a different Python version than the Linux 3.13 job, and I did not run the same version with the GIL forced on or off.
+2. On macOS the tight loop took 24 ms to 37 ms at the median, with 95th percentiles up to 62 ms. The macOS runner had three CPUs and its planning figures also spread more than Linux, so part of that is read here as host noise.
+3. On the free threaded build the tight loop stayed within about 0.9 ms of planning at every size, and its median was at or below the `sleep(0)` median. That agrees with the reading that the penalty comes from the owner thread holding the GIL while it spins. It does not prove it. The free threaded job also ran a different Python version than the Linux 3.13 job, and the same version was not run with the GIL forced on or off.
 4. Planning, the first poll and the two sleeping styles keep the ordering of the Windows run on every runner. The reference swap stays a fraction of a microsecond. Its rows are in the JSON files and not in the table.
-5. The same workflow gave different figures on a second run. In an earlier run at revision 80aff16 the Linux tight loop at 960 events had a median of 27.1 ms against 19.9 ms here. I did not retain that run. Treat any one hosted figure as good to a few tens of percent at best.
+5. The same workflow gave different figures on a second run. In an earlier run at revision 80aff16 the Linux tight loop at 960 events had a median of 27.1 ms against 19.9 ms here. That run was not retained. Treat any one hosted figure as good to a few tens of percent at best.
 6. The hosted figures differ from the retained Windows figures and from each other. They do not combine into one number.
 
 A first version of the study script reported the GIL as on for every Python from 3.13, because it read the function `sys._is_gil_enabled` and not its result. The free threaded job showed the GIL off in the per measure record, so the script was fixed before these files were retained. A test now covers it. The retained Windows file is unaffected, because it ran on 3.11 and records null.
 
 ## A second hosted run on the next day
 
-I dispatched nothing new for this. The merge of pull request 40 touched the workflow, so the same jobs ran again on November 15, a day after the first retained run. The files are in [`docs/wall-clock-hosted-day2`](wall-clock-hosted-day2), from run 43702666430 at revision d95bf1b. The macOS and free threaded Linux jobs ran on the same images as before. The Linux 3.13 job ran on image 20261111.82.6, not 20261111.196.1. All three Linux and free threaded jobs had four logical CPUs, and the macOS job had five, where it had three before. The format of each cell is the same, the median and then the 95th percentile in microseconds.
+This run was not dispatched by hand. The merge of pull request 40 touched the workflow, so the same jobs ran again on November 15, a day after the first retained run. The files are in [`docs/wall-clock-hosted-day2`](wall-clock-hosted-day2), from run 43702666430 at revision d95bf1b. The macOS and free threaded Linux jobs ran on the same images as before. The Linux 3.13 job ran on image 20261111.82.6, not 20261111.196.1. All three Linux and free threaded jobs had four logical CPUs, and the macOS job had five, where it had three before. The format of each cell is the same, the median and then the 95th percentile in microseconds.
 
 | Runner | Measure | 60 events | 240 events | 960 events |
 | --- | --- | ---: | ---: | ---: |
@@ -126,13 +126,13 @@ How it compares with the first retained run:
 1. The Linux tight loop gap held. It was 5.2, 5.3 and 10.3 ms at 60, 240 and 960 events, against 5.2, 5.2 and 10.5 ms before. The cost is a gap over planning that stays close to the 5 ms switch interval at small sizes, and it is not a single number.
 2. The macOS tight loop medians were 23.3, 25.4 and 36.6 ms, against 24.2, 25.4 and 36.9 ms. The 95th percentile at 960 events was 62.7 ms, against 61.8 ms.
 3. The free threaded tight loop stayed within 0.1, 0.3 and 0.9 ms of planning, and it was at or below the `sleep(0)` median at every size, as before.
-4. Planning itself moved more than the gaps did. On the free threaded Linux job the planning median at 60 events was 730 microseconds, against 562 in the first run, and it was now about 30 percent above the Linux 3.13 job. In the first run the two were level. The macOS runner also had more CPUs than before, and the Linux 3.13 job ran on a different image. I read the planning shift as host and image variation on shared machines, so I do not read a difference between 3.13 and 3.14t into it.
-5. The earlier run I did not retain gave a Linux tight loop median of 27.1 ms at 960 events. The three runs I saw gave 27.1, 19.9 and 19.2 ms. The two retained runs agree within about 4 percent here, and the one I dropped did not.
+4. Planning itself moved more than the gaps did. On the free threaded Linux job the planning median at 60 events was 730 microseconds, against 562 in the first run, and it was now about 30 percent above the Linux 3.13 job. In the first run the two were level. The macOS runner also had more CPUs than before, and the Linux 3.13 job ran on a different image. The planning shift is read here as host and image variation on shared machines and not as a difference between 3.13 and 3.14t.
+5. The earlier run that was not retained gave a Linux tight loop median of 27.1 ms at 960 events. The three runs compared here gave 27.1, 19.9 and 19.2 ms. The two retained runs agree within about 4 percent here, and the dropped one did not.
 
 Two runs on two days still give no bound. They do show that the gap pattern repeated on Linux, macOS and the free threaded build, which one run could not.
 
-## What I did not establish
+## What the study did not establish
 
-The 15.5 ms with a tight loop is consistent with the owner thread holding the interpreter while it spins, so that the planning thread waits for a thread switch. A short side probe on the same machine supports that reading. At 60 events the tight loop took a median of 15.6 ms with the default switch interval of 5 ms and 3.0 ms with `sys.setswitchinterval(0.0001)`. I did not separate this from the Windows timer tick. The probe is not in the retained results. The hosted runs above add Linux, macOS and a free threaded build, and they change the picture without settling it. I have not run the switch interval probe on them, and each hosted figure is one run on a shared machine.
+The 15.5 ms with a tight loop is consistent with the owner thread holding the interpreter while it spins, so that the planning thread waits for a thread switch. A short side probe on the same machine supports that reading. At 60 events the tight loop took a median of 15.6 ms with the default switch interval of 5 ms and 3.0 ms with `sys.setswitchinterval(0.0001)`. This was not separated from the Windows timer tick. The probe is not in the retained results. The hosted runs above add Linux, macOS and a free threaded build, and they change the picture without settling it. The switch interval probe has not been run on them, and each hosted figure is one run on a shared machine.
 
 The study does not show an operating system wakeup bound, a hard deadline or a figure that carries over to another machine. The synthetic workloads stay synthetic. Treat each table as how this implementation behaved on that machine in that run.

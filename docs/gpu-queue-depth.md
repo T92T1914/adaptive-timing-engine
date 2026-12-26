@@ -1,6 +1,6 @@
 # GPU queue depth
 
-The [cooperative stop](gpu-queue-study.md#the-cooperative-stop) lets a stale calculation stop itself between chunks. It cannot take back a chunk that is already queued on the card. This study asks what the number of chunks queued ahead trades: fewer synchronizes against more GPU time spent after a newer request has arrived. I predicted the answer from chunk times measured outside the worker, committed the predictions, and then ran the real worker.
+The [cooperative stop](gpu-queue-study.md#the-cooperative-stop) lets a stale calculation stop itself between chunks. It cannot take back a chunk that is already queued on the card. This study asks what the number of chunks queued ahead trades: fewer synchronizes against more GPU time spent after a newer request has arrived. The answer was predicted from chunk times measured outside the worker, the predictions were committed, and then the real worker ran.
 
 In the runs, a deeper queue gave fewer synchronizes per pass. Time spent after the newer request went up from depth 1 to depth 2 at every chunk size, and it was longer with every chunk queued than at depth 1. The predictions miss in 596 of 960 cells by more than 25 percent. For 126 of them, three stop metrics in each of 42 conditions, the model predicted no stop because it treats a launch as taking no time, and the runs contradict that. Passes inside the worker also ran longer than the model assumed. A replay after the runs with longer passes brings 237 of the other misses within 25 percent, but one common length for every condition brings more of them there than each condition's own pass does. Why the passes inside the worker were longer is not yet explained. In all, 470 misses are not explained, the 237 among them.
 
@@ -11,7 +11,7 @@ The calculation is the same fixed stack of 32 matrix blocks as in the [first stu
 1. [`gpu-depth-chunk-times.json`](evidence/gpu-depth-chunk-times.json) times the chunks at every depth, in passes run back to back outside the worker with no stale pass.
 2. [`gpu-depth-predictions.json`](evidence/gpu-depth-predictions.json) applies a small event model to those chunk times for depths 1, 2, 4, 8 and all, Poisson, periodic and bursty arrivals, and loads 0.9 and 1.5. That makes 120 conditions. It was committed in `e8c52d5` before any depth run, and the assumptions are listed in [`tools/gpu_depth_predictions.py`](../tools/gpu_depth_predictions.py).
 3. [`gpu-depth-runs.json`](evidence/gpu-depth-runs.json) is the run at `37048b3`, with the same arrival schedules, three seeds of 1000 requests for each condition and the conditions in a shuffled order. It holds 213,339 calculations that started, and one [sample](evidence/gpu-depth-runs-samples.json.gz) for each.
-4. [`gpu-pass-timing.json`](evidence/gpu-pass-timing.json) is an earlier run that timed passes and start delays inside the worker without a depth limit. I use it for the [last section](#back-over-what-the-first-study-left-open).
+4. [`gpu-pass-timing.json`](evidence/gpu-pass-timing.json) is an earlier run that timed passes and start delays inside the worker without a depth limit. The section [Back over what the first study left open](#back-over-what-the-first-study-left-open) uses it.
 
 Loads are counted in the mean host time of a pass with every chunk queued in the chunk time run, 2.380, 2.365, 2.338 and 2.347 ms for chunk sizes 1, 2, 4 and 8. These are not the units of the first study. The measured pass and delay times are read from the host clock. A measured pass runs from the first line of the calculation to the return of its closing synchronize. The chunk times the model draws from are intervals on the card between events, so a predicted pass is a card time, which is the seventh assumption of the predictions. The chunk time run used revision `f8e6a9f` and pass timing used `272345b`.
 
@@ -51,7 +51,7 @@ Each cell is the median over the six arrival conditions of that chunk size and d
 
 1. Synchronizes per pass fall or stay level at every step of depth. At 1 block per chunk the median goes from 13.95 at depth 1 to 1.00 with every chunk queued.
 2. The time from the newer request to the end of a stopped pass is 0.325, 0.381, 0.494 and 0.720 ms at depth 1 for chunk sizes 1, 2, 4 and 8, and 1.183, 1.361, 1.588 and 1.792 ms with every chunk queued. Past depth 2 it does not rise at every step for chunk sizes above 1.
-3. I do not read a best depth from the stale share or the adopted age. The six arrival conditions spread far wider than the medians move between depths.
+3. No best depth is read from the stale share or the adopted age. The six arrival conditions spread far wider than the medians move between depths.
 
 ![Time spent after the newer request per stopped pass against queue depth, predicted and measured](gpu-queue-depth-obscur-wide.png)
 
@@ -64,7 +64,7 @@ A miss is a measured mean more than 25 percent from the predicted one. A predict
 1. `A`: the condition queues every chunk, the model predicts no stop, and the run stopped passes there. This covers only the three metrics about stops.
 2. `?`: not explained.
 
-I also replayed the same model with the chunk times of each condition stretched so that their mean pass equals the median completed pass measured in that condition. The replay was made after the runs and it borrows the pass length from the run it is set beside. It is not a prediction, it gives no mark and it does not say why the passes were longer. A stopped pass did not run to its end, so it is left out of that median. A mean pass instead of a median moves the count, so the table gives both. It also counts the cells where the first prediction held and the replay missed.
+The same model was also replayed with the chunk times of each condition stretched so that their mean pass equals the median completed pass measured in that condition. The replay was made after the runs and it borrows the pass length from the run it is set beside. It is not a prediction, it gives no mark and it does not say why the passes were longer. A stopped pass did not run to its end, so it is left out of that median. A mean pass instead of a median moves the count, so the table gives both. It also counts the cells where the first prediction held and the replay missed.
 
 | Metric | Missed of 120 | A | Not explained | Within 25 percent in the replay, outside A | The same with the mean pass instead | Held before, missed by the replay |
 |---|---|---|---|---|---|---|
@@ -78,7 +78,7 @@ I also replayed the same model with the chunk times of each condition stretched 
 | Synchronizes per pass | 42 | 0 | 42 | 15 | 22 | 1 |
 | All | 596 | 126 | 470 | 237 | 286 | 24 |
 
-As a control I replayed every condition with one common pass length.
+As a control, every condition was replayed with one common pass length.
 
 | Pass length in the replay | Misses outside A brought within 25 percent | Cells of 960 the replay misses |
 |---|---|---|
@@ -91,7 +91,7 @@ Each common length brings more misses within 25 percent than the condition's own
 
 ### The model predicts no stop with every chunk queued
 
-The first assumption of the predictions is that a launch takes no time. With every chunk queued that means the whole pass is on the stream before any newer request can matter, and the model predicts no stop. All 42 such conditions stopped passes, 26,812 of them. The newer request that stopped a pass arrived a median of 0.507 ms after the pass started, between 0.365 and 1.158 ms across the conditions and as late as 3.894 ms. A stop needs the request to arrive before the last look at the generation, so launches were still going on at those times. The assumption does not hold in the worker. I did not time the launches themselves.
+The first assumption of the predictions is that a launch takes no time. With every chunk queued that means the whole pass is on the stream before any newer request can matter, and the model predicts no stop. All 42 such conditions stopped passes, 26,812 of them. The newer request that stopped a pass arrived a median of 0.507 ms after the pass started, between 0.365 and 1.158 ms across the conditions and as late as 3.894 ms. A stop needs the request to arrive before the last look at the generation, so launches were still going on at those times. The assumption does not hold in the worker. The depth runs did not time the launches themselves.
 
 ### Passes inside the worker were longer
 
@@ -129,8 +129,8 @@ Why the passes were longer is not explained. The depth mode records an event aft
 ### Not explained
 
 1. 470 misses carry no reason. The largest groups are the adopted age, with 108, and the time after the newer request, with 72.
-2. The time after the newer request is above the prediction in 62 of the 63 misses where both sides have a value. All 72 misses of that metric outside `A` are not explained. The replay with longer passes brings 26 of them within 25 percent. The model also assumes that a check sees a newer request the moment it arrives. I did not measure that delay.
-3. The synchronize count misses in 42 conditions, below the prediction in 30 and above it in 12, and the replay brings 15 within 25 percent. Of the 27 it does not, 16 are below and 11 above. Fewer waits than predicted would fit a queue that is not always full when launches take time. I did not test that, and it says nothing about the ones above.
+2. The time after the newer request is above the prediction in 62 of the 63 misses where both sides have a value. All 72 misses of that metric outside `A` are not explained. The replay with longer passes brings 26 of them within 25 percent. The model also assumes that a check sees a newer request the moment it arrives. That delay was not measured.
+3. The synchronize count misses in 42 conditions, below the prediction in 30 and above it in 12, and the replay brings 15 within 25 percent. Of the 27 it does not, 16 are below and 11 above. Fewer waits than predicted would fit a queue that is not always full when launches take time. That was not tested, and it says nothing about the ones above.
 4. Why the passes inside the worker were longer.
 
 ## Predicted and measured
@@ -404,9 +404,9 @@ That allows sizing the effect for the Poisson cells at loads 0.9 and 1.5, the tw
 
 In these 8 cells the committed prediction was 14 to 34 percent from the measured computed share, 47 to 121 percent from the adopted age and 36 to 102 percent from the stale share. At the load in measured passes the gaps are 3 to 4 percent, 7 to 10 percent and 3 to 5 percent. This was calculated after both runs. The passes come from a later day and a later driver than the first study's runs, and the cells are not tested for being within noise.
 
-1. Stale GPU time below the prediction in all 20 Poisson cells: a shorter real pass accounts for most of the gap in the 8 cells above. I did not size the other 12.
-2. The nine cells within noise: three of them are bursty adopted ages at load 0.9, which pass timing did run. The first study predicts bursty arrivals with the Poisson form, which is not derived for them, so a new pass length would not test those cells and I did not size them. Pass timing did not run the loads or the arrival process of the other six. They stay as the first study left them.
-3. The 17 requests between the adopted check and the worker's stale count: pass timing does not trace them. The depth run saw 99 of the same kind in 213,339 calculations, and I did not trace those either.
+1. Stale GPU time below the prediction in all 20 Poisson cells: a shorter real pass accounts for most of the gap in the 8 cells above. The other 12 were not sized.
+2. The nine cells within noise: three of them are bursty adopted ages at load 0.9, which pass timing did run. The first study predicts bursty arrivals with the Poisson form, which is not derived for them, so a new pass length would not test those cells and they were not sized. Pass timing did not run the loads or the arrival process of the other six. They stay as the first study left them.
+3. The 17 requests between the adopted check and the worker's stale count: pass timing does not trace them. The depth run saw 99 of the same kind in 213,339 calculations, and those were not traced either.
 4. Why the pass gets shorter as load rises: between Poisson loads 0.9 and 1.5 the median pass moved from 2.426 to 2.337 ms at 1 block per chunk and by less than 0.01 ms at the other sizes. Loads 0.3 and 0.6 were not timed, so the question stays open.
 
 The cooperative stop section also left open why adopted bursty passes are longer with the stop than with `synced`. Pass timing found completed bursty passes longer with the stop than in `plain` in all 8 pairs, but it did not run `synced`, so that stays open too. It adds a question of its own: completed `plain` passes under bursty arrivals had medians of 2.689 to 5.460 ms, above the Poisson ones. Not explained. Its start delays belong to the sleeping arrival loop, so the delay under the first run's spinning loop was never measured.
