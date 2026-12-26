@@ -1,6 +1,6 @@
 # Working on Adaptive Timing Engine
 
-This project separates a plan from what the executor actually manages to dispatch. I want changes to keep that distinction visible, especially when work becomes obsolete or misses its deadline.
+This project separates a plan from what the executor actually manages to dispatch. Changes should keep that distinction visible, especially when work becomes obsolete or misses its deadline.
 
 ## Start locally
 
