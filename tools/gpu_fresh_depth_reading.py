@@ -233,11 +233,15 @@ def length_table(whole, rounds, started, second):
                   "Same conditions on November 28 (ms)", "p5 (ms)", "p50 (ms)", "p95 (ms)"], rows)
 
 
-def noise_table(rounds):
-    """What disturbed each round, one line for each, from the saved results."""
+def noise_table(report, conditions):
+    """What disturbed each round, one line for each, from the runs in the samples file."""
+    held = [[] for _ in report["rounds"]]
+    for condition in conditions:
+        for run in condition["runs"]:
+            held[run["round"]].append(run)
     rows = []
-    for number, part in enumerate(rounds):
-        noise = part["noise"]
+    for number, (part, runs) in enumerate(zip(report["rounds"], held, strict=True)):
+        noise = fresh.noise_of(runs)
         low, high = noise["card_between_runs"]["utilization_percent"]
         rows.append([number, part["started_utc"][:16].replace("T", " "), part["conditions"], noise["runs"],
                      noise["starts"], noise["late_runs"], f"{noise['highest_lateness_p95_ms']:.2f}",
@@ -328,7 +332,7 @@ def main():
                               (fresh.RUNS, fresh.PREDICTIONS, EVIDENCE / "gpu-worker-pass-predictions.json"))
     samples = runs_tool.load_samples(fresh.SAMPLES)
     check_ended(report, samples["conditions"])
-    print(noise_table(report["rounds"]), end="\n\n")
+    print(noise_table(report, samples["conditions"]), end="\n\n")
     print(report_text(report, samples, launch, second, runs_tool.load_samples()))
 
 

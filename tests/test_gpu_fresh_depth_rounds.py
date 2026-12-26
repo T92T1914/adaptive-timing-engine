@@ -141,7 +141,12 @@ class FinishTests(unittest.TestCase):
         self.disturb(1, 7, {"arrival_lateness_ms": {"mean": 3.1, "p95": 9.8, "max": 54.25}}, longest_us=140_500)
         self.finish()
         report = json.loads(self.output.read_text(encoding="utf-8"))
-        lines = load_tool("gpu_fresh_depth_reading").noise_table(report["rounds"]).split("\n")
+        packed = self.output.with_name(report["samples_file"])
+        conditions = json.loads(gzip.decompress(packed.read_bytes()))["conditions"]
+        # The runner can write the results itself, and at the revision of the first rounds it saves no noise.
+        for part in report["rounds"]:
+            del part["noise"]
+        lines = load_tool("gpu_fresh_depth_reading").noise_table(report, conditions).split("\n")
         self.assertEqual(len(lines), 14)
         self.assertEqual(lines[2], "| 0 | 2026-12-24 12:00 | 40 | 120 | 600 | 0 | 0.40 | 0.90 | 2.004 | 7 to 9 |")
         self.assertEqual(lines[3], "| 1 | 2026-12-25 12:00 | 40 | 120 | 600 | 1 | 9.80 | 54.25 | 140.500 | 7 to 9 |")
