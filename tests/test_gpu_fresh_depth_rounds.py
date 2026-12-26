@@ -1,9 +1,11 @@
 """The results of the fresh depth study are written only from rounds that ended by the rule."""
 import ast
 import builtins
+import contextlib
 import gzip
 import hashlib
 import importlib.util
+import io
 import json
 from pathlib import Path
 import re
@@ -143,13 +145,31 @@ class FinishTests(unittest.TestCase):
         report = json.loads(self.output.read_text(encoding="utf-8"))
         packed = self.output.with_name(report["samples_file"])
         conditions = json.loads(gzip.decompress(packed.read_bytes()))["conditions"]
-        # The runner can write the results itself, and at the revision of the first rounds it saves no noise.
+        # The runner can write the results too, and at the revision of the first rounds it doesn't save the noise.
         for part in report["rounds"]:
             del part["noise"]
         lines = load_tool("gpu_fresh_depth_reading").noise_table(report, conditions).split("\n")
         self.assertEqual(len(lines), 14)
-        self.assertEqual(lines[2], "| 0 | 2026-12-24 12:00 | 40 | 120 | 600 | 0 | 0.40 | 0.90 | 2.004 | 7 to 9 |")
-        self.assertEqual(lines[3], "| 1 | 2026-12-25 12:00 | 40 | 120 | 600 | 1 | 9.80 | 54.25 | 140.500 | 7 to 9 |")
+        self.assertEqual(lines[0], "| Round | Started (UTC) | Conditions | Runs | Starts | Runs over 2 ms late "
+                                   "at p95 | Highest p95 of lateness (ms) | Highest lateness (ms) | "
+                                   "Longest pass (ms) |")
+        self.assertEqual(lines[2], "| 0 | 2026-12-24 12:00 | 40 | 120 | 600 | 0 | 0.40 | 0.90 | 2.004 |")
+        self.assertEqual(lines[3], "| 1 | 2026-12-25 12:00 | 40 | 120 | 600 | 1 | 9.80 | 54.25 | 140.500 |")
+
+    def test_the_reading_prints_the_noise_before_every_other_table(self):
+        self.save(12)
+        self.finish()
+        reading = load_tool("gpu_fresh_depth_reading")
+        samples = self.output.with_name(self.output.stem + "-samples.json.gz")
+        printed = io.StringIO()
+        with mock.patch.object(reading.fresh, "RUNS", self.output), \
+                mock.patch.object(reading.fresh, "SAMPLES", samples), \
+                mock.patch.object(reading, "report_text", return_value="the other tables"), \
+                contextlib.redirect_stdout(printed):
+            reading.main()
+        conditions = json.loads(gzip.decompress(samples.read_bytes()))["conditions"]
+        table = reading.noise_table(json.loads(self.output.read_text(encoding="utf-8")), conditions)
+        self.assertEqual(printed.getvalue(), f"{table}\n\nthe other tables\n")
 
     def test_every_file_the_results_name_exists(self):
         self.save(12)

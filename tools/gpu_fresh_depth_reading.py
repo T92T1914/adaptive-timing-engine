@@ -17,7 +17,8 @@ November runs, and set beside both references. W is read as a reason only when t
 came back and there are more W cells than cells that the second prediction alone misses, over
 all metrics together.
 
-One table says what disturbed each round. It gives no cell a mark.
+One table lists how late the arrivals of each round were and its longest pass. It doesn't mark
+any cell.
 
 The start delay and the adopted age get their p99 and p99.9 with an interval, made by drawing
 whole runs again, and with the value of each seed. Runs that did not end by the rule of that
@@ -234,7 +235,7 @@ def length_table(whole, rounds, started, second):
 
 
 def noise_table(report, conditions):
-    """What disturbed each round, one line for each, from the runs in the samples file."""
+    """How disturbed each round was, one line for each, from the runs in the samples file."""
     held = [[] for _ in report["rounds"]]
     for condition in conditions:
         for run in condition["runs"]:
@@ -242,13 +243,12 @@ def noise_table(report, conditions):
     rows = []
     for number, (part, runs) in enumerate(zip(report["rounds"], held, strict=True)):
         noise = fresh.noise_of(runs)
-        low, high = noise["card_between_runs"]["utilization_percent"]
         rows.append([number, part["started_utc"][:16].replace("T", " "), part["conditions"], noise["runs"],
                      noise["starts"], noise["late_runs"], f"{noise['highest_lateness_p95_ms']:.2f}",
-                     f"{noise['highest_lateness_ms']:.2f}", f"{noise['longest_pass_ms']:.3f}", f"{low} to {high}"])
+                     f"{noise['highest_lateness_ms']:.2f}", f"{noise['longest_pass_ms']:.3f}"])
     return table(["Round", "Started (UTC)", "Conditions", "Runs", "Starts",
                   f"Runs over {fresh.LATE_MS:g} ms late at p95", "Highest p95 of lateness (ms)",
-                  "Latest arrival (ms)", "Longest pass (ms)", "Card use between runs (percent)"], rows)
+                  "Highest lateness (ms)", "Longest pass (ms)"], rows)
 
 
 def comparison_table(rows, columns):

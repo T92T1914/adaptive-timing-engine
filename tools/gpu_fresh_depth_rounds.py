@@ -107,8 +107,9 @@ def write_report(output, identity, settings, parts, left_out=None):
             "schedule_key": "gpu/{arrival}/{load}/{seed}, as in the predictions. Every round repeats the same "
                             "schedules",
             "arrival_wait": "sleep only, no spin",
-            "noise": "late_runs counts the runs of a round whose arrivals were more than "
-                     f"{fresh.LATE_MS:g} ms late at p95. The other values are over every run of the round",
+            "noise": f"late_runs counts the runs of a round that were more than {fresh.LATE_MS:g} ms late at the "
+                     "p95 of their own arrivals. The other values are over every run of the round, and the card "
+                     "readings include the study's own load",
             "arrivals_source": "generated in real time, not from any person",
             "sample": "[delay_us, pass_us, newer_us, waits, launched, flags], see "
                       "tools/gpu_depth_run_tables.py",
