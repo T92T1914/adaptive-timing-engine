@@ -244,6 +244,59 @@ class EndRulePageTests(unittest.TestCase):
             self.says(words.format(least))
         self.says("that needs at least 3,688 independent samples")
 
+    def pooled_condition(self, *runs):
+        """One condition from runs given as round, seed, pass lengths and flags."""
+        return {**dict(zip(tables.KEYS, (8, 4, None, "poisson", 0.9))), "runs": [
+            {"round": number, "seed": seed, "requests": 100, "worker": dict.fromkeys(tables.WORKER_KEYS, 0),
+             "arrival_lateness_ms": {"mean": 0.1, "p95": 0.2, "max": 0.3},
+             "utilization_memory_clock_before": "7, 4000, 210", "utilization_memory_clock_after": "60, 4100, 2700",
+             "samples": [[0, length, None, 0, 4, flags] for length in passes]} for number, seed, passes, flags in runs]}
+
+    def test_the_page_states_how_the_tool_averages_a_metric(self):
+        # Nine adopted passes of 1 ms in the first run, one of 5 ms in the second and none in the third.
+        condition = self.pooled_condition((0, 11, [1000] * 9, ADOPTED), (1, 11, [5000], ADOPTED), (2, 11, [9000], 0))
+        self.assertEqual(tables.summarise(condition)["measured"]["mean_adopted_age_ms"],
+                         {"mean": 3.0, "low": 1.0, "high": 5.0, "runs": 2})
+        self.says("and every run has the same weight. A run without a value is left out")
+
+    def test_the_page_states_how_the_tool_estimates_the_full_pass(self):
+        stopped = reading.runs_tool.STOPPED
+        condition = self.pooled_condition((0, 11, [2000] * 2, 0), (1, 11, [1000], 0), (1, 58, [1000, 4000], stopped))
+        pooled, _ = reading.pass_lengths([condition], [condition])
+        # One of five passes completed at 1 ms, ahead of the one stopped there. Two of the other three
+        # completed at 2 ms and take two thirds of the rest, and what is left is put at 4 ms.
+        self.assertAlmostEqual(pooled["mean_ms"], 0.2 * 1 + 0.8 * (2 / 3 * 2 + 1 / 3 * 4))
+        self.says("the passes of all rounds together, so a condition with more passes weighs more")
+        self.says("At equal lengths a completed pass counts before a stopped one.")
+        self.says("is put at the length of that stopped pass. That step can only lower the mean")
+
+    def test_the_page_states_how_the_tool_reads_a_percentile(self):
+        # The mean of the two medians would be 3 ms.
+        condition = self.pooled_condition((0, 11, [1000] * 9, ADOPTED), (0, 58, [5000], ADOPTED))
+        found = reading.tails(condition, reading.adopted_ages)
+        self.assertEqual((found["p50"], found["p99"]["value"], found["p99"]["seeds"]), (1000, 5000, [1000, 5000]))
+        self.says("from the values of all its runs together, so a run with more values weighs more")
+        self.says("The value of a seed is read in the same way from the runs of that seed.")
+        self.assertEqual([reading.runs_tool.percentile(range(1, count + 1), 990) for count in (100, 101)], [99, 100])
+        self.says("the smallest value with at least 99 percent of the values at or below it")
+
+    def test_the_page_states_how_the_tool_draws_runs(self):
+        # Only a draw of one run alone reads 1 ms here, whichever seed that run has.
+        groups = [[value] * 2000 for value in (1000, 2000, 3000)]
+        self.assertEqual(reading.drawn_interval(groups, 990, "seed"), (1000, 3000))
+        self.says("without regard to the seed, so it can hold several runs of one seed and none of another")
+        self.assertEqual(reading.drawn_interval([[5], [], [], [7]], 990, "again"), (5, None))
+        self.says("a draw that holds no value at all is made again")
+        ends = [reading.runs_tool.percentile(range(1, reading.DRAWS + 1), side)
+                for side in (reading.SIDE_PER_MILLE, 1000 - reading.SIDE_PER_MILLE)]
+        self.says("from the {}th to the {:,}th of the {:,} drawn percentiles".format(*ends, reading.DRAWS))
+        self.assertIsNone(reading.drawn_interval([[1, 2, 3], []], 990, "one"))
+        self.says("There is no interval when fewer than two runs hold a value.")
+        predictions = json.loads(tables.PREDICTIONS.read_text(encoding="utf-8"))
+        turns = tables.LEAST_ROUNDS * tables.ROUND_CONDITIONS / len(predictions["rows"])
+        self.assertEqual(turns * len(predictions["settings"]["seeds"]), 9)
+        self.says("a condition can have as few as nine runs")
+
 
 if __name__ == "__main__":
     unittest.main()
