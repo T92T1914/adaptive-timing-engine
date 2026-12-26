@@ -17,6 +17,8 @@ November runs, and set beside both references. W is read as a reason only when t
 came back and there are more W cells than cells that the second prediction alone misses, over
 all metrics together.
 
+One table says what disturbed each round. It gives no cell a mark.
+
 The start delay and the adopted age get their p99 and p99.9 with an interval, made by drawing
 whole runs again, and with the value of each seed. Runs that did not end by the rule of that
 page are not read. This file needs only the standard library.
@@ -231,6 +233,20 @@ def length_table(whole, rounds, started, second):
                   "Same conditions on November 28 (ms)", "p5 (ms)", "p50 (ms)", "p95 (ms)"], rows)
 
 
+def noise_table(rounds):
+    """What disturbed each round, one line for each, from the saved results."""
+    rows = []
+    for number, part in enumerate(rounds):
+        noise = part["noise"]
+        low, high = noise["card_between_runs"]["utilization_percent"]
+        rows.append([number, part["started_utc"][:16].replace("T", " "), part["conditions"], noise["runs"],
+                     noise["starts"], noise["late_runs"], f"{noise['highest_lateness_p95_ms']:.2f}",
+                     f"{noise['highest_lateness_ms']:.2f}", f"{noise['longest_pass_ms']:.3f}", f"{low} to {high}"])
+    return table(["Round", "Started (UTC)", "Conditions", "Runs", "Starts",
+                  f"Runs over {fresh.LATE_MS:g} ms late at p95", "Highest p95 of lateness (ms)",
+                  "Latest arrival (ms)", "Longest pass (ms)", "Card use between runs (percent)"], rows)
+
+
 def comparison_table(rows, columns):
     def show(value, digits):
         return "none" if value is None else f"{value:.{digits}f}"
@@ -312,6 +328,7 @@ def main():
                               (fresh.RUNS, fresh.PREDICTIONS, EVIDENCE / "gpu-worker-pass-predictions.json"))
     samples = runs_tool.load_samples(fresh.SAMPLES)
     check_ended(report, samples["conditions"])
+    print(noise_table(report["rounds"]), end="\n\n")
     print(report_text(report, samples, launch, second, runs_tool.load_samples()))
 
 

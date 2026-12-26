@@ -94,6 +94,58 @@ class FinishTests(unittest.TestCase):
         # What it wrote is what the reading tool accepts.
         load_tool("gpu_fresh_depth_reading").check_ended(report, conditions)
 
+    def disturb(self, number, position, changed, longest_us=None):
+        """Change one saved run of a round, as a busy moment of the machine would."""
+        path = rounds_tool.part_path(self.parts, number)
+        part = json.loads(gzip.decompress(path.read_bytes()))
+        run = part["conditions"][position]["runs"][1]
+        run.update(changed)
+        if longest_us is not None:
+            run["samples"][2][1] = longest_us
+        rounds_tool.write_packed(path, part)
+
+    def test_each_round_says_what_disturbed_it(self):
+        self.save(12)
+        self.disturb(1, 7, {"arrival_lateness_ms": {"mean": 3.1, "p95": 9.8, "max": 54.25},
+                            "utilization_memory_clock_after": "96, 5000, 2700"}, longest_us=140_500)
+        self.disturb(1, 30, {"arrival_lateness_ms": {"mean": 0.9, "p95": 2.001, "max": 60.5}})
+        self.disturb(2, 0, {"arrival_lateness_ms": {"mean": 0.9, "p95": 2.0, "max": 2.5}})
+        self.finish()
+        report = json.loads(self.output.read_text(encoding="utf-8"))
+        noise = [part["noise"] for part in report["rounds"]]
+        quiet = {"runs": 120, "starts": 600, "late_runs": 0, "highest_lateness_p95_ms": 0.4,
+                 "highest_lateness_ms": 0.9, "longest_pass_ms": 2.004,
+                 "card_between_runs": {"utilization_percent": [7, 9], "memory_mib": [4000, 4000]}}
+        self.assertEqual(noise[0], quiet)
+        self.assertEqual(noise[1], {**quiet, "late_runs": 2, "highest_lateness_p95_ms": 9.8,
+                                    "highest_lateness_ms": 60.5, "longest_pass_ms": 140.5,
+                                    "card_between_runs": {"utilization_percent": [7, 96],
+                                                          "memory_mib": [4000, 5000]}})
+        # Exactly 2 ms is not over 2 ms.
+        self.assertEqual(noise[2], {**quiet, "highest_lateness_p95_ms": 2.0, "highest_lateness_ms": 2.5})
+        self.assertEqual(noise[3:], [quiet] * 9)
+
+    def test_the_noise_of_a_round_follows_from_the_samples_file(self):
+        self.save(12)
+        self.disturb(4, 11, {"arrival_lateness_ms": {"mean": 3.1, "p95": 9.8, "max": 54.25}}, longest_us=9_000)
+        self.finish()
+        report = json.loads(self.output.read_text(encoding="utf-8"))
+        packed = self.output.with_name(report["samples_file"])
+        conditions = json.loads(gzip.decompress(packed.read_bytes()))["conditions"]
+        for number, part in enumerate(report["rounds"]):
+            runs = [run for condition in conditions for run in condition["runs"] if run["round"] == number]
+            self.assertEqual(fresh.noise_of(runs), part["noise"])
+
+    def test_the_noise_table_has_one_line_for_each_round(self):
+        self.save(12)
+        self.disturb(1, 7, {"arrival_lateness_ms": {"mean": 3.1, "p95": 9.8, "max": 54.25}}, longest_us=140_500)
+        self.finish()
+        report = json.loads(self.output.read_text(encoding="utf-8"))
+        lines = load_tool("gpu_fresh_depth_reading").noise_table(report["rounds"]).split("\n")
+        self.assertEqual(len(lines), 14)
+        self.assertEqual(lines[2], "| 0 | 2026-12-24 12:00 | 40 | 120 | 600 | 0 | 0.40 | 0.90 | 2.004 | 7 to 9 |")
+        self.assertEqual(lines[3], "| 1 | 2026-12-25 12:00 | 40 | 120 | 600 | 1 | 9.80 | 54.25 | 140.500 | 7 to 9 |")
+
     def test_every_file_the_results_name_exists(self):
         self.save(12)
         self.finish()
