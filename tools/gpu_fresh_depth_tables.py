@@ -2,15 +2,18 @@
 
     python tools/gpu_fresh_depth_tables.py
 
-examples/gpu_queue_study/fresh_depth_run.py writes the runs to
-docs/evidence/gpu-fresh-depth-runs.json and one sample for every calculation that started to
-docs/evidence/gpu-fresh-depth-runs-samples.json.gz. The predictions are
+examples/gpu_queue_study/fresh_depth_run.py, or tools/gpu_fresh_depth_rounds.py when the runs
+end early, writes the runs to docs/evidence/gpu-fresh-depth-runs.json and one sample for every
+calculation that started to docs/evidence/gpu-fresh-depth-runs-samples.json.gz. The
+predictions are
 docs/evidence/gpu-enqueue-predictions.json, which hold the measured launch time and new
 seeds. The metrics, the percentiles and the 25 percent rule for a miss are those of
 tools/gpu_depth_run_tables.py. The adopted age has a tail here too, and it rests on the
-adopted results of a condition, which are fewer than its starts. This file needs only the
-standard library, so the comparison can be checked on a machine with no GPU.
+adopted results of a condition, which are fewer than its starts. The rule that ends the runs
+is here too, as docs/gpu-fresh-depth.md states it. This file needs only the standard library,
+so the comparison can be checked on a machine with no GPU.
 """
+from datetime import datetime
 import importlib.util
 import json
 from pathlib import Path
@@ -32,6 +35,9 @@ KEYS = depth_tables.KEYS
 TARGET_STARTS = depth_tables.TAIL_COUNT
 ORDER_SEED = 61
 ROUND_CONDITIONS = 40
+# The end rule was written on December 25, 2026, before any fresh round was set beside a prediction.
+END_DAY = datetime.fromisoformat("2027-01-04T00:00:00+00:00")
+LEAST_ROUNDS = 9
 WORKER_KEYS = ("submitted", "computed", "replaced", "stale", "adopted", "failures", "adopted_check_mismatch")
 
 
@@ -52,6 +58,49 @@ def round_order(cases, starts, turns, target, number):
     short = [case for case in cases if starts.get(case, 0) < target]
     shuffled = random.Random(f"{ORDER_SEED}/{number}").sample(short, len(short))
     return sorted(shuffled, key=lambda case: turns.get(case, 0))[:ROUND_CONDITIONS]
+
+
+def rounds_of(report, conditions):
+    """Every saved round as the time it finished and the starts it gave each of its conditions."""
+    rounds = [(part["finished_utc"], {}) for part in report["rounds"]]
+    for condition in conditions:
+        for run in condition["runs"]:
+            added = rounds[run["round"]][1]
+            added[case_of(condition)] = added.get(case_of(condition), 0) + len(run["samples"])
+    return rounds
+
+
+def end_of_runs(cases, rounds, target=TARGET_STARTS):
+    """The number of rounds after which the runs end, or None while they go on.
+
+    They end once no condition is short of the target. They also end with the first round that
+    completes a cycle and finishes at END_DAY or later, with LEAST_ROUNDS saved. A cycle is
+    complete when every condition still short of the target has had one more turn. That takes
+    three rounds while all 120 conditions are short. Later a round can hold turns of two cycles,
+    and then some conditions are one turn ahead of others when the runs end.
+    """
+    starts, turns = dict.fromkeys(cases, 0), dict.fromkeys(cases, 0)
+    cycles = 0
+    for number, (finished, added) in enumerate(rounds, start=1):
+        for case, count in added.items():
+            starts[case] += count
+            turns[case] += 1
+        short = [turns[case] for case in cases if starts[case] < target]
+        if not short:
+            return number
+        completed, cycles = min(short) > cycles, min(short)
+        if completed and number >= LEAST_ROUNDS and datetime.fromisoformat(finished) >= END_DAY:
+            return number
+    return None
+
+
+def ended(cases, rounds, target=TARGET_STARTS):
+    """The number of rounds the study holds, or SystemExit while its runs go on."""
+    end = end_of_runs(cases, rounds, target)
+    if end is None:
+        raise SystemExit(f"{len(rounds)} rounds are saved, and by the rule in docs/gpu-fresh-depth.md the runs "
+                         "have not ended yet")
+    return end
 
 
 def conditions_from(cases, parts):

@@ -16,11 +16,15 @@ The pass length inside the worker is estimated from the fresh runs the same way 
 November runs, and set beside both references. W is read as a reason only when the longer pass
 came back and there are more W cells than cells that the second prediction alone misses, over
 all metrics together.
-This file needs only the standard library.
+
+The start delay and the adopted age get their p99 and p99.9 with an interval, made by drawing
+whole runs again, and with the value of each seed. Runs that did not end by the rule of that
+page are not read. This file needs only the standard library.
 """
 import importlib.util
 import json
 from pathlib import Path
+import random
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs" / "evidence"
@@ -44,6 +48,10 @@ COLUMNS = {name: (title, digits) for name, title, digits in runs_tool.STOP_COLUM
 OUTCOMES = ("", "W", "?")
 CAME_BACK = "as long as on November 28"
 EARLIER = ("", "A", "?")
+TAILS = (("p99", 990), ("p99.9", 999))
+DRAWS = 2000
+# The share of the draws on each side of the interval.
+SIDE_PER_MILLE = 25
 
 
 def marked_rows(report, launch, second):
@@ -132,6 +140,64 @@ def length_verdict(mean_ms, november_ms, back_to_back_ms):
     return CAME_BACK if near_november else "as short as back to back"
 
 
+def drawn_interval(groups, per_mille, name):
+    """The middle 95 percent of one percentile over many draws of whole runs.
+
+    `groups` holds the values of each run. A draw takes as many runs as there are, some of them
+    more than once, and reads the percentile of all their values. Values of one run depend on
+    each other, so drawing single values would make the interval too narrow. The upper end is
+    None when there are too few values to give one even if they were independent. With fewer
+    than two runs that hold a value there is no interval.
+    """
+    if sum(bool(group) for group in groups) < 2:
+        return None
+    falling = sorted(((value, index) for index, group in enumerate(groups) for value in group), reverse=True)
+    rng = random.Random(name)
+    drawn = []
+    while len(drawn) < DRAWS:
+        times = [0] * len(groups)
+        for index in rng.choices(range(len(groups)), k=len(groups)):
+            times[index] += 1
+        total = sum(count * len(group) for count, group in zip(times, groups))
+        if not total:
+            continue
+        # The percentile of the places 1 to total is its own place among them.
+        above = total - runs_tool.percentile(range(1, total + 1), per_mille)
+        for value, index in falling:
+            above -= times[index]
+            if above < 0:
+                drawn.append(value)
+                break
+    drawn.sort()
+    bounded = (per_mille / 1000) ** len(falling) <= SIDE_PER_MILLE / 1000
+    return (runs_tool.percentile(drawn, SIDE_PER_MILLE),
+            runs_tool.percentile(drawn, 1000 - SIDE_PER_MILLE) if bounded else None)
+
+
+def start_delays(samples):
+    return [sample[0] for sample in samples]
+
+
+def adopted_ages(samples):
+    return [sample[0] + sample[1] for sample in samples if sample[5] & runs_tool.ADOPTED]
+
+
+def tails(condition, values_of):
+    """The count and p50 of one condition, and each tail with its interval and the value of each seed."""
+    groups = [values_of(run["samples"]) for run in condition["runs"]]
+    by_seed = {}
+    for run, group in zip(condition["runs"], groups, strict=True):
+        by_seed.setdefault(run["seed"], []).extend(group)
+    whole = sorted(value for group in groups for value in group)
+    seeds = [sorted(by_seed[seed]) for seed in sorted(by_seed)]
+    return {"count": len(whole), "p50": runs_tool.percentile(whole, 500),
+            **{title: {"value": runs_tool.percentile(whole, per_mille),
+                       "interval": drawn_interval(groups, per_mille,
+                                                  f"{fresh.case_of(condition)}/{values_of.__name__}/{title}"),
+                       "seeds": [runs_tool.percentile(values, per_mille) for values in seeds]}
+               for title, per_mille in TAILS}}
+
+
 def table(head, rows):
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     return "\n".join(lines + ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows])
@@ -179,6 +245,44 @@ def comparison_table(rows, columns):
     return table(["Chunk blocks", "Depth", "Arrivals", "Load", *(title for _, title, _ in columns)], out)
 
 
+def milliseconds(value_us):
+    return "none" if value_us is None else f"{value_us / 1000.0:.3f}"
+
+
+def interval_text(tail):
+    if tail["value"] is None:
+        return "none"
+    if tail["interval"] is None:
+        return f"{milliseconds(tail['value'])} (one run, no interval)"
+    low, high = tail["interval"]
+    ends = f"from {milliseconds(low)}, no upper end" if high is None else f"{milliseconds(low)} to {milliseconds(high)}"
+    return f"{milliseconds(tail['value'])} ({ends})"
+
+
+def tail_table(conditions, values_of, counted):
+    seeds = sorted({run["seed"] for condition in conditions for run in condition["runs"]})
+    rows = []
+    for condition in conditions:
+        found = tails(condition, values_of)
+        row = [condition["chunk_blocks"], page.label(condition["depth"]), condition["arrival"],
+               f"{condition['load']:.1f}", found["count"], milliseconds(found["p50"])]
+        for title, _ in TAILS:
+            row += [interval_text(found[title]), " / ".join(milliseconds(value) for value in found[title]["seeds"])]
+        rows.append(row)
+    beside = f"by seed {' / '.join(str(seed) for seed in seeds)}"
+    return table(["Chunk blocks", "Depth", "Arrivals", "Load", counted, "p50 (ms)",
+                  *(head for title, _ in TAILS for head in (f"{title} (ms)", f"{title} {beside}"))], rows)
+
+
+def check_ended(report, conditions):
+    """Refuse results that hold fewer or more rounds than the rule gives the study."""
+    cases = [fresh.case_of(condition) for condition in conditions]
+    end = fresh.ended(cases, fresh.rounds_of(report, conditions))
+    if end != len(report["rounds"]):
+        raise SystemExit(f"{len(report['rounds'])} rounds are in the results, and by the rule in "
+                         f"docs/gpu-fresh-depth.md the runs ended after round {end}")
+
+
 def report_text(report, samples, launch, second, november):
     """Every table and verdict, from the saved runs and both predictions."""
     rows = marked_rows(report, launch, second)
@@ -195,7 +299,10 @@ def report_text(report, samples, launch, second, november):
         f"is {verdict}.",
         "Each cell is the launch cost prediction / the worker pass prediction / measured.",
         comparison_table(rows, runs_tool.STOP_COLUMNS), comparison_table(rows, runs_tool.ADOPTION_COLUMNS),
-        fresh.tail_table(fresh.comparisons(report, launch))])
+        "Start delay. Each interval comes from whole runs drawn again.",
+        tail_table(samples["conditions"], start_delays, "Starts"),
+        "Adopted age, over adopted results only. Each interval comes from whole runs drawn again.",
+        tail_table(samples["conditions"], adopted_ages, "Adopted")])
 
 
 def main():
@@ -203,7 +310,9 @@ def main():
         raise SystemExit(f"{fresh.RUNS.name} is not saved yet")
     report, launch, second = (json.loads(path.read_text(encoding="utf-8")) for path in
                               (fresh.RUNS, fresh.PREDICTIONS, EVIDENCE / "gpu-worker-pass-predictions.json"))
-    print(report_text(report, runs_tool.load_samples(fresh.SAMPLES), launch, second, runs_tool.load_samples()))
+    samples = runs_tool.load_samples(fresh.SAMPLES)
+    check_ended(report, samples["conditions"])
+    print(report_text(report, samples, launch, second, runs_tool.load_samples()))
 
 
 if __name__ == "__main__":
