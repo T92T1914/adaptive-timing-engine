@@ -1,0 +1,6935 @@
+{
+ "schema_version": 1,
+ "enqueue_cost_revision": "24dfc9a17286c46aef54fff6623655bc2cd35e2d",
+ "pass_length_revision": "37048b3b61c2b963a9f9772cd33db02a7f8dba0f",
+ "pass_length_started_utc": "2026-11-28T06:24:08+00:00",
+ "settings": {
+  "requests_per_run": 1000,
+  "seeds": [
+   11,
+   58,
+   97
+  ],
+  "draw_repeats": 5,
+  "loads": [
+   0.9,
+   1.5
+  ],
+  "arrivals": [
+   "poisson",
+   "periodic",
+   "bursty"
+  ],
+  "time_unit_ms": {
+   "1": 2.891789,
+   "2": 2.885838666666667,
+   "4": 2.8388043333333335,
+   "8": 2.8184926666666668
+  },
+  "time_unit": "mean host time of a pass with every chunk queued, from the enqueue cost run",
+  "enqueue_mean_ms": {
+   "1/1": 0.05743004166666667,
+   "1/2": 0.05170738541666667,
+   "1/4": 0.051429875,
+   "1/8": 0.04687214583333333,
+   "1/all": 0.0497623125,
+   "2/1": 0.08224608333333333,
+   "2/2": 0.08705979166666666,
+   "2/4": 0.07725989583333334,
+   "2/8": 0.07341810416666666,
+   "2/all": 0.07376408333333334,
+   "4/1": 0.13412954166666669,
+   "4/2": 0.12703158333333334,
+   "4/4": 0.12550841666666665,
+   "4/8": 0.12297258333333334,
+   "4/all": 0.12099070833333334,
+   "8/1": 0.23911291666666665,
+   "8/2": 0.22403433333333334,
+   "8/4": 0.22930224999999999,
+   "8/8": 0.22084016666666664,
+   "8/all": 0.21509375
+  }
+ },
+ "pass_length": {
+  "completed": 60310,
+  "stopped": 153029,
+  "mean_ms": 4.677016411962066,
+  "p5_ms": 2.423,
+  "p50_ms": 4.811,
+  "p95_ms": 6.615,
+  "mean_by_depth_ms": {
+   "1": 5.408009942998008,
+   "2": 4.55607591946937,
+   "4": 4.56912473614731,
+   "8": 4.608889952433444,
+   "all": 4.632983154627861
+  },
+  "back_to_back": {
+   "card_mean_ms": 2.8374233335000003,
+   "host_mean_ms": 3.0243874
+  },
+  "estimate": "product limit over every pass of the depth runs, a stopped pass counted as cut short at its measured length. Host time from the first line of the calculation to the return of its closing synchronize",
+  "back_to_back_source": "the passes of the enqueue cost run, over every chunk size and depth"
+ },
+ "november_misses_in_hindsight": {
+  "1": {
+   "launch_cost": 152,
+   "worker_pass": 76
+  },
+  "2": {
+   "launch_cost": 153,
+   "worker_pass": 48
+  },
+  "4": {
+   "launch_cost": 167,
+   "worker_pass": 40
+  },
+  "8": {
+   "launch_cost": 158,
+   "worker_pass": 20
+  }
+ },
+ "note": "Predictions from a model. No fresh depth run was read to make them. Nothing here is a measurement of a fresh run or a latency bound. The assumptions are listed in tools/gpu_worker_pass_predictions.py.",
+ "rows": [
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9712666666666666,
+     "low": 0.96,
+     "high": 0.982,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.2572,
+     "low": 0.239,
+     "high": 0.281,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.1795548533073825,
+     "low": 4.029122354814624,
+     "high": 4.271223031635746,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7049333333333333,
+     "low": 0.691,
+     "high": 0.718,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.13695299336345332,
+     "low": 0.12877884362903536,
+     "high": 0.15315682327446095,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.8944980711731938,
+     "low": 1.8524541370490464,
+     "high": 1.9512484403221693,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.5675007581980905,
+     "low": 0.5366097837894551,
+     "high": 0.5934469669074401,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 18.50890213196351,
+     "low": 18.206538435851197,
+     "high": 18.771557547200896,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9445999999999999,
+     "low": 0.936,
+     "high": 0.952,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10600000000000001,
+     "low": 0.086,
+     "high": 0.12,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 3.8540430947044895,
+     "low": 3.5855384424695615,
+     "high": 4.17972080325458,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.8318666666666666,
+     "low": 0.807,
+     "high": 0.846,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.13454170005976987,
+     "low": 0.1211082171812483,
+     "high": 0.14586009884961043,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.5529720799714186,
+     "low": 1.4953655081157995,
+     "high": 1.6126799851935978,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.769216421313464,
+     "low": 0.7422803455001095,
+     "high": 0.8001941915766763,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 13.996232739112676,
+     "low": 13.642601126472094,
+     "high": 14.37103652245684,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.18206666666666665,
+     "low": 0.161,
+     "high": 0.202,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.7470766838974274,
+     "low": 2.725765724039807,
+     "high": 2.7771566873751072,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7992666666666667,
+     "low": 0.78,
+     "high": 0.819,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.16428907896600523,
+     "low": 0.1473613972759557,
+     "high": 0.1880172013256937,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.230517975786038,
+     "low": 3.2267073316493198,
+     "high": 3.2360827960015146,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8448276940712093,
+     "low": 0.8278325201407742,
+     "high": 0.8630343044414104,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 23.416767741935484,
+     "low": 23.180870967741935,
+     "high": 23.91474193548387,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9994666666666667,
+     "low": 0.998,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.9733362986601,
+     "low": 2.5411035952517977,
+     "high": 10.298471665397528,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9982000000000001,
+     "low": 0.996,
+     "high": 0.999,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.1470772186788831,
+     "low": 0.13658914486514326,
+     "high": 0.15756151541976987,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9262911979632058,
+     "low": 1.9241709409604202,
+     "high": 1.929060733519075,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9974981515321495,
+     "low": 0.9946896591213547,
+     "high": 0.9986905607246517,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 15.156654583253497,
+     "low": 14.772322580645161,
+     "high": 15.661967741935483,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8598,
+     "low": 0.83,
+     "high": 0.878,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.14153333333333332,
+     "low": 0.135,
+     "high": 0.146,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.690333582475626,
+     "low": 4.428635329334822,
+     "high": 4.8541535847728365,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7173333333333333,
+     "low": 0.687,
+     "high": 0.735,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.09391601247125604,
+     "low": 0.08108591968546193,
+     "high": 0.10627718040999116,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.34097614906345086,
+     "low": 0.30601107698682534,
+     "high": 0.3780285525543979,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.27784299586465816,
+     "low": 0.25256817117304736,
+     "high": 0.3034437631827677,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 8.139005548005573,
+     "low": 7.9367387613493765,
+     "high": 8.312016600641389,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.854,
+     "low": 0.833,
+     "high": 0.881,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11293333333333333,
+     "low": 0.105,
+     "high": 0.118,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.5821645902750605,
+     "low": 4.379664137126141,
+     "high": 4.81446064959248,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7393333333333333,
+     "low": 0.721,
+     "high": 0.766,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.09188055155027013,
+     "low": 0.08442980721182469,
+     "high": 0.09929757080885261,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.4029601998436687,
+     "low": 0.3737211129626468,
+     "high": 0.45640470902254154,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3784695910166523,
+     "low": 0.35081639291271316,
+     "high": 0.42397824485523833,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.551212944460067,
+     "low": 7.397641975760682,
+     "high": 7.657525008429808,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9442666666666667,
+     "low": 0.933,
+     "high": 0.951,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.24706666666666666,
+     "low": 0.232,
+     "high": 0.262,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.268920613590822,
+     "low": 4.200220376370391,
+     "high": 4.378723185699707,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6794666666666667,
+     "low": 0.665,
+     "high": 0.693,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.27680963756058724,
+     "low": 0.25896757739642995,
+     "high": 0.30097630499630407,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.018255115984432,
+     "low": 1.9388071651358227,
+     "high": 2.083216990719687,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.5906512632811346,
+     "low": 0.5654875974255064,
+     "high": 0.6100364372467283,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 17.221144690305906,
+     "low": 16.701093474426806,
+     "high": 17.74179051663128,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8998,
+     "low": 0.891,
+     "high": 0.916,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10206666666666667,
+     "low": 0.088,
+     "high": 0.116,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 3.8942392307839184,
+     "low": 3.759160357968387,
+     "high": 4.087011907968701,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7862000000000001,
+     "low": 0.766,
+     "high": 0.802,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.2606615600989117,
+     "low": 0.25086177968828843,
+     "high": 0.27788689577364123,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.6504463602220243,
+     "low": 1.5846110025932238,
+     "high": 1.7217599305848554,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7817212007754633,
+     "low": 0.7551157935771042,
+     "high": 0.8116124503738519,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 13.328860853814133,
+     "low": 12.930931586608443,
+     "high": 13.789858314690528,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.15993333333333334,
+     "low": 0.124,
+     "high": 0.178,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.8051769135088795,
+     "low": 2.779494150121469,
+     "high": 2.8441073799056706,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.8053333333333333,
+     "low": 0.785,
+     "high": 0.837,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.3397904772209779,
+     "low": 0.32524703228652624,
+     "high": 0.36072342618780495,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.2504823773301132,
+     "low": 3.240708737634465,
+     "high": 3.256765736358401,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.866470382425364,
+     "low": 0.8516122798212855,
+     "high": 0.8970735652327875,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 21.47397555555556,
+     "low": 21.075366666666664,
+     "high": 22.015533333333334,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9906,
+     "low": 0.985,
+     "high": 0.995,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.722482166438415,
+     "low": 2.669036112567028,
+     "high": 7.224763271766051,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9892666666666667,
+     "low": 0.984,
+     "high": 0.994,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.31354648395518225,
+     "low": 0.29062122818628194,
+     "high": 0.3471944063434254,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.945469351946995,
+     "low": 1.9371114827521045,
+     "high": 1.9570717035647793,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9977460128123369,
+     "low": 0.9963013743475464,
+     "high": 0.9987135863684548,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 14.190540963579915,
+     "low": 13.90507614213198,
+     "high": 14.516364855801475,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6833333333333333,
+     "low": 0.668,
+     "high": 0.703,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.14066666666666666,
+     "low": 0.135,
+     "high": 0.145,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.689178722285024,
+     "low": 4.353278386008047,
+     "high": 4.944753962738631,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5396666666666667,
+     "low": 0.527,
+     "high": 0.557,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.17570339761390205,
+     "low": 0.1687162574518466,
+     "high": 0.1870672424990713,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.44961972726631855,
+     "low": 0.39591268375418903,
+     "high": 0.5113353519522472,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.28811793050903417,
+     "low": 0.2622922119759612,
+     "high": 0.34440009167168706,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 8.368391118286791,
+     "low": 8.035107913669064,
+     "high": 8.522954091816366,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6529333333333334,
+     "low": 0.62,
+     "high": 0.693,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11313333333333334,
+     "low": 0.105,
+     "high": 0.123,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.574231311221098,
+     "low": 4.3186361567301415,
+     "high": 4.782175379746049,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5366666666666667,
+     "low": 0.51,
+     "high": 0.572,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.18424661240489054,
+     "low": 0.1718687729911456,
+     "high": 0.2009072142268025,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.5486027591104752,
+     "low": 0.45161228623133814,
+     "high": 0.620776420989942,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3823498160613981,
+     "low": 0.32660190632572567,
+     "high": 0.42387904379623514,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.9399455701926485,
+     "low": 7.583116883116884,
+     "high": 8.157801969932606,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8937333333333334,
+     "low": 0.87,
+     "high": 0.904,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.24066666666666667,
+     "low": 0.228,
+     "high": 0.253,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.412890317669846,
+     "low": 4.284502929134585,
+     "high": 4.556252424048751,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5928666666666665,
+     "low": 0.572,
+     "high": 0.612,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.5281999792214546,
+     "low": 0.5019820039867346,
+     "high": 0.5548682688276625,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0940384315773657,
+     "low": 2.03766876522529,
+     "high": 2.1484766523000225,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6073720521874714,
+     "low": 0.5850861684444437,
+     "high": 0.6266490841285551,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 14.550171192796716,
+     "low": 14.084411952700544,
+     "high": 14.734038308060654,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8227333333333333,
+     "low": 0.809,
+     "high": 0.833,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.09033333333333333,
+     "low": 0.08,
+     "high": 0.106,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.100049048903953,
+     "low": 3.9382753038659657,
+     "high": 4.351345649894819,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6916,
+     "low": 0.669,
+     "high": 0.706,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.4928685118428124,
+     "low": 0.47297429575112593,
+     "high": 0.5065816074376026,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.7851593929900038,
+     "low": 1.7148687927548556,
+     "high": 1.8676076981678198,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8069276106054739,
+     "low": 0.7638761273319542,
+     "high": 0.8306740430730556,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 11.279126323134204,
+     "low": 10.821128451380552,
+     "high": 11.665945611866501,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9994666666666667,
+     "low": 0.998,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10933333333333332,
+     "low": 0.083,
+     "high": 0.134,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.897069983510764,
+     "low": 2.849195491298444,
+     "high": 2.9656239749631266,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7750666666666668,
+     "low": 0.744,
+     "high": 0.8,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.624963494332286,
+     "low": 0.6147781630243142,
+     "high": 0.6450915281545544,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.2583152919306873,
+     "low": 3.243809275596263,
+     "high": 3.2681924429007694,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9119588179927136,
+     "low": 0.8921371535806074,
+     "high": 0.9340867714354152,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 17.35144038714733,
+     "low": 16.939987117091324,
+     "high": 17.843571428571426,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9875333333333334,
+     "low": 0.978,
+     "high": 0.993,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.79341922494917,
+     "low": 3.1353316269010065,
+     "high": 7.567337349308218,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9831333333333333,
+     "low": 0.972,
+     "high": 0.99,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.5658819007679761,
+     "low": 0.5451195263906786,
+     "high": 0.58638825463314,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9503415540886886,
+     "low": 1.9401227100697311,
+     "high": 1.9684509869143292,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9977783002468403,
+     "low": 0.9963674397678219,
+     "high": 0.9988217558985084,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 10.854492101766775,
+     "low": 10.683932193567083,
+     "high": 11.028311425682508,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5731333333333333,
+     "low": 0.538,
+     "high": 0.598,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.14,
+     "low": 0.135,
+     "high": 0.145,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.759834992545348,
+     "low": 4.60851263619088,
+     "high": 4.945527203787017,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.42619999999999997,
+     "low": 0.395,
+     "high": 0.451,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.24691887380630131,
+     "low": 0.23154291644525957,
+     "high": 0.27271456510805425,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.5388146597775147,
+     "low": 0.491464392784143,
+     "high": 0.5840385955378369,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.29170237448259273,
+     "low": 0.2740539833465532,
+     "high": 0.32898356074869906,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.618657972288556,
+     "low": 7.3984630889392795,
+     "high": 7.925937821171634,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5344666666666666,
+     "low": 0.511,
+     "high": 0.578,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11233333333333334,
+     "low": 0.105,
+     "high": 0.123,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.649497422263848,
+     "low": 4.455439885152574,
+     "high": 4.908718009071583,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.4112666666666666,
+     "low": 0.395,
+     "high": 0.453,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.2612981791626152,
+     "low": 0.2351193180135323,
+     "high": 0.2782879380699969,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.6379797795178856,
+     "low": 0.5359824504029677,
+     "high": 0.7360075328415643,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3883276995033457,
+     "low": 0.3435632085214738,
+     "high": 0.4237865276230855,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.430561125264976,
+     "low": 6.991720217498765,
+     "high": 7.826111266424379,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8203999999999999,
+     "low": 0.797,
+     "high": 0.841,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.22233333333333333,
+     "low": 0.204,
+     "high": 0.239,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.68647753505278,
+     "low": 4.492103503442183,
+     "high": 4.833603845187394,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5108,
+     "low": 0.491,
+     "high": 0.522,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0120451763379907,
+     "low": 0.9774074199019456,
+     "high": 1.0436268982933439,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.4351825538583043,
+     "low": 2.3182887415169198,
+     "high": 2.525131931262039,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6441581633768382,
+     "low": 0.6189313854064316,
+     "high": 0.6779168807151602,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 9.67718795089789,
+     "low": 9.342269326683292,
+     "high": 10.097775764895331,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7069333333333333,
+     "low": 0.694,
+     "high": 0.717,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.07966666666666668,
+     "low": 0.074,
+     "high": 0.092,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.367227932620021,
+     "low": 4.08384627457065,
+     "high": 4.557201574554139,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5658666666666666,
+     "low": 0.534,
+     "high": 0.584,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.9454241791745887,
+     "low": 0.8970340249132995,
+     "high": 0.9942996319950753,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1452637726815564,
+     "low": 2.0629368861052075,
+     "high": 2.282379363373841,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8316590263231192,
+     "low": 0.8085085372193684,
+     "high": 0.8434914781598202,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.653204699969327,
+     "low": 7.058577405857741,
+     "high": 8.009546109510087,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9972,
+     "low": 0.994,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0382,
+     "low": 0.024,
+     "high": 0.051,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.980706764012146,
+     "low": 2.8824925183324592,
+     "high": 3.12608313622951,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.8108000000000001,
+     "low": 0.792,
+     "high": 0.828,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.221912755629656,
+     "low": 1.2003723206333967,
+     "high": 1.2494289408605517,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.2762509684128363,
+     "low": 3.26020080043838,
+     "high": 3.2970451876365767,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9692008112638438,
+     "low": 0.9587417803090053,
+     "high": 0.9803717716732804,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 10.450393241299013,
+     "low": 10.124832663989292,
+     "high": 10.645248830995325,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9454666666666666,
+     "low": 0.93,
+     "high": 0.956,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 6.135637390787966,
+     "low": 3.119281511133522,
+     "high": 8.305377951358423,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9364666666666667,
+     "low": 0.926,
+     "high": 0.949,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0376333324995337,
+     "low": 1.0085880667391907,
+     "high": 1.0662376097036697,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0356096156808405,
+     "low": 2.011471447589989,
+     "high": 2.07168224973347,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9973406812116601,
+     "low": 0.9966734358197379,
+     "high": 0.9986101201854228,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.976489364371087,
+     "low": 5.709959563994374,
+     "high": 6.162411347517731,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5441333333333334,
+     "low": 0.526,
+     "high": 0.571,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.14086666666666667,
+     "low": 0.135,
+     "high": 0.145,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.793396654026291,
+     "low": 4.57579713935863,
+     "high": 4.996888738999608,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.39293333333333336,
+     "low": 0.374,
+     "high": 0.417,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.30390513413477854,
+     "low": 0.28225966227374877,
+     "high": 0.3621395292949035,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.5697738571848491,
+     "low": 0.5234014798160835,
+     "high": 0.6507104038383231,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3004208674962159,
+     "low": 0.2753253315313271,
+     "high": 0.31576894153494617,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.227566624201833,
+     "low": 5.00327380952381,
+     "high": 5.421261089987326,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.48206666666666664,
+     "low": 0.465,
+     "high": 0.512,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11006666666666667,
+     "low": 0.1,
+     "high": 0.12,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.732143439854079,
+     "low": 4.539135551408897,
+     "high": 5.049439686282177,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3532666666666667,
+     "low": 0.341,
+     "high": 0.386,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.35344697278441745,
+     "low": 0.3187183821630499,
+     "high": 0.38772287952232676,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.6983477557256906,
+     "low": 0.6048689340448341,
+     "high": 0.8087396965385217,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.41240605820611237,
+     "low": 0.3668281792261293,
+     "high": 0.4731063064144042,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.411360333067666,
+     "low": 5.002278645833333,
+     "high": 5.691614145658264,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7273999999999999,
+     "low": 0.688,
+     "high": 0.748,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.19533333333333333,
+     "low": 0.177,
+     "high": 0.218,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.952596990169058,
+     "low": 4.766812175040122,
+     "high": 5.166336684221965,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.2776666666666667,
+     "low": 0.246,
+     "high": 0.306,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.259231909695207,
+     "low": 1.1834149189356284,
+     "high": 1.3743360119221921,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.967875147771997,
+     "low": 1.8440567254153686,
+     "high": 2.108510239824255,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6987719936597647,
+     "low": 0.659710183080236,
+     "high": 0.7242467452605059,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5668,
+     "low": 0.548,
+     "high": 0.587,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.06206666666666667,
+     "low": 0.054,
+     "high": 0.069,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.641438921526091,
+     "low": 4.226578010561208,
+     "high": 4.875160172021094,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3086,
+     "low": 0.286,
+     "high": 0.338,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.2178296532054806,
+     "low": 1.0462946527174455,
+     "high": 1.3512294189988208,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.8840435704794445,
+     "low": 1.6641854417868875,
+     "high": 2.0164562271208526,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8700049887285849,
+     "low": 0.8506613748263284,
+     "high": 0.8912165425529869,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8222,
+     "low": 0.809,
+     "high": 0.845,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.054799999999999995,
+     "low": 0.045,
+     "high": 0.073,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.87722049514241,
+     "low": 2.820454355642484,
+     "high": 2.983103915435137,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.26493333333333335,
+     "low": 0.238,
+     "high": 0.298,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.3712834564355694,
+     "low": 1.2419819897991544,
+     "high": 1.5649972819869074,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.2426398361127706,
+     "low": 2.0857422447523963,
+     "high": 2.41113554519654,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9550950338430908,
+     "low": 0.938220261610921,
+     "high": 0.96386822845026,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6258666666666667,
+     "low": 0.607,
+     "high": 0.649,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 7.362038411645699,
+     "low": 3.07720148561134,
+     "high": 10.70907318400532,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.4437333333333333,
+     "low": 0.417,
+     "high": 0.472,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.601763839998505,
+     "low": 1.5348146459629366,
+     "high": 1.6794795720502944,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.448848999265304,
+     "low": 2.3679118547570073,
+     "high": 2.5410456284539475,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9973462517017267,
+     "low": 0.9944849426470795,
+     "high": 0.998810348913881,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5353333333333334,
+     "low": 0.51,
+     "high": 0.562,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1396,
+     "low": 0.135,
+     "high": 0.144,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.078150287274998,
+     "low": 4.882318867579485,
+     "high": 5.340832694392195,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.36626666666666663,
+     "low": 0.342,
+     "high": 0.392,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.28806667836171235,
+     "low": 0.23901750975382563,
+     "high": 0.3264969191532611,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.4273465669496595,
+     "low": 0.3656151977674392,
+     "high": 0.47864200339611557,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.327202029530822,
+     "low": 0.3058093218276783,
+     "high": 0.3514868140361739,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 1,
+   "chunks_per_pass": 32,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.46226666666666666,
+     "low": 0.421,
+     "high": 0.478,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10586666666666668,
+     "low": 0.09,
+     "high": 0.116,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.952251518546701,
+     "low": 4.720958695875597,
+     "high": 5.192410571049108,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.31326666666666664,
+     "low": 0.274,
+     "high": 0.326,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.3383587061281453,
+     "low": 0.3056658234089546,
+     "high": 0.3854388028159628,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.506942811707714,
+     "low": 0.4592410224327163,
+     "high": 0.5804623970594754,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.45294144120413804,
+     "low": 0.3982449522163703,
+     "high": 0.5398162604524022,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9561333333333333,
+     "low": 0.94,
+     "high": 0.966,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.25473333333333337,
+     "low": 0.236,
+     "high": 0.274,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.213046167960586,
+     "low": 4.016991866520177,
+     "high": 4.371511808986236,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6824,
+     "low": 0.661,
+     "high": 0.708,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.2180393613758057,
+     "low": 0.20703849051578033,
+     "high": 0.24028793687513308,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9324146053660778,
+     "low": 1.8832833827806692,
+     "high": 2.0120522384872768,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.5757722933690755,
+     "low": 0.5465727730879264,
+     "high": 0.6066342045232861,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 9.805208677032464,
+     "low": 9.578794178794178,
+     "high": 9.943055555555556,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9165333333333334,
+     "low": 0.897,
+     "high": 0.929,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1036,
+     "low": 0.092,
+     "high": 0.113,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 3.905654804422024,
+     "low": 3.7007883683563128,
+     "high": 4.122529585262411,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.8006666666666666,
+     "low": 0.781,
+     "high": 0.819,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.20669475118765473,
+     "low": 0.19497962985588216,
+     "high": 0.22732667650054833,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.6005595990294812,
+     "low": 1.5562520953840482,
+     "high": 1.6762335359439307,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7744166651129747,
+     "low": 0.7555003156553831,
+     "high": 0.8009788042358726,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.712340567089785,
+     "low": 7.504854368932039,
+     "high": 7.930955035302861,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.17573333333333335,
+     "low": 0.153,
+     "high": 0.189,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.7726710154511625,
+     "low": 2.734903570296372,
+     "high": 2.8006152294581335,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7873333333333333,
+     "low": 0.768,
+     "high": 0.819,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.23906475442729735,
+     "low": 0.2288192060432912,
+     "high": 0.2522201169140771,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.235294401264609,
+     "low": 3.228995344482111,
+     "high": 3.242380033149596,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8515490716470586,
+     "low": 0.8386624905503086,
+     "high": 0.8722240511809322,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 12.128315555555556,
+     "low": 11.880133333333333,
+     "high": 12.290666666666667,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9991333333333333,
+     "low": 0.997,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.88489501892177,
+     "low": 2.338371504698671,
+     "high": 7.420698499802484,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9973333333333334,
+     "low": 0.995,
+     "high": 0.999,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.22956747625081766,
+     "low": 0.21998073441544203,
+     "high": 0.2471887639417278,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.925285780343098,
+     "low": 1.9224964682792463,
+     "high": 1.9301903565750969,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.997568991082844,
+     "low": 0.9964645035760028,
+     "high": 0.9988057971074213,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 8.076781271860893,
+     "low": 7.9535738142952574,
+     "high": 8.211466666666666,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6973333333333332,
+     "low": 0.685,
+     "high": 0.711,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1404,
+     "low": 0.137,
+     "high": 0.146,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.684174099754059,
+     "low": 4.460979261446653,
+     "high": 4.839489093943435,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5545333333333334,
+     "low": 0.541,
+     "high": 0.57,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.17144497475477988,
+     "low": 0.164249609517868,
+     "high": 0.1750943761597409,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.44453604161942584,
+     "low": 0.4107454128105819,
+     "high": 0.4688374685041836,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.2885456029702796,
+     "low": 0.2623838561922213,
+     "high": 0.3110697179729247,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.370894306929379,
+     "low": 5.3198847262247835,
+     "high": 5.449127906976744,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6734666666666667,
+     "low": 0.643,
+     "high": 0.699,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11293333333333333,
+     "low": 0.106,
+     "high": 0.12,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.5666306095927816,
+     "low": 4.272335493358866,
+     "high": 4.826709380157675,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5574666666666667,
+     "low": 0.525,
+     "high": 0.583,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.1745094377917452,
+     "low": 0.1619554951872858,
+     "high": 0.18630840297778517,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.5307773498986571,
+     "low": 0.46420412055580135,
+     "high": 0.596059298445647,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.38425517159684086,
+     "low": 0.33266116809549945,
+     "high": 0.41847066106128306,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.135128309722954,
+     "low": 5.04264705882353,
+     "high": 5.303265940902022,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8998666666666667,
+     "low": 0.877,
+     "high": 0.912,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.23979999999999999,
+     "low": 0.22,
+     "high": 0.254,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.39281439892605,
+     "low": 4.261363167079779,
+     "high": 4.556991527869516,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6081333333333333,
+     "low": 0.595,
+     "high": 0.623,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.46895575360314007,
+     "low": 0.4419584345664772,
+     "high": 0.49429465257831895,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.085301576877982,
+     "low": 2.0425995525999348,
+     "high": 2.1520849360671646,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6057046346660423,
+     "low": 0.5915368685530835,
+     "high": 0.628902887709806,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 9.134618653864777,
+     "low": 8.92594068877551,
+     "high": 9.302142857142856,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.836,
+     "low": 0.822,
+     "high": 0.845,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.09119999999999999,
+     "low": 0.082,
+     "high": 0.101,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.119535697775908,
+     "low": 3.8429121848919645,
+     "high": 4.306424202197666,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7065333333333332,
+     "low": 0.694,
+     "high": 0.724,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.45697662675180256,
+     "low": 0.43400819501952875,
+     "high": 0.47517154055895516,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.7536519127338879,
+     "low": 1.7076781855950411,
+     "high": 1.8117243614303917,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8024307524999592,
+     "low": 0.775101848888997,
+     "high": 0.8217799783537711,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.188318670181138,
+     "low": 6.970414201183432,
+     "high": 7.303909952606635,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9987333333333334,
+     "low": 0.997,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11646666666666668,
+     "low": 0.099,
+     "high": 0.147,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.8714863786601184,
+     "low": 2.8000548830393615,
+     "high": 2.8997002418185973,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7732666666666667,
+     "low": 0.755,
+     "high": 0.806,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.5673060317760533,
+     "low": 0.5538629354781168,
+     "high": 0.5771515045848866,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.2440916766968133,
+     "low": 3.228500876440736,
+     "high": 3.262005067980534,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9053441392711586,
+     "low": 0.8805732974799343,
+     "high": 0.9197333117266472,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 10.810254070535581,
+     "low": 10.69857142857143,
+     "high": 10.943458345261954,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9873999999999999,
+     "low": 0.979,
+     "high": 0.993,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.809853665548887,
+     "low": 2.527842098271094,
+     "high": 7.466240311729507,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9797333333333333,
+     "low": 0.974,
+     "high": 0.986,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.5125153568748124,
+     "low": 0.4967625472833619,
+     "high": 0.5513071844792112,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9452143629849827,
+     "low": 1.9348812435167586,
+     "high": 1.9642684509077857,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9977831908367116,
+     "low": 0.9966646418284212,
+     "high": 0.998770376800614,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.16880114697344,
+     "low": 7.051948051948052,
+     "high": 7.322225441900898,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.49126666666666663,
+     "low": 0.471,
+     "high": 0.505,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13986666666666667,
+     "low": 0.134,
+     "high": 0.144,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.796056769134063,
+     "low": 4.588317567536207,
+     "high": 5.153218071464486,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3454666666666667,
+     "low": 0.326,
+     "high": 0.359,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.34873521130969837,
+     "low": 0.27305566093042744,
+     "high": 0.378687565821096,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.7049711145754737,
+     "low": 0.6454996396329353,
+     "high": 0.7874680198750652,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.29912290122729374,
+     "low": 0.2669985639431482,
+     "high": 0.32971963650371683,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.847664282958781,
+     "low": 5.619943422913719,
+     "high": 5.974479319448518,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.47113333333333335,
+     "low": 0.455,
+     "high": 0.492,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.11126666666666667,
+     "low": 0.102,
+     "high": 0.118,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.657553001800607,
+     "low": 4.447525473954565,
+     "high": 4.929427897906964,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3498,
+     "low": 0.334,
+     "high": 0.371,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.34949000478171244,
+     "low": 0.28346022201633514,
+     "high": 0.37550604881429095,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.7932565136222117,
+     "low": 0.7222016417261159,
+     "high": 0.9353465809284877,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3996497377815337,
+     "low": 0.3537759527147794,
+     "high": 0.4488521093534227,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.60817538702655,
+     "low": 5.290650406504065,
+     "high": 5.778940886699508,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8208,
+     "low": 0.793,
+     "high": 0.846,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.21633333333333335,
+     "low": 0.197,
+     "high": 0.237,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.660635984825553,
+     "low": 4.397872341329594,
+     "high": 4.831942748580999,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5071333333333333,
+     "low": 0.484,
+     "high": 0.525,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.9962448832046971,
+     "low": 0.959290698747095,
+     "high": 1.0331905337011298,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.4112188870245634,
+     "low": 2.305929129091011,
+     "high": 2.456169111298043,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6555522571905151,
+     "low": 0.6331818801870643,
+     "high": 0.6843809819464102,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.429730357804274,
+     "low": 7.2883175728920415,
+     "high": 7.522992093216812,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7079333333333333,
+     "low": 0.693,
+     "high": 0.728,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.07853333333333333,
+     "low": 0.071,
+     "high": 0.096,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.330379176872949,
+     "low": 4.188071900842213,
+     "high": 4.449048964007128,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5680666666666667,
+     "low": 0.552,
+     "high": 0.586,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.9373014567322885,
+     "low": 0.8949768358537,
+     "high": 0.9694426537524189,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1342207329438003,
+     "low": 2.0876447081131957,
+     "high": 2.2160484169314745,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8348994260202829,
+     "low": 0.8036807761107306,
+     "high": 0.8531782923017782,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.974829605718204,
+     "low": 5.838615023474179,
+     "high": 6.193630869363086,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9966666666666666,
+     "low": 0.993,
+     "high": 0.999,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.04373333333333333,
+     "low": 0.033,
+     "high": 0.068,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9558597258702553,
+     "low": 2.8710821877358885,
+     "high": 3.12294633720926,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.8006666666666666,
+     "low": 0.769,
+     "high": 0.829,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.184312085011583,
+     "low": 1.1616401767899152,
+     "high": 1.207359848457727,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.25488544362821,
+     "low": 3.2331509303596744,
+     "high": 3.2715660109659814,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9650475302880411,
+     "low": 0.9449879043556009,
+     "high": 0.9732219975294887,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 7.9973303858479055,
+     "low": 7.86303547523427,
+     "high": 8.235303941215765,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9535333333333332,
+     "low": 0.943,
+     "high": 0.963,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.665648786856431,
+     "low": 3.01893021035562,
+     "high": 7.508054057875597,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9459333333333333,
+     "low": 0.933,
+     "high": 0.957,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0056832166136254,
+     "low": 0.975270451378374,
+     "high": 1.0294317507402895,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.014464858697321,
+     "low": 1.9966863327958317,
+     "high": 2.0359946261937143,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9979561998610306,
+     "low": 0.9964249973035432,
+     "high": 0.9987831671061604,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.939839998703678,
+     "low": 4.815068493150685,
+     "high": 5.099301919720768,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4692,
+     "low": 0.448,
+     "high": 0.489,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.14033333333333334,
+     "low": 0.133,
+     "high": 0.146,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.8665599946748,
+     "low": 4.683877330887609,
+     "high": 4.993381381364228,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.318,
+     "low": 0.299,
+     "high": 0.334,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.41715185313810127,
+     "low": 0.3973047358846806,
+     "high": 0.4461344630433513,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.7179897508351699,
+     "low": 0.6584807567881156,
+     "high": 0.7669858543351222,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.30540009185202016,
+     "low": 0.2827888022030186,
+     "high": 0.3300011660837276,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.560382121861656,
+     "low": 4.4021813224267206,
+     "high": 4.724963450292398,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.41733333333333333,
+     "low": 0.404,
+     "high": 0.434,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1108,
+     "low": 0.099,
+     "high": 0.119,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.788956977325767,
+     "low": 4.597799848408182,
+     "high": 5.085867164544832,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.2912666666666667,
+     "low": 0.282,
+     "high": 0.305,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.47825233570816406,
+     "low": 0.4434668311179394,
+     "high": 0.5194079040561937,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.9039996768789789,
+     "low": 0.7891821933902341,
+     "high": 1.0434157362543992,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.40907504706926884,
+     "low": 0.3714082842656466,
+     "high": 0.4712950509250842,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.6191684882908595,
+     "low": 4.415869218500797,
+     "high": 4.876422764227642,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7209333333333333,
+     "low": 0.703,
+     "high": 0.745,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.19560000000000002,
+     "low": 0.182,
+     "high": 0.212,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.015602038723459,
+     "low": 4.804339044920568,
+     "high": 5.191837748104029,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.35866666666666663,
+     "low": 0.337,
+     "high": 0.38,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8769228585463062,
+     "low": 1.7852880237888031,
+     "high": 1.9756229790969055,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.966245297124027,
+     "low": 2.818713687844561,
+     "high": 3.1168695666608635,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6960794898529277,
+     "low": 0.6745311912525819,
+     "high": 0.7198395690763532,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.217915156786783,
+     "low": 3.059563758389262,
+     "high": 3.457213578500707,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5643999999999999,
+     "low": 0.539,
+     "high": 0.579,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.06326666666666667,
+     "low": 0.055,
+     "high": 0.074,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.546220774994334,
+     "low": 4.343303124456333,
+     "high": 4.77098395083823,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.38913333333333333,
+     "low": 0.371,
+     "high": 0.406,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.773000690658087,
+     "low": 1.6921221397908242,
+     "high": 1.9153211374032637,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.743233643638292,
+     "low": 2.584294253945888,
+     "high": 2.917068465300763,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8696948329794032,
+     "low": 0.8443623134682781,
+     "high": 0.888021123144563,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.836610571057456,
+     "low": 2.7001295336787563,
+     "high": 2.9492115027829313,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9033333333333334,
+     "low": 0.893,
+     "high": 0.914,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.04613333333333333,
+     "low": 0.038,
+     "high": 0.058,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9061301611243544,
+     "low": 2.8322247875265556,
+     "high": 3.0060605965523792,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5941333333333333,
+     "low": 0.57,
+     "high": 0.617,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 2.078997381050303,
+     "low": 2.01673940762968,
+     "high": 2.1222882689496285,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.3769273823041623,
+     "low": 3.3096887254509646,
+     "high": 3.431323517334144,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9621356929742325,
+     "low": 0.953018735436377,
+     "high": 0.9683599391901972,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.14465380898024,
+     "low": 2.9934284116331096,
+     "high": 3.298130580357143,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6722,
+     "low": 0.659,
+     "high": 0.686,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.847499247258733,
+     "low": 2.8876847027415806,
+     "high": 8.955306482550213,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6116666666666667,
+     "low": 0.593,
+     "high": 0.631,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8940083783313044,
+     "low": 1.8421455545033432,
+     "high": 1.9474127195196786,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.861098322559134,
+     "low": 2.7820153202534157,
+     "high": 2.935490774344404,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9978400037854492,
+     "low": 0.9966374529602361,
+     "high": 0.9987182155789286,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.6248875403130794,
+     "low": 2.443888888888889,
+     "high": 2.7762462235649545,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.45813333333333334,
+     "low": 0.435,
+     "high": 0.476,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1376,
+     "low": 0.133,
+     "high": 0.143,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.0625654514734455,
+     "low": 4.701393823419233,
+     "high": 5.452996192581656,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.29773333333333335,
+     "low": 0.277,
+     "high": 0.318,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.4882415783682539,
+     "low": 0.4518675112577068,
+     "high": 0.5342470132480389,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.7036934245433518,
+     "low": 0.638445110708441,
+     "high": 0.7612438970537655,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3346447082829317,
+     "low": 0.31246537930468044,
+     "high": 0.35990147653278043,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.1682779701125194,
+     "low": 2.1020114942528734,
+     "high": 2.2918526785714284,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.40340000000000004,
+     "low": 0.377,
+     "high": 0.417,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10633333333333334,
+     "low": 0.098,
+     "high": 0.113,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.907509343539113,
+     "low": 4.62790629102031,
+     "high": 5.1448713278252045,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.26466666666666666,
+     "low": 0.238,
+     "high": 0.281,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.5761647677752786,
+     "low": 0.5213218030399623,
+     "high": 0.643531648027744,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.8536538119652803,
+     "low": 0.7724997485678563,
+     "high": 0.9815532543880322,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.45571282791174844,
+     "low": 0.40520056896256207,
+     "high": 0.507373723459679,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.237483457666328,
+     "low": 2.116306954436451,
+     "high": 2.3614058355437666,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6878666666666666,
+     "low": 0.663,
+     "high": 0.707,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.18686666666666665,
+     "low": 0.166,
+     "high": 0.208,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.099403484854006,
+     "low": 4.950063522298208,
+     "high": 5.253581708787317,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.20213333333333333,
+     "low": 0.182,
+     "high": 0.215,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.5057907039715515,
+     "low": 1.3097302386493899,
+     "high": 1.7117628394964262,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0270858452717375,
+     "low": 1.786946559287655,
+     "high": 2.290064899795994,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7147102900492148,
+     "low": 0.6831223941782867,
+     "high": 0.7462309294474817,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5209333333333334,
+     "low": 0.499,
+     "high": 0.542,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0584,
+     "low": 0.052,
+     "high": 0.069,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.753962968607251,
+     "low": 4.5102373154568856,
+     "high": 5.020002773465046,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.2266,
+     "low": 0.205,
+     "high": 0.256,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.4322267785613068,
+     "low": 1.3135928395605467,
+     "high": 1.555335646627276,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9292879870476556,
+     "low": 1.7756252003289195,
+     "high": 2.0990235023624595,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.87864320418744,
+     "low": 0.8612527092081323,
+     "high": 0.889997369068602,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7846,
+     "low": 0.765,
+     "high": 0.815,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.04806666666666667,
+     "low": 0.036,
+     "high": 0.063,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9144403245974595,
+     "low": 2.831854979785379,
+     "high": 2.98237990348857,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.18453333333333333,
+     "low": 0.159,
+     "high": 0.206,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.592452884411472,
+     "low": 1.468206638421373,
+     "high": 1.7865084852959574,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1513484175973567,
+     "low": 1.9855405359483704,
+     "high": 2.3721368142085004,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.960490887001456,
+     "low": 0.9467804482300798,
+     "high": 0.9706818938991099,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5604,
+     "low": 0.539,
+     "high": 0.577,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 6.184295151025981,
+     "low": 2.607234717490428,
+     "high": 9.046731981434505,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.29779999999999995,
+     "low": 0.275,
+     "high": 0.318,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7307863519757878,
+     "low": 1.6267228626517316,
+     "high": 1.8774817347989663,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.3401268889131566,
+     "low": 2.2162438693976143,
+     "high": 2.5217545473923644,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9977488030439988,
+     "low": 0.9958812127643246,
+     "high": 0.9987491640290538,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4361333333333333,
+     "low": 0.42,
+     "high": 0.456,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1382,
+     "low": 0.131,
+     "high": 0.142,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.112390770125123,
+     "low": 4.94054012129783,
+     "high": 5.255873145458841,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.2614666666666667,
+     "low": 0.245,
+     "high": 0.279,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.4282303238086674,
+     "low": 0.367139986420884,
+     "high": 0.4773560846654405,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.5615865422896763,
+     "low": 0.4892404398979603,
+     "high": 0.6183760727556064,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3444117675634857,
+     "low": 0.3120571480900056,
+     "high": 0.3741018108247488,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 2,
+   "chunks_per_pass": 16,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3826,
+     "low": 0.362,
+     "high": 0.4,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1046,
+     "low": 0.096,
+     "high": 0.114,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.114183691828121,
+     "low": 4.807559622589134,
+     "high": 5.417516028734755,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.22699999999999998,
+     "low": 0.203,
+     "high": 0.245,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.49064812331390184,
+     "low": 0.4455809859480686,
+     "high": 0.5283245533617233,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.6416778519888642,
+     "low": 0.5945375329621774,
+     "high": 0.6898999919087291,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.4703364524860806,
+     "low": 0.40827354171622515,
+     "high": 0.5174642027093852,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9242666666666667,
+     "low": 0.904,
+     "high": 0.934,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.23906666666666665,
+     "low": 0.214,
+     "high": 0.257,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.31327587601893,
+     "low": 4.197815367634143,
+     "high": 4.481795337195402,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6405333333333334,
+     "low": 0.626,
+     "high": 0.657,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.3557921684625855,
+     "low": 0.33909069382636026,
+     "high": 0.3715608937807928,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9812495465115822,
+     "low": 1.9167019020862108,
+     "high": 2.070665092951928,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6020202306365388,
+     "low": 0.5746857824253747,
+     "high": 0.6369329991043263,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.449235765441682,
+     "low": 5.369848156182212,
+     "high": 5.52292576419214,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8602000000000001,
+     "low": 0.847,
+     "high": 0.873,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0928,
+     "low": 0.082,
+     "high": 0.101,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 3.9798369972055734,
+     "low": 3.8486305492119572,
+     "high": 4.249368474828603,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7365999999999999,
+     "low": 0.713,
+     "high": 0.761,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.3596597949777622,
+     "low": 0.3447395274952898,
+     "high": 0.3755410122871875,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.6824661487012416,
+     "low": 1.6162754250372937,
+     "high": 1.7392171406004002,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7990203001926027,
+     "low": 0.7871823380312449,
+     "high": 0.8212215400700309,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.521862479691894,
+     "low": 4.452852153667055,
+     "high": 4.637544273907911,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9998666666666666,
+     "low": 0.999,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1422,
+     "low": 0.122,
+     "high": 0.158,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.797402207270965,
+     "low": 2.773928183439697,
+     "high": 2.8275443118437624,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7728666666666667,
+     "low": 0.758,
+     "high": 0.786,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.38588582166357366,
+     "low": 0.3617021511030339,
+     "high": 0.40906716811360133,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.1846513743286233,
+     "low": 3.172396815219934,
+     "high": 3.1972260107155197,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8809076050041763,
+     "low": 0.8676930872261499,
+     "high": 0.8990797303674551,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 6.478928128128128,
+     "low": 6.42,
+     "high": 6.553,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.996,
+     "low": 0.992,
+     "high": 0.999,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.171254586156238,
+     "low": 2.461804990956807,
+     "high": 6.532090818234792,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9910666666666667,
+     "low": 0.987,
+     "high": 0.997,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.3584041660085936,
+     "low": 0.3436172319783703,
+     "high": 0.3704461585184665,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.8981136860211316,
+     "low": 1.892781851418277,
+     "high": 1.9056989798955881,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9974400559890336,
+     "low": 0.9967317467518173,
+     "high": 0.9987163948276712,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.594921596490427,
+     "low": 4.5230923694779115,
+     "high": 4.668674698795181,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4898666666666667,
+     "low": 0.471,
+     "high": 0.506,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13993333333333335,
+     "low": 0.135,
+     "high": 0.144,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.893669959471106,
+     "low": 4.7049545606653576,
+     "high": 4.989446926892401,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3453333333333333,
+     "low": 0.329,
+     "high": 0.36,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.3853613353255027,
+     "low": 0.36907677011671514,
+     "high": 0.39728283032891953,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.7289272690468079,
+     "low": 0.6830768826942657,
+     "high": 0.7931218434887017,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.2983501940560715,
+     "low": 0.28185959727295384,
+     "high": 0.32948930510715246,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.021352559010182,
+     "low": 3.9516129032258065,
+     "high": 4.097916666666666,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4612,
+     "low": 0.444,
+     "high": 0.479,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10873333333333333,
+     "low": 0.098,
+     "high": 0.116,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.7184675868778925,
+     "low": 4.564047960490746,
+     "high": 4.916557592765931,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3438,
+     "low": 0.327,
+     "high": 0.364,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.392239386285922,
+     "low": 0.37199172490814975,
+     "high": 0.41191589427279235,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.8592883124779066,
+     "low": 0.7718159899722447,
+     "high": 0.9254371529091283,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.41282278725283117,
+     "low": 0.3780911554557678,
+     "high": 0.4674222917759282,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.927134400280258,
+     "low": 3.855949895615866,
+     "high": 3.995515695067265,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8331333333333333,
+     "low": 0.808,
+     "high": 0.85,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.21753333333333333,
+     "low": 0.201,
+     "high": 0.23,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.585346709798079,
+     "low": 4.446756725789221,
+     "high": 4.719266138628452,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5112666666666666,
+     "low": 0.487,
+     "high": 0.531,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.861675297286269,
+     "low": 0.8231477670145695,
+     "high": 0.8971444359736889,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.247101095285368,
+     "low": 2.18965019642211,
+     "high": 2.3146518760497634,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6498297379798449,
+     "low": 0.6360486639311703,
+     "high": 0.6736606343132056,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.080329692466474,
+     "low": 5.017031630170316,
+     "high": 5.15245158632056,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7233999999999999,
+     "low": 0.707,
+     "high": 0.735,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.07866666666666666,
+     "low": 0.069,
+     "high": 0.092,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.319793622247851,
+     "low": 4.126187490844407,
+     "high": 4.488006020707092,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5758666666666666,
+     "low": 0.556,
+     "high": 0.604,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.8403299135897112,
+     "low": 0.8083865954191223,
+     "high": 0.8697450794646198,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.007832340062971,
+     "low": 1.9294475177785675,
+     "high": 2.097817301833582,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8314575764219553,
+     "low": 0.8061069444978451,
+     "high": 0.851865655169015,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 4.278178833876951,
+     "low": 4.1824417009602195,
+     "high": 4.436822253653937,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9979333333333333,
+     "low": 0.994,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.053000000000000005,
+     "low": 0.037,
+     "high": 0.064,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9216978538150817,
+     "low": 2.8556475414950513,
+     "high": 3.0118338972577043,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7583333333333333,
+     "low": 0.715,
+     "high": 0.777,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.973907004659761,
+     "low": 0.931073600540842,
+     "high": 0.9910834990075966,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.174909562080922,
+     "low": 3.1572172356172943,
+     "high": 3.197418555878543,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9570073705897124,
+     "low": 0.9476002463459025,
+     "high": 0.9693570846699519,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 5.621578127774415,
+     "low": 5.581833333333333,
+     "high": 5.690357023690357,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9594666666666666,
+     "low": 0.948,
+     "high": 0.969,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.372528103696156,
+     "low": 3.0781821771468003,
+     "high": 7.964997505823021,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9496,
+     "low": 0.939,
+     "high": 0.96,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.8943764782192358,
+     "low": 0.8732061573353217,
+     "high": 0.9080379301383196,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9685539465211257,
+     "low": 1.9451958841762784,
+     "high": 1.991813136479725,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9976562828486569,
+     "low": 0.9965920938498465,
+     "high": 0.9987939417445328,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.8180464719450073,
+     "low": 3.733402489626556,
+     "high": 3.8734177215189876,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.38520000000000004,
+     "low": 0.377,
+     "high": 0.394,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.138,
+     "low": 0.135,
+     "high": 0.142,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.039293164938974,
+     "low": 4.774489614354533,
+     "high": 5.258703175819004,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.23573333333333332,
+     "low": 0.227,
+     "high": 0.245,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.6960283781301649,
+     "low": 0.6602187034643726,
+     "high": 0.7738452235659632,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.069787318511307,
+     "low": 0.9640894304080587,
+     "high": 1.1622019552301701,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3270942132480999,
+     "low": 0.3116428566315766,
+     "high": 0.35615104560495714,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.891471482686198,
+     "low": 3.7588832487309647,
+     "high": 4.00972590627763,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.35366666666666663,
+     "low": 0.34,
+     "high": 0.362,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10873333333333333,
+     "low": 0.099,
+     "high": 0.114,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.811601961604283,
+     "low": 4.643078860118227,
+     "high": 4.993396552441396,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.2276,
+     "low": 0.216,
+     "high": 0.234,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.6936497236865661,
+     "low": 0.6494568738463755,
+     "high": 0.739148496854204,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1765889378559544,
+     "low": 1.0387863735563556,
+     "high": 1.3430849213838925,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.4282278505573558,
+     "low": 0.4019425806686798,
+     "high": 0.46953456342622707,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.8466000562384,
+     "low": 3.772642390289449,
+     "high": 4.007843137254902,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7235999999999999,
+     "low": 0.704,
+     "high": 0.742,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.19039999999999999,
+     "low": 0.173,
+     "high": 0.205,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.018889939412133,
+     "low": 4.801548378543848,
+     "high": 5.240046856491766,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.36779999999999996,
+     "low": 0.345,
+     "high": 0.382,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.832868199445851,
+     "low": 1.733640802657808,
+     "high": 1.904572718089033,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.8973857896515445,
+     "low": 2.8101101636850254,
+     "high": 3.0264305289251543,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.70199223220947,
+     "low": 0.6724046265114423,
+     "high": 0.7339326781945282,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.9606499243388713,
+     "low": 2.850741239892183,
+     "high": 3.0416666666666665,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5603333333333332,
+     "low": 0.546,
+     "high": 0.579,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.059666666666666666,
+     "low": 0.053,
+     "high": 0.071,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.697976685868773,
+     "low": 4.547689239146438,
+     "high": 4.92594913306173,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3884666666666667,
+     "low": 0.364,
+     "high": 0.406,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7687241379343954,
+     "low": 1.707063376373702,
+     "high": 1.845858825310554,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.7289948368720642,
+     "low": 2.6491662573273427,
+     "high": 2.8364263186902057,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8729602267827391,
+     "low": 0.8505550259007839,
+     "high": 0.8891851865240328,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.661788062896035,
+     "low": 2.561061946902655,
+     "high": 2.8154761904761907,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.935,
+     "low": 0.923,
+     "high": 0.954,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.026266666666666667,
+     "low": 0.021,
+     "high": 0.036,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 3.0125663732213805,
+     "low": 2.8557369031388395,
+     "high": 3.3808693555462126,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6937333333333334,
+     "low": 0.663,
+     "high": 0.719,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 2.017351315153354,
+     "low": 1.9496219049084362,
+     "high": 2.0724391296814533,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.2788230152851483,
+     "low": 3.1978203524258655,
+     "high": 3.318068844936318,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9775979891541113,
+     "low": 0.96973412374373,
+     "high": 0.9817964858846155,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.9000609597253133,
+     "low": 2.8215408805031448,
+     "high": 2.980086114101184,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6816,
+     "low": 0.667,
+     "high": 0.697,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 6.2323839258745615,
+     "low": 2.8252517158086903,
+     "high": 8.910989459501934,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6267999999999999,
+     "low": 0.614,
+     "high": 0.645,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8516114721200576,
+     "low": 1.8047401493498876,
+     "high": 1.9041117589344212,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.7774436194586634,
+     "low": 2.7117315541247837,
+     "high": 2.8387171210868507,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9973440697437967,
+     "low": 0.996080273148468,
+     "high": 0.9987409352471998,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.472109283424308,
+     "low": 2.409253945480631,
+     "high": 2.534570596797671,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3742,
+     "low": 0.361,
+     "high": 0.392,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13726666666666668,
+     "low": 0.133,
+     "high": 0.144,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.197725657485988,
+     "low": 4.982308258160688,
+     "high": 5.463048408858168,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.21726666666666666,
+     "low": 0.204,
+     "high": 0.234,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.8319895716058131,
+     "low": 0.7875525075637183,
+     "high": 0.9147371773512386,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1102627015709374,
+     "low": 1.033728003544716,
+     "high": 1.2671963897482152,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.34997046436833396,
+     "low": 0.3210993979643311,
+     "high": 0.37381420515250746,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.219304739894938,
+     "low": 2.0925925925925926,
+     "high": 2.266042780748663,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.33386666666666664,
+     "low": 0.318,
+     "high": 0.355,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10413333333333334,
+     "low": 0.093,
+     "high": 0.115,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.1100828787226655,
+     "low": 4.780984680797326,
+     "high": 5.402224027212986,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1995333333333333,
+     "low": 0.182,
+     "high": 0.222,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.9169190862623801,
+     "low": 0.820421097957903,
+     "high": 1.1026065810700763,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.2745874728540003,
+     "low": 1.0971160710079313,
+     "high": 1.6592313551962081,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.4704873298520641,
+     "low": 0.41233184453751154,
+     "high": 0.5211545679126601,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.234598836973874,
+     "low": 2.16257225433526,
+     "high": 2.321759259259259,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6600666666666667,
+     "low": 0.631,
+     "high": 0.679,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.17140000000000002,
+     "low": 0.151,
+     "high": 0.182,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.229548132373493,
+     "low": 4.935015044840601,
+     "high": 5.662155516638646,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1582,
+     "low": 0.145,
+     "high": 0.18,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.5770996809694586,
+     "low": 1.4059295854756222,
+     "high": 1.7741700212809695,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9887932023465205,
+     "low": 1.8255538549375723,
+     "high": 2.2224222563253337,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7364183960271735,
+     "low": 0.7204793447353153,
+     "high": 0.771526805153156,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.487,
+     "low": 0.468,
+     "high": 0.509,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.054266666666666664,
+     "low": 0.047,
+     "high": 0.062,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.66884967593081,
+     "low": 4.444739018999889,
+     "high": 4.9011667917786035,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.17766666666666667,
+     "low": 0.153,
+     "high": 0.196,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.5504132438742004,
+     "low": 1.4278324830736278,
+     "high": 1.8277028128050188,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9514927399289808,
+     "low": 1.8042788705254849,
+     "high": 2.2647165265657367,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8884384170805985,
+     "low": 0.8743492802599154,
+     "high": 0.9072399152169327,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7508,
+     "low": 0.729,
+     "high": 0.764,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.035800000000000005,
+     "low": 0.03,
+     "high": 0.044,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9276483190484304,
+     "low": 2.820246641160672,
+     "high": 3.0908969291946624,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.146,
+     "low": 0.122,
+     "high": 0.162,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.691409871541542,
+     "low": 1.5056530947951796,
+     "high": 1.931879300365625,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1359364494047552,
+     "low": 1.923160603697048,
+     "high": 2.424756029718004,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9703790289830413,
+     "low": 0.9629622114288592,
+     "high": 0.9754458196304886,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5241333333333333,
+     "low": 0.5,
+     "high": 0.542,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 7.224709972172195,
+     "low": 2.867977672255847,
+     "high": 10.898508223101999,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.22813333333333335,
+     "low": 0.208,
+     "high": 0.25,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.764656352679228,
+     "low": 1.6108692432724563,
+     "high": 1.9506983105143254,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.2287460912068897,
+     "low": 2.05982324664244,
+     "high": 2.4316357813648684,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.997462563265444,
+     "low": 0.9965498229971245,
+     "high": 0.9987580816529923,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.37886666666666663,
+     "low": 0.359,
+     "high": 0.394,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13533333333333336,
+     "low": 0.131,
+     "high": 0.14,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.364542483697653,
+     "low": 5.103807915365498,
+     "high": 5.656234449803153,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.20453333333333334,
+     "low": 0.191,
+     "high": 0.221,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.6905030510568596,
+     "low": 0.6485866425041888,
+     "high": 0.7603452581292783,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.8272266003579902,
+     "low": 0.7778053081757461,
+     "high": 0.9060957930352616,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3751730405821931,
+     "low": 0.35589613062332787,
+     "high": 0.3991817306023381,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.32953333333333334,
+     "low": 0.308,
+     "high": 0.35,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10266666666666667,
+     "low": 0.091,
+     "high": 0.112,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.206185506840209,
+     "low": 5.002150405445313,
+     "high": 5.424497918388043,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1712,
+     "low": 0.15,
+     "high": 0.192,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.7127877988037855,
+     "low": 0.6567609379119324,
+     "high": 0.8023018388886557,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.8602146114504108,
+     "low": 0.8007060682342731,
+     "high": 0.9610093306108372,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.4912716817099914,
+     "low": 0.4511828158543994,
+     "high": 0.5522194739710101,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6572,
+     "low": 0.641,
+     "high": 0.679,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.17646666666666666,
+     "low": 0.161,
+     "high": 0.191,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.127701704320672,
+     "low": 4.770319790286771,
+     "high": 5.276131817595702,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.15513333333333332,
+     "low": 0.139,
+     "high": 0.171,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.6659736694934504,
+     "low": 1.5607493113666961,
+     "high": 1.7925143766067202,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.066488229442443,
+     "low": 1.9392717054681334,
+     "high": 2.202719884823996,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7301565084533698,
+     "low": 0.7068843020754623,
+     "high": 0.7543763138262425,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4829333333333333,
+     "low": 0.461,
+     "high": 0.502,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.050866666666666664,
+     "low": 0.045,
+     "high": 0.057,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.802342443774285,
+     "low": 4.4691127387598995,
+     "high": 5.121182260333789,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1752,
+     "low": 0.149,
+     "high": 0.2,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.6025750125899163,
+     "low": 1.3860699551962337,
+     "high": 1.8335264423841393,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9979802348035927,
+     "low": 1.7664264797647256,
+     "high": 2.279511105886572,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8940191000689843,
+     "low": 0.8800762784438124,
+     "high": 0.9055536740829794,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7476666666666667,
+     "low": 0.72,
+     "high": 0.77,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.03726666666666666,
+     "low": 0.026,
+     "high": 0.052,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9095390581050955,
+     "low": 2.7743216176341337,
+     "high": 2.9987491721251645,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.13893333333333333,
+     "low": 0.113,
+     "high": 0.155,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7228571080058195,
+     "low": 1.5634270192485873,
+     "high": 1.880970016646116,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1534304522979046,
+     "low": 1.9535275341737566,
+     "high": 2.361030930238255,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9689481750895692,
+     "low": 0.9564049771377342,
+     "high": 0.9787459238901763,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5223333333333333,
+     "low": 0.512,
+     "high": 0.539,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 6.433089125169757,
+     "low": 3.4512098947539016,
+     "high": 9.879837696725872,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.22726666666666664,
+     "low": 0.212,
+     "high": 0.243,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8212043733174406,
+     "low": 1.698588596659123,
+     "high": 2.0464780933308577,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.276172366626984,
+     "low": 2.1371079110296836,
+     "high": 2.5246716695954152,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9976273830348481,
+     "low": 0.9963913355510517,
+     "high": 0.9986360770341264,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.37099999999999994,
+     "low": 0.353,
+     "high": 0.383,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13653333333333334,
+     "low": 0.133,
+     "high": 0.142,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.3393744209405725,
+     "low": 4.940293684806999,
+     "high": 5.528089164182998,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1976,
+     "low": 0.183,
+     "high": 0.211,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.7339568297709366,
+     "low": 0.6559803236954648,
+     "high": 0.8000251511208352,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.8745668308651375,
+     "low": 0.7833435142851746,
+     "high": 0.9527958153696978,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.36624841596024027,
+     "low": 0.33668653359706135,
+     "high": 0.38757216710909154,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 4,
+   "chunks_per_pass": 8,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.32693333333333335,
+     "low": 0.312,
+     "high": 0.341,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1042,
+     "low": 0.094,
+     "high": 0.117,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.245338454220507,
+     "low": 5.008482248654442,
+     "high": 5.64055439177095,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.17026666666666665,
+     "low": 0.158,
+     "high": 0.188,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.7694636053273667,
+     "low": 0.6803220900342366,
+     "high": 0.8711837799328151,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 0.9204654587896823,
+     "low": 0.8207631017301721,
+     "high": 1.041235819349159,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.48021581369864474,
+     "low": 0.4189440234704132,
+     "high": 0.5209966152262275,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.8607333333333334,
+     "low": 0.842,
+     "high": 0.882,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.22053333333333333,
+     "low": 0.198,
+     "high": 0.239,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.504147323085855,
+     "low": 4.276171802596482,
+     "high": 4.730007878873706,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.5553333333333333,
+     "low": 0.541,
+     "high": 0.574,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.6914361568927109,
+     "low": 0.6592168798602603,
+     "high": 0.7099105225075101,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1488477482600277,
+     "low": 2.068219417712743,
+     "high": 2.211506083503923,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.6386431535315541,
+     "low": 0.6146669530933935,
+     "high": 0.6774313857300246,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.239857683319284,
+     "low": 3.216,
+     "high": 3.2753792298716453,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 1,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7636000000000001,
+     "low": 0.744,
+     "high": 0.779,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.07893333333333333,
+     "low": 0.071,
+     "high": 0.092,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.147188200053846,
+     "low": 3.9046421236312208,
+     "high": 4.375615448127977,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6278,
+     "low": 0.609,
+     "high": 0.649,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.678024470950895,
+     "low": 0.6443632098246748,
+     "high": 0.7290324292040983,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.8936581461920723,
+     "low": 1.8250335231975139,
+     "high": 2.0175141712922144,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8316973276328511,
+     "low": 0.800777276379842,
+     "high": 0.8481139339949256,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.9220729908546677,
+     "low": 2.8625162127107653,
+     "high": 2.967741935483871,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9984666666666667,
+     "low": 0.996,
+     "high": 1.0,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0908,
+     "low": 0.073,
+     "high": 0.112,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.8110953717661724,
+     "low": 2.759694909372504,
+     "high": 2.8487606328096478,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.7539333333333332,
+     "low": 0.732,
+     "high": 0.778,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.7260475121176976,
+     "low": 0.6981826284591028,
+     "high": 0.7469373734192132,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.1463161120376877,
+     "low": 3.1320797613633484,
+     "high": 3.160178022023004,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9246608512263962,
+     "low": 0.9075844586161851,
+     "high": 0.9401353266924356,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 3.601786315492878,
+     "low": 3.5781563126252505,
+     "high": 3.618,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 1,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9676666666666666,
+     "low": 0.958,
+     "high": 0.974,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.978722784025907,
+     "low": 3.281629723899414,
+     "high": 7.264053199972068,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.9568666666666666,
+     "low": 0.949,
+     "high": 0.967,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.6832604182745683,
+     "low": 0.6593442978327495,
+     "high": 0.7155088855021731,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.9371943810807675,
+     "low": 1.9215157978403097,
+     "high": 1.9563219994760352,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9978035485082203,
+     "low": 0.9967007719028165,
+     "high": 0.9986845351635293,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.852432373371968,
+     "low": 2.824922760041195,
+     "high": 2.90134994807892,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3731333333333333,
+     "low": 0.361,
+     "high": 0.38,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13753333333333334,
+     "low": 0.132,
+     "high": 0.143,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.130460020834538,
+     "low": 4.886298194363906,
+     "high": 5.302280412296718,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.22553333333333334,
+     "low": 0.214,
+     "high": 0.233,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.8312307761051301,
+     "low": 0.805009890870901,
+     "high": 0.8670064932523524,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.2360599495095133,
+     "low": 1.1708496042239083,
+     "high": 1.3119523524021113,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3418270166523359,
+     "low": 0.31084542922636893,
+     "high": 0.37225665544747283,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.8979489394696194,
+     "low": 2.8684210526315788,
+     "high": 2.9393939393939394,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 1,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.34413333333333335,
+     "low": 0.331,
+     "high": 0.363,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.1044,
+     "low": 0.092,
+     "high": 0.112,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.991222084729854,
+     "low": 4.708819308423997,
+     "high": 5.2642546668709365,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.22286666666666666,
+     "low": 0.21,
+     "high": 0.239,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.8274904693189991,
+     "low": 0.7901141940980364,
+     "high": 0.8807691225814512,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.3562295587790627,
+     "low": 1.2347371921150725,
+     "high": 1.488202423655539,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.45638987478674164,
+     "low": 0.4263324819857458,
+     "high": 0.5178639132504375,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.8645077966631773,
+     "low": 2.8056338028169012,
+     "high": 2.909365558912387,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7280666666666666,
+     "low": 0.698,
+     "high": 0.759,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.19006666666666666,
+     "low": 0.174,
+     "high": 0.201,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.984919810927235,
+     "low": 4.8079083179410675,
+     "high": 5.2597834699760595,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.37266666666666665,
+     "low": 0.349,
+     "high": 0.398,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7429273950166142,
+     "low": 1.661698703744837,
+     "high": 1.8562775286549738,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.8186966515833975,
+     "low": 2.7082457697950693,
+     "high": 2.948581792282936,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7021843179141117,
+     "low": 0.6817942051566682,
+     "high": 0.7161574761512872,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.6071679728609403,
+     "low": 2.5757575757575757,
+     "high": 2.6339648173207038,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 2,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.5681999999999999,
+     "low": 0.547,
+     "high": 0.592,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.06133333333333334,
+     "low": 0.054,
+     "high": 0.072,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.584897602018873,
+     "low": 4.2672857888039495,
+     "high": 5.063314054729885,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.3962,
+     "low": 0.371,
+     "high": 0.425,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.6964437053802088,
+     "low": 1.626113507846999,
+     "high": 1.7857414498115147,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.6485196276106557,
+     "low": 2.5197694912018127,
+     "high": 2.7430270198123625,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8720322785514979,
+     "low": 0.8529804692742177,
+     "high": 0.8911308019756847,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.430094827576257,
+     "low": 2.3706597222222223,
+     "high": 2.468637992831541,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.9528666666666666,
+     "low": 0.944,
+     "high": 0.962,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0202,
+     "low": 0.014,
+     "high": 0.031,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 3.0171894270113224,
+     "low": 2.7273384567858563,
+     "high": 3.2406972280270083,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.705,
+     "low": 0.678,
+     "high": 0.728,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8503401579300955,
+     "low": 1.8122265075941408,
+     "high": 1.8773954000846744,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 3.208384761341163,
+     "low": 3.1659306229401407,
+     "high": 3.2446222745198066,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9828929658078889,
+     "low": 0.9739583671495445,
+     "high": 0.9885361412360668,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.6622409209810844,
+     "low": 2.629454926624738,
+     "high": 2.6876955161626697,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 2,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7202666666666667,
+     "low": 0.703,
+     "high": 0.731,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.984543232823368,
+     "low": 3.0378162212932693,
+     "high": 8.396417695487798,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.6766666666666666,
+     "low": 0.659,
+     "high": 0.692,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7399761740053477,
+     "low": 1.7192908028493354,
+     "high": 1.7862253738138185,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.6014013923587953,
+     "low": 2.5635374915669917,
+     "high": 2.6682371436571843,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9975010380970674,
+     "low": 0.9963966648424983,
+     "high": 0.9987512894365106,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.282500381824354,
+     "low": 2.2527700831024933,
+     "high": 2.3150782361308675,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3451333333333333,
+     "low": 0.336,
+     "high": 0.353,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13520000000000001,
+     "low": 0.13,
+     "high": 0.141,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.263032392542252,
+     "low": 4.990691136291546,
+     "high": 5.537975292029995,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.18973333333333334,
+     "low": 0.181,
+     "high": 0.199,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0597893702215926,
+     "low": 0.938763643793286,
+     "high": 1.1196753212011537,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.368275967153563,
+     "low": 1.2141392322401565,
+     "high": 1.4792847195410712,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.36889127551277173,
+     "low": 0.3417282758917618,
+     "high": 0.4005824721976898,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.0042454904757396,
+     "low": 1.9674220963172804,
+     "high": 2.037202380952381,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 2,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3076,
+     "low": 0.288,
+     "high": 0.327,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.10373333333333333,
+     "low": 0.097,
+     "high": 0.118,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.173547396396676,
+     "low": 4.873295658234946,
+     "high": 5.544773791236414,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.17333333333333334,
+     "low": 0.157,
+     "high": 0.193,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.1104096466635034,
+     "low": 1.0457595250513891,
+     "high": 1.2117079056316418,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.4823970981000374,
+     "low": 1.3381501272143383,
+     "high": 1.6715904522692604,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.47482822638854694,
+     "low": 0.39840429986457526,
+     "high": 0.5161025047388552,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 2.0287537972587635,
+     "low": 1.970948012232416,
+     "high": 2.0972222222222223,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6427333333333334,
+     "low": 0.624,
+     "high": 0.664,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.17286666666666667,
+     "low": 0.162,
+     "high": 0.186,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.1598560200328345,
+     "low": 4.911720200614324,
+     "high": 5.3923552308796845,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1266,
+     "low": 0.107,
+     "high": 0.138,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7346818092373562,
+     "low": 1.5859986031819944,
+     "high": 1.9623164251381566,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0669615430519404,
+     "low": 1.92172775823526,
+     "high": 2.3275253214399116,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7381665525402272,
+     "low": 0.7130537896359981,
+     "high": 0.7540346726653853,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 4,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4582666666666667,
+     "low": 0.444,
+     "high": 0.478,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.04853333333333333,
+     "low": 0.042,
+     "high": 0.057,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.847923413150938,
+     "low": 4.463540955874316,
+     "high": 5.1462091287627425,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.14126666666666665,
+     "low": 0.128,
+     "high": 0.153,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.760448996848452,
+     "low": 1.6290017262792351,
+     "high": 1.9033912882975523,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0937309201020637,
+     "low": 1.9437239942344688,
+     "high": 2.258283089334912,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8973425902054531,
+     "low": 0.8821893137906318,
+     "high": 0.9122565905947859,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7284666666666666,
+     "low": 0.714,
+     "high": 0.746,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0286,
+     "low": 0.018,
+     "high": 0.039,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9650930658353163,
+     "low": 2.8252413040552216,
+     "high": 3.1878713386265516,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.11633333333333334,
+     "low": 0.104,
+     "high": 0.13,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.820747420182016,
+     "low": 1.6752860126596394,
+     "high": 1.973533569457113,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1874439853784953,
+     "low": 1.986368749316218,
+     "high": 2.3405793683043243,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9760618457037304,
+     "low": 0.9678425533085724,
+     "high": 0.9844784984970169,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 4,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4958,
+     "low": 0.483,
+     "high": 0.512,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 7.046852989701195,
+     "low": 3.325785699588323,
+     "high": 11.521116558677704,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1842,
+     "low": 0.158,
+     "high": 0.206,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8846467115733014,
+     "low": 1.7315390449193742,
+     "high": 2.0020245233506055,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.2624902740718866,
+     "low": 2.0726463075347374,
+     "high": 2.3786330246637273,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9973943638049716,
+     "low": 0.996291266055758,
+     "high": 0.9986870107511598,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3393333333333333,
+     "low": 0.326,
+     "high": 0.357,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13419999999999999,
+     "low": 0.129,
+     "high": 0.145,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.4953836423006654,
+     "low": 5.2459374108349,
+     "high": 5.843704111238758,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.1654,
+     "low": 0.15,
+     "high": 0.179,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.01767098237218,
+     "low": 0.9709197143362888,
+     "high": 1.0904734549701407,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1636516125912229,
+     "low": 1.1081101003667495,
+     "high": 1.237138213948611,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.39115007887839404,
+     "low": 0.3430850875355954,
+     "high": 0.41870800509454087,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 4,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.2942666666666666,
+     "low": 0.282,
+     "high": 0.309,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.09939999999999999,
+     "low": 0.089,
+     "high": 0.11,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.368162884671431,
+     "low": 5.1831047547892695,
+     "high": 5.593787592746353,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.13853333333333331,
+     "low": 0.125,
+     "high": 0.15,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0489981515095057,
+     "low": 0.9427307174155514,
+     "high": 1.1552438919772356,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1992085560677812,
+     "low": 1.0946601573745645,
+     "high": 1.3148041956742176,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.5131998848663921,
+     "low": 0.45433216225209894,
+     "high": 0.5793730653985585,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6418,
+     "low": 0.618,
+     "high": 0.657,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.16573333333333334,
+     "low": 0.145,
+     "high": 0.181,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.26074599643927,
+     "low": 4.9951797899160395,
+     "high": 5.533664516288589,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.12686666666666666,
+     "low": 0.116,
+     "high": 0.142,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.76014406741193,
+     "low": 1.6419646449124852,
+     "high": 1.8742483298493309,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0811463308679627,
+     "low": 1.9557776090022183,
+     "high": 2.197319515762149,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7449788592994468,
+     "low": 0.7237170478645986,
+     "high": 0.775340972253411,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 8,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.45893333333333336,
+     "low": 0.445,
+     "high": 0.473,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.05073333333333333,
+     "low": 0.041,
+     "high": 0.06,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.813486465199666,
+     "low": 4.470814761655369,
+     "high": 5.17142138557021,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.13953333333333334,
+     "low": 0.122,
+     "high": 0.156,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7286347457584996,
+     "low": 1.5753041690738547,
+     "high": 1.9207215844923722,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.041644061594945,
+     "low": 1.8591909804121098,
+     "high": 2.2502862561237595,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.8933135962268959,
+     "low": 0.8715446716896912,
+     "high": 0.9168844674036625,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7299333333333333,
+     "low": 0.717,
+     "high": 0.756,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.031599999999999996,
+     "low": 0.024,
+     "high": 0.04,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9829505734681137,
+     "low": 2.8396833283637526,
+     "high": 3.142357559645115,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.11053333333333333,
+     "low": 0.099,
+     "high": 0.125,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.812603376281163,
+     "low": 1.6393894672572875,
+     "high": 2.0354194987563323,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.1555759890938764,
+     "low": 1.9281703235916592,
+     "high": 2.378860427657241,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9732675364413728,
+     "low": 0.9675472202276617,
+     "high": 0.9788621621667846,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 8,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.498,
+     "low": 0.478,
+     "high": 0.52,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 8.620735280099462,
+     "low": 4.1915899311802605,
+     "high": 25.118697942573817,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.18273333333333333,
+     "low": 0.158,
+     "high": 0.211,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.922978990077976,
+     "low": 1.7979794610497695,
+     "high": 2.062013874495764,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.284076134787123,
+     "low": 2.1454819007207675,
+     "high": 2.442084573298554,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9972241932722032,
+     "low": 0.9961782837804609,
+     "high": 0.9985671373125776,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.3424666666666667,
+     "low": 0.333,
+     "high": 0.352,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13573333333333334,
+     "low": 0.128,
+     "high": 0.139,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.43624138251854,
+     "low": 5.1408152132074525,
+     "high": 5.700398696839728,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.16773333333333335,
+     "low": 0.161,
+     "high": 0.178,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.9696997034660223,
+     "low": 0.895203156121886,
+     "high": 1.0355394235671451,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1106725400762725,
+     "low": 1.0305096477302194,
+     "high": 1.1759492213854585,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.3827979923098914,
+     "low": 0.36308109582102066,
+     "high": 0.4147198442337987,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": 8,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.2954,
+     "low": 0.278,
+     "high": 0.308,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.09873333333333334,
+     "low": 0.084,
+     "high": 0.105,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.397496335795707,
+     "low": 5.006033889723288,
+     "high": 5.754722894002632,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.13826666666666665,
+     "low": 0.12,
+     "high": 0.15,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0078247374055986,
+     "low": 0.9246416012722918,
+     "high": 1.1036601135329707,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.155065596599499,
+     "low": 1.0690677051978046,
+     "high": 1.2578758477214331,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.5150093868516347,
+     "low": 0.46675247192491426,
+     "high": 0.5980876366636667,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.6372666666666668,
+     "low": 0.619,
+     "high": 0.655,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.16999999999999998,
+     "low": 0.153,
+     "high": 0.188,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.196717476433993,
+     "low": 4.8460364640827756,
+     "high": 5.448590790359755,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.11660000000000001,
+     "low": 0.102,
+     "high": 0.136,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.7422314333068607,
+     "low": 1.604251354860718,
+     "high": 1.8606697647497057,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.0488899819931725,
+     "low": 1.889079028714065,
+     "high": 2.1752466514849815,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.7421605450806467,
+     "low": 0.7134669557540377,
+     "high": 0.7683571983812526,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": null,
+   "arrival": "poisson",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4560666666666667,
+     "low": 0.446,
+     "high": 0.476,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0472,
+     "low": 0.04,
+     "high": 0.053,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 4.786939711843049,
+     "low": 4.344502971186473,
+     "high": 5.193782709086016,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.13506666666666664,
+     "low": 0.118,
+     "high": 0.163,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.780258741412726,
+     "low": 1.5528389326223437,
+     "high": 1.9803628945145515,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.093165084066851,
+     "low": 1.850791420608279,
+     "high": 2.3121442809411965,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9021757516356436,
+     "low": 0.8829569463521668,
+     "high": 0.9192558669989521,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.7218,
+     "low": 0.705,
+     "high": 0.745,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.029133333333333334,
+     "low": 0.019,
+     "high": 0.041,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 2.9314740682393867,
+     "low": 2.7820541000967034,
+     "high": 3.057174347062071,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.10446666666666667,
+     "low": 0.095,
+     "high": 0.117,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.8751217322842437,
+     "low": 1.6726807344537893,
+     "high": 2.2430133165196335,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.2108212900110353,
+     "low": 2.003420418608851,
+     "high": 2.603530641610984,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9756296489819022,
+     "low": 0.965058134153406,
+     "high": 0.9837707145555931,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": null,
+   "arrival": "periodic",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.4890666666666667,
+     "low": 0.47,
+     "high": 0.507,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.001,
+     "low": 0.001,
+     "high": 0.001,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 6.461994920285057,
+     "low": 2.931335904755997,
+     "high": 9.323355332107667,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.16826666666666668,
+     "low": 0.148,
+     "high": 0.197,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.9339610200058597,
+     "low": 1.798350439551005,
+     "high": 2.07904328169364,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 2.287447234751409,
+     "low": 2.130683969432393,
+     "high": 2.457287656557048,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.9976003779378463,
+     "low": 0.9965838707231535,
+     "high": 0.9987883284553845,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 0.9,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.33999999999999997,
+     "low": 0.33,
+     "high": 0.358,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.13446666666666665,
+     "low": 0.13,
+     "high": 0.143,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.484976324973715,
+     "low": 5.148039301588847,
+     "high": 5.713866007491368,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.165,
+     "low": 0.156,
+     "high": 0.181,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 0.9923620607220368,
+     "low": 0.952236003668326,
+     "high": 1.0322844059769574,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1331697003918824,
+     "low": 1.0902984871529118,
+     "high": 1.174674354915354,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.38800546599641034,
+     "low": 0.36235417542890985,
+     "high": 0.42232760853195533,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  },
+  {
+   "chunk_blocks": 8,
+   "chunks_per_pass": 4,
+   "depth": null,
+   "arrival": "bursty",
+   "load": 1.5,
+   "predicted": {
+    "computed_share": {
+     "mean": 0.29586666666666667,
+     "low": 0.28,
+     "high": 0.312,
+     "runs": 15
+    },
+    "adopted_share": {
+     "mean": 0.0994,
+     "low": 0.087,
+     "high": 0.11,
+     "runs": 15
+    },
+    "mean_adopted_age_ms": {
+     "mean": 5.3667113676511455,
+     "low": 5.141403529723982,
+     "high": 5.615355914084282,
+     "runs": 15
+    },
+    "stopped_share_of_requests": {
+     "mean": 0.13913333333333336,
+     "low": 0.124,
+     "high": 0.154,
+     "runs": 15
+    },
+    "stale_after_newer_ms_per_stop": {
+     "mean": 1.0311579497197527,
+     "low": 0.9632375281514919,
+     "high": 1.1187341316482933,
+     "runs": 15
+    },
+    "stopped_pass_ms": {
+     "mean": 1.1764681070544527,
+     "low": 1.102566881610444,
+     "high": 1.2628245633824355,
+     "runs": 15
+    },
+    "stale_gpu_time_share": {
+     "mean": 0.5106286415053173,
+     "low": 0.45094980438425664,
+     "high": 0.5668855047185893,
+     "runs": 15
+    },
+    "synchronizes_per_pass": {
+     "mean": 1.0,
+     "low": 1.0,
+     "high": 1.0,
+     "runs": 15
+    }
+   }
+  }
+ ]
+}
