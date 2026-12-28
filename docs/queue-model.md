@@ -60,7 +60,7 @@ Exponential service time:
 | 1.5 | 0.526 | 0.524 | 0.211 | 0.205 | 0.640 | 0.630 |
 | 3.0 | 0.308 | 0.303 | 0.077 | 0.075 | 0.438 | 0.417 |
 
-The worker does what the closed form says under these assumptions. The more useful result is the shape of the curve. The computed share falls slowly as load rises, but the adopted share falls fast. At a load of 3 about a third of requests are computed and under 2 percent of requests produce a kept result when the service time is fixed. Most of the CPU goes to results that are thrown away. That follows from the design, which never cancels a running computation and never adopts a result that is out of date.
+The worker does what the closed form says under these assumptions. With a fixed service time, raising the load from 0.3 to 3.0 took the measured computed share from 0.962 to 0.330 and the adopted share from 0.712 to 0.016. Most of the CPU goes to results that are thrown away. That follows from the design, which never cancels a running computation and never adopts a result that is out of date.
 
 ## Where the model misses
 
@@ -82,7 +82,7 @@ Periodic arrivals, one request every `1 / load` service times:
 | exponential | 3.0 | 0.308 | 0.325 | 0.077 | 0.060 | 0.438 | 0.211 | 179 |
 
 1. With a fixed service time and a load below 1, evenly spaced requests never overlap a computation. Every request is computed and every result is kept. Poisson arrivals clump, so the model predicts losses that this stream never has.
-2. With a fixed service time and a load above 1, a new request lands inside every computation, so every result is stale. The run kept exactly one result, the last one, after the arrivals stopped. The model predicts a small positive adopted share and the worker delivers none while the stream lasts. The two mean ages in those rows come from that single result and say nothing about the stream. This is the sharpest finding in the study. Under a steady stream faster than the service time, this worker starves its consumer, and the Poisson model hides it.
+2. With a fixed service time and a load above 1, a new request lands inside every computation, so every result is stale. The run kept exactly one result, the last one, after the arrivals stopped. The model predicts a small positive adopted share and the worker delivers none while the stream lasts. The two mean ages in those rows come from that single result and say nothing about the stream. Under a steady stream faster than the service time, this worker starves its consumer, and the Poisson model hides it.
 3. With exponential service, even spacing removes the clumping, but random service times still make some computations short. The model misses the computed share by up to 13 points and the adopted share by up to 24, and it overstates the age. The likely cause is that evenly spaced waiting requests are younger when they start than the model assumes, but this study does not test that.
 
 Bursty arrivals, five requests 0.05 service times apart, with Poisson gaps between bursts:
