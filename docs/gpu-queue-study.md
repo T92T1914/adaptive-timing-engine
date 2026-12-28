@@ -2,7 +2,7 @@
 
 The [queue model](queue-model.md) predicts what `LatestWorker` computes and keeps when requests arrive faster than one calculation finishes. That study ran on a virtual clock with assumed service times. This one puts a real calculation under the worker: a small PyTorch model on an RTX 4090, cut into chunks, with arrivals generated in real time. The service time was measured first, the predictions were written from it and committed, and only then did the arrivals run.
 
-Most of the predictions miss, some by a wide margin. The first run used an arrival loop that spun, and the worker thread was probably starved. The spin was replaced with a sleep and the whole table was run again, and this document holds the second run. Some misses stay unexplained, and the document says which.
+Only 9 of the 180 comparisons in the reported run are within noise. The first run used an arrival loop that spun, and the worker thread was probably starved. The spin was replaced with a sleep and the whole table was run again, and this document holds the second run. Some misses stay unexplained, and the document says which.
 
 ## What was run
 
@@ -109,8 +109,6 @@ The first run, with the spinning loop, had 7 of 180 within noise and a periodic 
 ## What the sleeping loop changed
 
 The arrival thread now sleeps until each arrival and never spins. An arrival can therefore be late, and every run records how late. Across the 180 runs the mean lateness was at most 0.35 ms, the 95th percentile at most 0.60 ms and at most 2 percent of arrivals were more than 1 ms late. One run had a single arrival 23.9 ms late (periodic, chunk size 1, load 1.5). That is small against a pass of a few milliseconds, though it matters more at load 3.0, where the spacing is 1.5 to 2.1 ms.
-
-The change moved the results a long way.
 
 1. Periodic arrivals at load 3.0 now give a computed share of 0.775, 0.652, 0.601 and 0.540 for chunk sizes 1, 2, 4 and 8, against 0.322 predicted. The first run gave 0.410, 0.003, 0.002 and 0.002. That is what the starvation account expected: with the spin gone the worker gets the interpreter lock. It does not prove the account, because one thing was changed and neither run measured the worker's start delay.
 2. Poisson computed shares moved from mostly below the prediction to above it in all 20 cells.

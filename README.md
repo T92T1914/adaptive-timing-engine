@@ -222,6 +222,6 @@ This project studies what happens when new work arrives before the old calculati
 - Runtime state: follow plan adoption, resource reservations and bounded dispatch. [Inspect the work](adaptive_timing/runtime.py).
 - Controlled experiments: compare the same workload and seed with one mechanism disabled. [Inspect the work](docs/evidence/results.md).
 
-These patterns are useful in backend services and interactive applications. The simulation is synthetic and does not establish hard real time guarantees or a calibrated model of human performance.
+The simulation is synthetic and does not establish hard real time guarantees or a calibrated model of human performance.
 
 See [sharing previews](docs/sharing-preview.md) for the maintained link image and its source.
