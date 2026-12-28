@@ -2,7 +2,7 @@
 
 The [queue model](queue-model.md) predicts what `LatestWorker` computes and keeps when requests arrive faster than one calculation finishes. That study ran on a virtual clock with assumed service times. This one puts a real calculation under the worker: a small PyTorch model on an RTX 4090, cut into chunks, with arrivals generated in real time. The service time was measured first, the predictions were written from it and committed, and only then did the arrivals run.
 
-Only 9 of the 180 comparisons are within noise. The first run used an arrival loop that spun, and the worker thread was probably starved. The spin was replaced with a sleep and the whole table was run again, and this document holds the second run. Some misses stay unexplained, and the document says which.
+Only 9 of the 180 comparisons in the reported run are within noise. The first run used an arrival loop that spun, and the worker thread was probably starved. The spin was replaced with a sleep and the whole table was run again, and this document holds the second run. Some misses stay unexplained, and the document says which.
 
 ## What was run
 

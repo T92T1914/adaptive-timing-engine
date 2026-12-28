@@ -60,7 +60,7 @@ Exponential service time:
 | 1.5 | 0.526 | 0.524 | 0.211 | 0.205 | 0.640 | 0.630 |
 | 3.0 | 0.308 | 0.303 | 0.077 | 0.075 | 0.438 | 0.417 |
 
-The worker does what the closed form says under these assumptions. With a fixed service time, raising the load from 0.3 to 3.0 took the measured computed share from 0.962 to 0.330 and the adopted share from 0.712 to 0.016. Most of the CPU goes to results that are thrown away. That follows from the design, which never cancels a running computation and never adopts a result that is out of date.
+The worker does what the closed form says under these assumptions. With a fixed service time, raising the load from 0.3 to 3.0 took the measured computed share from 0.962 to 0.330 and the adopted share from 0.712 to 0.016. At load 3.0 most of the CPU goes to results that are thrown away. That follows from the design, which never cancels a running computation and never adopts a result that is out of date.
 
 ## Where the model misses
 

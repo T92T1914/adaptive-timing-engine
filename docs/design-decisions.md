@@ -4,7 +4,7 @@
 
 An older calculation can finish after the state that requested it has become obsolete. Generation numbers identify requests. Submitting a new request replaces the waiting slot and invalidates pending output immediately. The worker only publishes an outcome if its generation remains current.
 
-The public version generalizes the payload and result types, adds an explicit shutdown path, records errors and counters, and keeps a persistent waiting worker. A result whose value is `None` is distinct from a failed computation.
+The public version of the request mailbox generalizes the payload and result types, adds an explicit shutdown path, records errors and counters, and keeps a persistent waiting worker. A result whose value is `None` is distinct from a failed computation.
 
 The low level mailbox's `take()` is atomic, but validity at consumption is not a perpetual guarantee. A new request could arrive just afterward. `Controller` therefore owns both submission and adoption on one thread. Other threads cannot submit through that controller, and the worker only computes immutable snapshots. The caller must also avoid sharing mutable payloads through the low level generic worker.
 
@@ -12,11 +12,9 @@ The controller accepts a `PlanningRequest` containing `Event` and `Policy` recor
 
 ## Bound waiting work instead of promising cancellation
 
-This worker cannot safely kill running Python code. In the gated worker experiment a thread event holds payload 0 while payloads 1 to 100 arrive. They share one waiting place, so 99 are replaced there. Released, payload 0 finishes, its result is rejected as stale and payload 100 computes. This bounds waiting slots rather than waiting time. A slow or stuck callback still delays the newest calculation. Shutdown with a finite timeout reports whether the worker actually stopped.
+This worker cannot safely kill running Python code. In one experiment a thread event holds payload 0 while payloads 1 to 100 arrive. They share one waiting place, so 99 are replaced there. Released, payload 0 finishes, its result is rejected as stale and payload 100 computes. Its two computations for 101 requests measure the queue policy, not calculation speed. Replacement bounds waiting slots rather than waiting time. A slow or stuck callback still delays the newest calculation. Shutdown with a finite timeout reports whether the worker actually stopped.
 
 A callback that raises `SystemExit`, `KeyboardInterrupt`, or another `BaseException` produces a failed outcome just like an ordinary exception. Otherwise the background thread could die while its mailbox kept accepting work and reporting itself as busy. The next waiting request can still run, and an obsolete failure cannot replace a newer result. This boundary is only around callback execution and diagnostic formatting. It does not intercept interrupts on the owner thread, forcibly cancel work, or replace `close()` as the shutdown path.
-
-Two computations for 101 requests show the queue policy, not a 50 times speedup.
 
 ## Validate once, process incrementally
 
